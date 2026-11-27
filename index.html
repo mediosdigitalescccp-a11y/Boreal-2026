@@ -121,11 +121,18 @@ b { font-weight: 700; }
 /* Canales */
 .chs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .chc { border-radius: 16px; padding: 16px; background: var(--paper-2); border: 1px solid var(--line); border-top: 4px solid var(--c); }
+.chc { position: relative; }
+.chc-logo { position: absolute; top: 14px; right: 14px; width: 42px; height: 42px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 6px 14px rgba(0,0,0,.3); }
+.chc-logo svg { width: 24px; height: 24px; display: block; }
+.chc-logo.full { background: transparent; }
+.chc-logo.full svg { width: 42px; height: 42px; }
+.share-l { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 14px; }
+.share-l b { color: var(--hd); }
 .chc h4 { font-size: 13px; font-weight: 800; color: var(--c); letter-spacing: .04em; text-transform: uppercase; }
 .chc .big { font-size: 22px; font-weight: 800; color: var(--hd); margin: 6px 0 2px; }
 .chc .kv { display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; font-size: 12.5px; margin-top: 8px; color: var(--muted); }
 .chc .kv b { color: var(--ink); text-align: right; }
-.share { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: var(--sand); margin: 14px 0 8px; }
+.share { display: flex; height: 8px; border-radius: 999px; overflow: hidden; background: var(--sand); margin: 6px 0 10px; }
 .share i { display: block; height: 100%; background: var(--c); }
 .keys { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--muted); margin-top: 10px; }
 .keys span { display: inline-flex; align-items: center; gap: 6px; }
@@ -689,12 +696,18 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
 
   // ---------- Tarjetas por canal ----------
   const rng = (rs) => rs.length ? F.fecha(rs.reduce((a, r) => r.fecha < a ? r.fecha : a, '9999')) + ' – ' + F.fecha(rs.reduce((a, r) => r.fecha > a ? r.fecha : a, '')) : '';
+  const LOGO = {
+    Meta: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 30c0-8 4-15 9-15 4 0 7 4 9 8 2-4 5-8 9-8 5 0 9 7 9 15 0 4-2 7-5 7-4 0-7-5-9-9l-4-7-4 7c-2 4-5 9-9 9-3 0-5-3-5-7z" fill="none" stroke="#0866ff" stroke-width="4.5" stroke-linejoin="round"/></svg>',
+    Google: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z" fill="#FFC107"/><path d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" fill="#FF3D00"/><path d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z" fill="#4CAF50"/><path d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z" fill="#1976D2"/></svg>',
+    Spotify: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#1ED760"/><path d="M13 18c7-2.5 16-2 23 2M14.5 24.5c6-2 13.5-1.5 19 1.8M16 30.5c5-1.5 10.5-1 15 1.4" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"/></svg>',
+    Teads: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#000"/><text x="24" y="31" text-anchor="middle" style="font: 800 21px Montserrat, sans-serif; fill: #fff">t</text></svg>'
+  };
   $('chs').innerHTML = [
     ['Meta', rng(byC('Meta')), [['Impresiones', F.int(TM.imp)], ['Interacciones', F.int(TM.inter)], ['Clics en el enlace', F.int(TM.link)], ['CPM', F.usd(TM.costo / TM.imp * 1000)]]],
     ['Google', rng(byC('Google')), [['Impresiones', F.int(TG.imp)], ['Views YouTube', F.int(TGv.views)], ['Clics', F.int(TG.clics)], ['CPM', F.usd(TG.costo / TG.imp * 1000)]]],
     ['Spotify', 'feb · 24 mar – 20 abr', [['Impresiones', F.int(spImp)], ['Video iniciado (mar-abr)', F.int(SP.marabr.video_iniciados)], ['Clics', F.int(spClics)], ['CPM mar-abr', F.usd(SP.marabr.cpm)]]],
     ['Teads', 'febrero', [['Impresiones', F.int(TD.impresiones)], ['Impresiones únicas', F.int(TD.unicos)], ['Finalización de video', F.pct1(TD.video.finalizacion)], ['Visibilidad display', F.pct(TD.display.visibilidad)]]]
-  ].map(([c, r, kv]) => `<div class="chc" style="--c:${CC[c]}"><h4>${c}</h4><div class="big num">${F.usd(CT[c].costo)}</div><span class="sub" style="font-size:12px;color:var(--muted)">${r} · ${F.pct(CT[c].costo / TOT.costo)} de la inversión</span><div class="share"><i style="width:${CT[c].costo / TOT.costo * 100}%"></i></div><div class="kv">${kv.map(([a, b]) => `<span>${a}</span><b class="num">${b}</b>`).join('')}</div></div>`).join('');
+  ].map(([c, r, kv]) => `<div class="chc" style="--c:${CC[c]}"><span class="chc-logo${c === 'Spotify' || c === 'Teads' ? ' full' : ''}" title="${c}">${LOGO[c]}</span><h4>${c}</h4><div class="big num">${F.usd(CT[c].costo)}</div><span class="sub" style="font-size:12px;color:var(--muted)">${r}</span><div class="share-l"><span>Participación en la inversión total</span><b class="num">${F.pct(CT[c].costo / TOT.costo)}</b></div><div class="share" role="img" aria-label="${F.pct(CT[c].costo / TOT.costo)} de la inversión total"><i style="width:${CT[c].costo / TOT.costo * 100}%"></i></div><div class="kv">${kv.map(([a, b]) => `<span>${a}</span><b class="num">${b}</b>`).join('')}</div></div>`).join('');
 
   // ---------- Meta ----------
   const mObj = (o) => byC('Meta', (r) => r.sub === o);
