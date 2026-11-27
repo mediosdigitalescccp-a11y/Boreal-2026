@@ -274,10 +274,11 @@ b { font-weight: 700; }
 .more { margin-top: 10px; font-size: 12px; color: var(--muted); }
 
 /* Creativos por plataforma */
-.cg { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-top: 16px; }
+.cg { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; --cols: 6; }
+.cg > .cgc { flex: 1 1 calc((100% - (var(--cols) - 1) * 14px) / var(--cols)); max-width: 100%; }
 .cgc { background: var(--ivory); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
 .cgc .im { position: relative; height: 200px; background: #0f1a2e; display: grid; place-items: center; overflow: hidden; }
-.cgc .im img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; position: relative; z-index: 1; display: block; }
+.cgc .im img { max-width: 100%; max-height: 200px; width: auto; height: auto; object-fit: contain; position: relative; z-index: 1; display: block; }
 .cgc .im em { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 12px; font-style: normal; font-size: 11.5px; color: var(--muted); font-weight: 600; }
 .cgc .im a.play { position: absolute; z-index: 2; width: 46px; height: 46px; border-radius: 50%; background: var(--red); display: grid; place-items: center; box-shadow: 0 8px 18px rgba(0,0,0,.4); }
 .cgc .im a.play svg { width: 18px; height: 18px; fill: #fff; margin-left: 3px; }
@@ -355,8 +356,10 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
   .idx-box { padding: 22px 18px; }
   .day-k { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #td-k { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cg { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .cg { gap: 10px; }
+  .cg > .cgc { flex-basis: calc((100% - 10px) / 2); }
   .cgc .im { height: 150px; }
+  .cgc .im img { max-height: 150px; }
   .cgc .kv { grid-template-columns: 1fr; }
   .cgc .kv b { text-align: left; margin-bottom: 4px; }
   .chips span { white-space: normal; }
@@ -878,6 +881,7 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
     const top = list.slice(0, st.n);
     $('cg-' + id).innerHTML = top.map((c, i) => `<article class="cgc"><div class="im"><span class="rk">${i + 1}</span><em>${esc(c.ph || c.t)}</em>${c.img ? `<img src="${esc(c.img)}" alt="${esc(c.ph || c.t)}" loading="lazy" onerror="this.remove()">` : ''}${c.href ? `<a class="play" href="${c.href}" target="_blank" rel="noopener" aria-label="Ver video en YouTube"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></a>` : ''}</div>`
       + `<div class="bd"><span class="k">${esc(c.k)}</span>${c.t ? `<b class="n">${esc(c.t)}</b>` : ''}<span style="font-size:11px;color:var(--muted)">${esc(c.d)}</span><div class="kv">${c.kv.map(([a, b]) => `<span>${a}</span><b class="num">${b}</b>`).join('')}</div></div></article>`).join('');
+    { const box = $('cg-' + id), mx = Math.max(1, Math.floor((box.clientWidth + 14) / 194)), rows = Math.ceil(top.length / mx); box.style.setProperty('--cols', Math.max(1, Math.ceil(top.length / rows))); }
     const mb = $('more-' + id); mb.hidden = list.length <= 6; mb.textContent = st.n < list.length ? `Ver todas (${list.length})` : 'Ver menos'; };
   Object.keys(CRE).forEach((id) => { segs('seg-cre-' + id, (v) => { CRE[id].v = v; CRE[id].n = 6; drawGal(id); }); $('more-' + id).addEventListener('click', () => { const st = CRE[id], tot = (id === 'meta' ? POOL.meta().filter((c) => st.v === 'todo' || c.k.includes(st.v)) : POOL[st.v]()).length; st.n = st.n < tot ? tot : 6; drawGal(id); }); });
   const drawCre = () => Object.keys(CRE).forEach(drawGal);
@@ -937,7 +941,7 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
 
   const drawAll = () => { drawDM(); drawDG(); drawMes(); drawObj(); drawPlat(); drawPlatMes(); drawG(); drawSp(); drawCal(); drawDay(); drawCre(); drawAud(); onScroll(); };
   drawAll();
-  let w = innerWidth; addEventListener('resize', () => { if (Math.abs(innerWidth - w) < 40) return; w = innerWidth; drawDM(); drawDG(); drawMes(); drawObj(); drawPlatMes(); drawG(); drawSp(); drawSem(); });
+  let w = innerWidth; addEventListener('resize', () => { if (Math.abs(innerWidth - w) < 40) return; w = innerWidth; drawCre(); drawDM(); drawDG(); drawMes(); drawObj(); drawPlatMes(); drawG(); drawSp(); drawSem(); });
 })();
 </script>
 </body>
