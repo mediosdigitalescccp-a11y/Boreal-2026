@@ -700,14 +700,14 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
     Meta: '<img src="img/logo_meta.png" alt="" style="width:26px;height:26px;object-fit:contain;display:block">',
     Google: '<img src="img/logo_google.png" alt="" style="width:26px;height:26px;object-fit:contain;display:block">',
     Spotify: '<img src="img/logo_spotify.png" alt="" width="42" height="42" style="width:42px;height:42px;display:block;border-radius:50%">',
-    Teads: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#000"/><text x="24" y="31" text-anchor="middle" style="font: 800 21px Montserrat, sans-serif; fill: #fff">t</text></svg>'
+    Teads: '<img src="img/logo_teads.png" alt="" style="width:26px;height:26px;object-fit:contain;display:block">'
   };
   $('chs').innerHTML = [
     ['Meta', rng(byC('Meta')), [['Impresiones', F.int(TM.imp)], ['Interacciones', F.int(TM.inter)], ['Clics en el enlace', F.int(TM.link)], ['CPM', F.usd(TM.costo / TM.imp * 1000)]]],
     ['Google', rng(byC('Google')), [['Impresiones', F.int(TG.imp)], ['Views YouTube', F.int(TGv.views)], ['Clics', F.int(TG.clics)], ['CPM', F.usd(TG.costo / TG.imp * 1000)]]],
     ['Spotify', 'feb · 24 mar – 20 abr', [['Impresiones', F.int(spImp)], ['Video iniciado (mar-abr)', F.int(SP.marabr.video_iniciados)], ['Clics', F.int(spClics)], ['CPM mar-abr', F.usd(SP.marabr.cpm)]]],
     ['Teads', 'febrero', [['Impresiones', F.int(TD.impresiones)], ['Impresiones únicas', F.int(TD.unicos)], ['Finalización de video', F.pct1(TD.video.finalizacion)], ['Visibilidad display', F.pct(TD.display.visibilidad)]]]
-  ].map(([c, r, kv]) => `<div class="chc" style="--c:${CC[c]}"><span class="chc-logo${c === 'Spotify' || c === 'Teads' ? ' full' : ''}" title="${c}">${LOGO[c]}</span><h4>${c}</h4><div class="big num">${F.usd(CT[c].costo)}</div><span class="sub" style="font-size:12px;color:var(--muted)">${r}</span><div class="share-l"><span>Participación en la inversión total</span><b class="num">${F.pct(CT[c].costo / TOT.costo)}</b></div><div class="share" role="img" aria-label="${F.pct(CT[c].costo / TOT.costo)} de la inversión total"><i style="width:${CT[c].costo / TOT.costo * 100}%"></i></div><div class="kv">${kv.map(([a, b]) => `<span>${a}</span><b class="num">${b}</b>`).join('')}</div></div>`).join('');
+  ].map(([c, r, kv]) => `<div class="chc" style="--c:${CC[c]}"><span class="chc-logo${c === 'Spotify' ? ' full' : ''}" title="${c}">${LOGO[c]}</span><h4>${c}</h4><div class="big num">${F.usd(CT[c].costo)}</div><span class="sub" style="font-size:12px;color:var(--muted)">${r}</span><div class="share-l"><span>Participación en la inversión total</span><b class="num">${F.pct(CT[c].costo / TOT.costo)}</b></div><div class="share" role="img" aria-label="${F.pct(CT[c].costo / TOT.costo)} de la inversión total"><i style="width:${CT[c].costo / TOT.costo * 100}%"></i></div><div class="kv">${kv.map(([a, b]) => `<span>${a}</span><b class="num">${b}</b>`).join('')}</div></div>`).join('');
 
   // ---------- Meta ----------
   const mObj = (o) => byC('Meta', (r) => r.sub === o);
