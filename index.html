@@ -17,7 +17,8 @@
   --c-fb: #7f9be0; --c-ig: #e0668d; --c-otras: #8d95a8;
   --r: 18px; --gap: 18px; --shadow: 0 1px 0 rgba(0,0,0,.08), 0 14px 32px rgba(5,10,24,.35);
 }
-* { box-sizing: border-box; }
+* { box-sizing: border-box; font-family: "Montserrat", system-ui, sans-serif; }
+svg text, button, input, select, textarea { font-family: "Montserrat", system-ui, sans-serif !important; }
 html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { margin: 0; font-family: "Montserrat", system-ui, sans-serif; color: var(--ink); background: radial-gradient(1200px 700px at 100% 0%, rgba(215,38,46,.18), transparent 60%) fixed, var(--bg); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
@@ -402,9 +403,9 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
     <div class="kpis" id="kpis"></div>
     <div class="grid mt">
       <section class="card s8">
-        <h3>Inversión e impresiones por mes</h3>
-        <p class="sub">Barras apiladas por canal. Teads y Spotify se registran en los meses en que estuvieron activos.</p>
-        <div class="ctl">Ver <span class="seg" id="seg-mes"><button type="button" data-v="impresiones" aria-pressed="true">Impresiones</button><button type="button" data-v="costo" aria-pressed="false">Inversión</button></span></div>
+        <h3>Inversión, impresiones y alcance por mes</h3>
+        <p class="sub" id="sub-mes">Barras apiladas por canal. Teads y Spotify se registran en los meses en que estuvieron activos.</p>
+        <div class="ctl">Ver <span class="seg" id="seg-mes"><button type="button" data-v="impresiones" aria-pressed="true">Impresiones</button><button type="button" data-v="costo" aria-pressed="false">Inversión</button><button type="button" data-v="alcance" aria-pressed="false">Alcance y usuarios únicos</button></span></div>
         <div class="keys" id="keys-mes"></div>
         <div class="chart" id="c-mes"></div>
       </section>
@@ -670,8 +671,11 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
     if (c === 'Spotify') { const rs = byC('Spotify', (r) => r.mes === k); if (met === 'costo') return sum(rs, 'costo') + (k === '2026-02' ? SP.feb.costo : 0); return sum(rs, 'impresiones'); }
     return sum(byC(c, (r) => r.mes === k), met); }) }));
   let metMes = 'impresiones';
-  const drawMes = () => stack($('c-mes'), cats, porMes(metMes), metMes === 'costo' ? (v) => '$' + F.M(v) : F.M, metMes === 'costo' ? F.usd : F.int);
-  $('keys-mes').innerHTML = CH.map((c) => `<span style="--c:${CC[c]}">${c}</span>`).join('');
+  const SR = [['Alcance Meta (global)', 'var(--c-meta)', (k) => (RM.global_[k] || {}).alcance || 0], ['Usuarios únicos Google · cuenta anterior', 'var(--gold)', (k) => sum(RG.filter((x) => x.mes === k && x.cuenta === 'Anterior'), 'usuarios')], ['Usuarios únicos Google · cuenta nueva', 'var(--red)', (k) => sum(RG.filter((x) => x.mes === k && x.cuenta === 'Nueva'), 'usuarios')]];
+  const drawMes = () => { if (metMes === 'alcance') { grouped($('c-mes'), cats, SR.map(([n, c, f]) => ({ n, c, v: MESES.map(f) })), F.M, F.int, 260);
+      $('keys-mes').innerHTML = SR.map(([n, c]) => `<span style="--c:${c}">${n}</span>`).join(''); $('sub-mes').textContent = 'Alcance mensual de Meta (global) y usuarios únicos de Google por cuenta. Son valores de cada mes, no se suman entre sí ni entre meses; agosto muestra las dos cuentas por el cambio del 25 de agosto y octubre de la cuenta nueva incluye hasta el 1 de noviembre.'; return; }
+    $('keys-mes').innerHTML = CH.map((c) => `<span style="--c:${CC[c]}">${c}</span>`).join(''); $('sub-mes').textContent = 'Barras apiladas por canal. Teads y Spotify se registran en los meses en que estuvieron activos.';
+    stack($('c-mes'), cats, porMes(metMes), metMes === 'costo' ? (v) => '$' + F.M(v) : F.M, metMes === 'costo' ? F.usd : F.int); };
   segs('seg-mes', (v) => { metMes = v; drawMes(); });
 
   // ---------- Dona ----------
