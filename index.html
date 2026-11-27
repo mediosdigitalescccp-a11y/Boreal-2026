@@ -886,7 +886,7 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
   let audK = 'meta.global_';
   const drawAud = () => { const [a, b] = audK.split('.'), A = D.audiencia[a][b], c = a === 'meta' ? 'var(--c-meta)' : 'var(--c-google)', unit = a === 'meta' ? 'alcance' : 'impresiones';
     const gt = A.genero.reduce((s, x) => s + x[1], 0);
-    donut($('c-gen'), A.genero.map(([k, v]) => ({ k, v, c: k === 'Mujeres' ? 'var(--red)' : 'var(--navy)', t: F.int(v) + ' ' + unit })), F.pct((A.genero.find((x) => x[0] === 'Mujeres') || [0, 0])[1] / gt), 'mujeres');
+    donut($('c-gen'), A.genero.map(([k, v]) => ({ k, v, c: k === 'Mujeres' ? 'var(--red)' : 'var(--navy)', t: F.int(v) + ' ' + unit })), F.pct(A.genero.reduce((m, x) => x[1] > m[1] ? x : m)[1] / gt), A.genero.reduce((m, x) => x[1] > m[1] ? x : m)[0].toLowerCase());
     $('keys-gen').innerHTML = A.genero.map(([k, v]) => `<span style="--c:${k === 'Mujeres' ? 'var(--red)' : 'var(--navy)'}">${k} ${F.pct1(v / gt)}</span>`).join('');
     const et = A.edad.reduce((s, x) => s + x[1], 0), rt = A.region.reduce((s, x) => s + x[1], 0);
     hb('hb-edad', A.edad.map(([k, v]) => [k, v / et, F.pct1(v / et)]), c);
