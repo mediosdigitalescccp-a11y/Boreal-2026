@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Boreal · Always On 2026</title>
-<meta name="description" content="Informe de resultados de las campañas Always On de Cerveza Boreal en Meta, Google, Spotify y Teads.">
+<title>Boreal · Resultados 2026</title>
+<meta name="description" content="Informe de resultados de las campañas digitales de Cerveza Boreal en Meta, Google, Spotify y Teads.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -265,6 +265,24 @@ b { font-weight: 700; }
 .th .rk { position: absolute; top: 6px; left: 6px; z-index: 2; background: var(--red); color: #fff; font-size: 10.5px; font-weight: 800; border-radius: 999px; padding: 2px 7px; }
 .more { margin-top: 10px; font-size: 12px; color: var(--muted); }
 
+/* Creativos por plataforma */
+.cg { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; margin-top: 16px; }
+.cgc { background: var(--ivory); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.cgc .im { position: relative; height: 200px; background: #0f1a2e; display: grid; place-items: center; overflow: hidden; }
+.cgc .im img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; position: relative; z-index: 1; display: block; }
+.cgc .im em { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 12px; font-style: normal; font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.cgc .im a.play { position: absolute; z-index: 2; width: 46px; height: 46px; border-radius: 50%; background: var(--red); display: grid; place-items: center; box-shadow: 0 8px 18px rgba(0,0,0,.4); }
+.cgc .im a.play svg { width: 18px; height: 18px; fill: #fff; margin-left: 3px; }
+.cgc .rk { position: absolute; top: 8px; left: 8px; z-index: 2; background: var(--red); color: #fff; font-size: 11px; font-weight: 800; border-radius: 999px; padding: 2px 8px; }
+.cgc .bd { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.cgc .bd b.n { font-size: 12.5px; color: var(--hd); line-height: 1.3; word-break: break-word; }
+.cgc .bd span.k { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+.cgc .kv { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; font-size: 11.5px; color: var(--muted); margin-top: auto; padding-top: 6px; border-top: 1px solid var(--line); }
+.cgc .kv b { color: var(--hd); text-align: right; }
+.cg-more { margin-top: 14px; align-self: center; border: 1px solid var(--line); background: var(--sand); color: var(--hd); font: inherit; font-size: 12px; font-weight: 700; padding: 8px 16px; border-radius: 999px; cursor: pointer; }
+.cg-more:hover { background: var(--red); border-color: var(--red); }
+.cg-more[hidden] { display: none; }
+
 /* Hallazgos */
 .finds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
 .find { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; box-shadow: var(--shadow); position: relative; display: flex; flex-direction: column; }
@@ -329,6 +347,10 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
   .idx-box { padding: 22px 18px; }
   .day-k { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #td-k { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cg { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .cgc .im { height: 150px; }
+  .cgc .kv { grid-template-columns: 1fr; }
+  .cgc .kv b { text-align: left; margin-bottom: 4px; }
   .chips span { white-space: normal; }
 }
 </style>
@@ -341,7 +363,7 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
     <div class="cover-mid">
       <img class="cover-logo" src="img/logo_boreal.png" alt="Cerveza Boreal · El arte de vivir" width="500" height="308">
       <div class="cover-rule"></div>
-      <h1>Always On 2026<span>Resultados del año</span></h1>
+      <h1>Resultados 2026<span>Pauta digital del año</span></h1>
       <p class="cover-sub" id="cover-sub"></p>
     </div>
     <div class="cover-meta">
@@ -433,6 +455,13 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
         <div class="chart" id="c-platmes"></div>
       </section>
     </div>
+    <section class="card mt" id="cre-meta">
+      <h3>Creativos de Meta</h3>
+      <p class="sub">Piezas ordenadas por impresiones del año, con su reparto entre Facebook e Instagram.</p>
+      <div class="ctl">Ver <span class="seg" id="seg-cre-meta"><button type="button" data-v="todo" aria-pressed="true">Todas</button><button type="button" data-v="Alcance" aria-pressed="false">Alcance</button><button type="button" data-v="Interacción" aria-pressed="false">Interacción</button></span></div>
+      <div class="cg" id="cg-meta"></div>
+      <button type="button" class="cg-more" id="more-meta"></button>
+    </section>
   </section>
 
   <section class="ch" id="google" data-ch="03" data-t="Google">
@@ -472,6 +501,13 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
         <div class="fill"><div class="qs" id="qs"></div><p class="sub" id="qs-n" style="margin-top:12px"></p></div>
       </section>
     </div>
+    <section class="card mt" id="cre-google">
+      <h3>Creativos de Google</h3>
+      <p class="sub">Videos de YouTube y banners de Display ordenados por impresiones.</p>
+      <div class="ctl">Ver <span class="seg" id="seg-cre-google"><button type="button" data-v="youtube" aria-pressed="true">YouTube</button><button type="button" data-v="display" aria-pressed="false">Display</button></span></div>
+      <div class="cg" id="cg-google"></div>
+      <button type="button" class="cg-more" id="more-google"></button>
+    </section>
   </section>
 
   <section class="ch" id="audio" data-ch="04" data-t="Spotify y Teads">
@@ -506,6 +542,13 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
         </div>
       </section>
     </div>
+    <section class="card mt" id="cre-audio">
+      <h3>Creativos de Spotify y Teads</h3>
+      <p class="sub">Piezas pautadas en cada plataforma.</p>
+      <div class="ctl">Ver <span class="seg" id="seg-cre-audio"><button type="button" data-v="spotify" aria-pressed="true">Spotify</button><button type="button" data-v="teads" aria-pressed="false">Teads</button></span></div>
+      <div class="cg" id="cg-audio"></div>
+      <button type="button" class="cg-more" id="more-audio"></button>
+    </section>
   </section>
 
   <section class="ch" id="entrega" data-ch="05" data-t="Entrega diaria">
@@ -520,17 +563,8 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
     </section>
   </section>
 
-  <section class="ch" id="creativos" data-ch="06" data-t="Creativos">
-    <div class="ch-h"><span class="ch-n">06</span><span class="ch-k">Escaparate creativo</span><h2>Creativos</h2><p class="ch-lead">Selecciona un canal y luego una pieza para verla en grande con sus resultados. Ordenados por impresiones del año.</p></div>
-    <section class="card">
-      <div class="ctl" style="margin-top:0">Canal <span class="seg" id="seg-cre"><button type="button" data-v="meta" aria-pressed="true">Meta</button><button type="button" data-v="youtube" aria-pressed="false">YouTube</button><button type="button" data-v="display" aria-pressed="false">Display</button><button type="button" data-v="spotify" aria-pressed="false">Spotify</button><button type="button" data-v="teads" aria-pressed="false">Teads</button></span></div>
-      <div class="show"><div class="stage" id="stage"></div><div class="strip" id="strip"></div></div>
-      <p class="more" id="cre-more"></p>
-    </section>
-  </section>
-
-  <section class="ch" id="audiencia" data-ch="07" data-t="Audiencia">
-    <div class="ch-h"><span class="ch-n">07</span><span class="ch-k">A quién llegamos</span><h2>Audiencia</h2><p class="ch-lead">Acumulado del año. En Meta se mide por alcance; en Google, por impresiones.</p></div>
+  <section class="ch" id="audiencia" data-ch="06" data-t="Audiencia">
+    <div class="ch-h"><span class="ch-n">06</span><span class="ch-k">A quién llegamos</span><h2>Audiencia</h2><p class="ch-lead">Acumulado del año. En Meta se mide por alcance; en Google, por impresiones.</p></div>
     <section class="card">
       <div class="ctl" style="margin-top:0">Fuente <span class="seg" id="seg-aud"><button type="button" data-v="meta.global_" aria-pressed="true">Meta · global</button><button type="button" data-v="meta.alcance" aria-pressed="false">Meta · alcance</button><button type="button" data-v="meta.interaccion" aria-pressed="false">Meta · interacción</button><button type="button" data-v="google.video" aria-pressed="false">Google · video</button><button type="button" data-v="google.display" aria-pressed="false">Google · display</button></span></div>
       <div class="grid" style="margin-top:16px">
@@ -541,8 +575,8 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
     </section>
   </section>
 
-  <section class="ch" id="hallazgos" data-ch="08" data-t="Hallazgos">
-    <div class="ch-h"><span class="ch-n">08</span><span class="ch-k">Aprendizajes y oportunidades</span><h2>Hallazgos estratégicos</h2><p class="ch-lead">Insumos para la creatividad, la estrategia de pauta y nuevos momentos de consumo de la marca.</p></div>
+  <section class="ch" id="hallazgos" data-ch="07" data-t="Hallazgos">
+    <div class="ch-h"><span class="ch-n">07</span><span class="ch-k">Aprendizajes y oportunidades</span><h2>Hallazgos estratégicos</h2><p class="ch-lead">Insumos para la creatividad, la estrategia de pauta y nuevos momentos de consumo de la marca.</p></div>
     <div class="finds" id="finds"></div>
     <details class="notes">
       <summary>Notas sobre las cifras</summary>
@@ -821,15 +855,15 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
     teads: () => { const vi = TD.img_video.map((c) => ({ img: c.img, t: c.nombre, k: 'Teads · video', d: 'feb 2026', main: 0, kv: [['Formato', c.nombre], ['Finalización (línea)', F.pct1(TD.video.finalizacion)], ['Visibilidad', F.pct(TD.video.visibilidad)], ['CTR', F.pct2(TD.video.ctr)]] }));
       const di = TD.img_display.map((c) => ({ img: c.img, t: c.nombre, k: 'Teads · display', d: 'feb 2026', main: 0, kv: [['Formato', c.nombre], ['Visibilidad (línea)', F.pct(TD.display.visibilidad)], ['CTR', F.pct2(TD.display.ctr)], ['Tiempo en vista', TD.display.in_view]] })); return vi.concat(di); }
   };
-  let creC = 'meta', creI = 0;
-  const drawStage = (list) => { const c = list[creI];
-    $('stage').innerHTML = `<span class="stage-rank">${String(creI + 1).padStart(2, '0')}</span><div class="stage-img"><span class="ph">${esc(c.t)}</span>${c.img ? `<img src="${esc(c.img)}" alt="${esc(c.t)}" onerror="this.remove()">` : ''}${c.href ? `<a class="play" href="${c.href}" target="_blank" rel="noopener" aria-label="Ver video en YouTube"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></a>` : ''}</div>`
-      + `<div class="stage-t"><small>${esc(c.k)}</small><h4>${esc(c.t)}</h4><p>${esc(c.d)}</p><div class="stage-k">${c.kv.map(([a, b]) => `<div><small>${a}</small><b class="num">${b}</b></div>`).join('')}</div></div>`; };
-  const drawCre = () => { const list = POOL[creC](), top = list.slice(0, 15); creI = Math.min(creI, top.length - 1);
-    $('strip').innerHTML = top.map((c, i) => `<button type="button" class="th" data-i="${i}" aria-pressed="${i === creI}"><span class="rk">${i + 1}</span><span class="im"><em>${esc(c.t)}</em>${c.img ? `<img src="${esc(c.img)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</span><span class="cap"><b class="num">${c.main ? F.M(c.main) : esc(c.k.split('·').pop().trim())}</b><span>${esc(c.t)}</span></span></button>`).join('');
-    $('strip').querySelectorAll('.th').forEach((b) => b.addEventListener('click', () => { creI = +b.dataset.i; $('strip').querySelectorAll('.th').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); drawStage(top); }));
-    drawStage(top); $('cre-more').textContent = list.length > top.length ? `Se muestran las ${top.length} piezas con más impresiones de ${list.length}.` : `${list.length} piezas.`; };
-  segs('seg-cre', (v) => { creC = v; creI = 0; drawCre(); });
+  const CRE = { meta: { v: 'todo', n: 6 }, google: { v: 'youtube', n: 6 }, audio: { v: 'spotify', n: 6 } };
+  const drawGal = (id) => { const st = CRE[id]; let list;
+    if (id === 'meta') list = POOL.meta().filter((c) => st.v === 'todo' || c.k.includes(st.v)); else list = POOL[st.v]();
+    const top = list.slice(0, st.n);
+    $('cg-' + id).innerHTML = top.map((c, i) => `<article class="cgc"><div class="im"><span class="rk">${i + 1}</span><em>${esc(c.t)}</em>${c.img ? `<img src="${esc(c.img)}" alt="${esc(c.t)}" loading="lazy" onerror="this.remove()">` : ''}${c.href ? `<a class="play" href="${c.href}" target="_blank" rel="noopener" aria-label="Ver video en YouTube"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></a>` : ''}</div>`
+      + `<div class="bd"><span class="k">${esc(c.k)}</span><b class="n">${esc(c.t)}</b><span style="font-size:11px;color:var(--muted)">${esc(c.d)}</span><div class="kv">${c.kv.map(([a, b]) => `<span>${a}</span><b class="num">${b}</b>`).join('')}</div></div></article>`).join('');
+    const mb = $('more-' + id); mb.hidden = list.length <= 6; mb.textContent = st.n < list.length ? `Ver todas (${list.length})` : 'Ver menos'; };
+  Object.keys(CRE).forEach((id) => { segs('seg-cre-' + id, (v) => { CRE[id].v = v; CRE[id].n = 6; drawGal(id); }); $('more-' + id).addEventListener('click', () => { const st = CRE[id], tot = (id === 'meta' ? POOL.meta().filter((c) => st.v === 'todo' || c.k.includes(st.v)) : POOL[st.v]()).length; st.n = st.n < tot ? tot : 6; drawGal(id); }); });
+  const drawCre = () => Object.keys(CRE).forEach(drawGal);
 
   // ---------- Audiencia ----------
   let audK = 'meta.global_';
@@ -866,11 +900,11 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
     ];
     $('finds').innerHTML = cards.map(([k, c, t, o]) => `<div class="find" style="--c:${c}"><small>${k}</small><p class="t">${t}</p><p class="op"><b>Oportunidad:</b> ${o}</p></div>`).join(''); }
 
-  $('back-txt').textContent = `Campañas Always On de Cerveza Boreal en Meta, Google, Spotify y Teads · ${F.fecha(desde)} – ${F.fecha(ult)} 2026. Datos al ${F.fecha(ult)} · CCCP UM Nicaragua.`;
+  $('back-txt').textContent = `Campañas de Cerveza Boreal en Meta, Google, Spotify y Teads · ${F.fecha(desde)} – ${F.fecha(ult)} 2026. Datos al ${F.fecha(ult)} · CCCP UM Nicaragua.`;
 
   // ---------- Barra de capítulos e índice ----------
-  const CHS = [...document.querySelectorAll('.ch[data-ch]')], CHC = ['var(--navy)', 'var(--c-meta)', 'var(--red)', 'var(--c-spotify)', 'var(--navy-l)', 'var(--red-l)', 'var(--gold)', 'var(--red)'];
-  const IDX = [['Inversión, impresiones y canales', F.usd0(TOT.costo) + ' invertidos'], ['Global, objetivos y plataformas', F.M(TM.imp) + ' impresiones'], ['Cuenta anterior y nueva', F.M(TGv.views) + ' views'], ['Audio, video y alto impacto', F.M(spImp + TD.impresiones) + ' impresiones'], ['Calendario día por día', days.filter((f) => R.some((r) => r.fecha === f)).length + ' días con pauta'], ['Escaparate de piezas', (D.cre_meta.length + D.cre_video.length + D.cre_display.length) + ' piezas'], ['Género, edad y región', 'Meta y Google'], ['Aprendizajes y oportunidades', '6 hallazgos']];
+  const CHS = [...document.querySelectorAll('.ch[data-ch]')], CHC = ['var(--navy)', 'var(--c-meta)', 'var(--red)', 'var(--c-spotify)', 'var(--navy-l)', 'var(--gold)', 'var(--red)'];
+  const IDX = [['Inversión, impresiones y canales', F.usd0(TOT.costo) + ' invertidos'], ['Global, objetivos y plataformas', F.M(TM.imp) + ' impresiones'], ['Cuenta anterior y nueva', F.M(TGv.views) + ' views'], ['Audio, video y alto impacto', F.M(spImp + TD.impresiones) + ' impresiones'], ['Calendario día por día', days.filter((f) => R.some((r) => r.fecha === f)).length + ' días con pauta'], ['Género, edad y región', 'Meta y Google'], ['Aprendizajes y oportunidades', '6 hallazgos']];
   $('rail-ch').innerHTML = CHS.map((s) => `<a href="#${s.id}" data-t="${s.id}"><i>${s.dataset.ch}</i><span>${s.dataset.t}</span></a>`).join('');
   $('idx-g').innerHTML = CHS.map((s, i) => `<a href="#${s.id}" style="--c:${CHC[i]}"><i>${s.dataset.ch}</i><b>${s.dataset.t}</b><span>${IDX[i][0]}</span><em>${IDX[i][1]}</em></a>`).join('');
   const idx = $('idx'), openIdx = () => { idx.classList.add('on'); $('idx-close').focus(); }, closeIdx = () => { idx.classList.remove('on'); $('idx-open').focus(); };
