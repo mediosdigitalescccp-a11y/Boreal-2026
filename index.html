@@ -190,9 +190,9 @@ b { font-weight: 700; }
 .tl { position: relative; margin-top: 18px; }
 .tl-bar { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 3px; }
 .tl-bar div { height: 34px; border-radius: 6px; background: var(--sand); position: relative; }
-.tl-bar div.a { background: linear-gradient(180deg, var(--navy-l), var(--navy)); }
-.tl-bar div.n { background: linear-gradient(180deg, var(--red-l), var(--red)); }
-.tl-bar div.mix { background: linear-gradient(90deg, var(--navy) 0 77%, var(--red) 77%); }
+.tl-bar div.d { background: linear-gradient(180deg, var(--gold-l), var(--gold)); }
+.tl-bar div.v { background: linear-gradient(180deg, var(--red-l), var(--red)); }
+.tl-bar div.mix { background: linear-gradient(180deg, var(--red) 0 50%, var(--gold) 50%); }
 .tl-m { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 3px; margin-top: 6px; font-size: 10.5px; color: var(--muted); text-align: center; font-weight: 600; }
 
 /* Retención */
@@ -476,22 +476,22 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
   </section>
 
   <section class="ch" id="google" data-ch="03" data-t="Google">
-    <div class="ch-h"><span class="ch-n">03</span><span class="ch-k">YouTube y Display</span><h2>Google: cuenta anterior y cuenta nueva</h2><p class="ch-lead" id="lead-google"></p></div>
+    <div class="ch-h"><span class="ch-n">03</span><span class="ch-k">YouTube y Display</span><h2>Google: YouTube y Display</h2><p class="ch-lead" id="lead-google"></p></div>
     <div class="grid">
       <section class="card s12">
         <h3>Línea de tiempo de la pauta</h3>
-        <p class="sub">Del 1 de enero al 24 de agosto se usó la cuenta anterior (video y display); desde el 25 de agosto, la cuenta nueva (video).</p>
+        <p class="sub">Meses con pauta de Google en el año y formatos activos en cada uno.</p>
         <div class="tl"><div class="tl-bar" id="tl-bar"></div><div class="tl-m" id="tl-m"></div></div>
-        <div class="keys"><span style="--c:var(--navy)">Cuenta anterior</span><span style="--c:var(--red)">Cuenta nueva</span><span style="--c:var(--sand)">Sin pauta</span></div>
+        <div class="keys"><span style="--c:var(--red)">Video (YouTube)</span><span style="--c:var(--gold)">Display</span><span style="--c:var(--sand)">Sin pauta</span></div>
       </section>
       <section class="card s7">
         <h3>Usuarios únicos, frecuencia y CPM por periodo</h3>
-        <p class="sub">Valores de cada periodo; los usuarios únicos no se suman entre periodos. Agosto se divide por el cambio de cuenta.</p>
+        <p class="sub">Valores de cada periodo; los usuarios únicos no se suman entre periodos. Agosto se presenta en dos periodos.</p>
         <div class="tbl-wrap"><table class="tbl" id="tbl-google"></table></div>
       </section>
       <section class="card s5">
-        <h3>Cuenta anterior frente a cuenta nueva</h3>
-        <p class="sub">Desempeño del video en YouTube en cada cuenta.</p>
+        <h3>YouTube y Display</h3>
+        <p class="sub">Desempeño de cada formato en el año.</p>
         <div class="fill"><div class="tbl-wrap"><table class="tbl" id="tbl-cuentas"></table></div></div>
       </section>
       <section class="card s12" id="dg">
@@ -503,7 +503,7 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
       <section class="card s7">
         <h3>Video y display por mes</h3>
         <div class="ctl">Ver <span class="seg" id="seg-g"><button type="button" data-v="impresiones" aria-pressed="true">Impresiones</button><button type="button" data-v="views" aria-pressed="false">Views</button><button type="button" data-v="costo" aria-pressed="false">Inversión</button></span></div>
-        <div class="keys"><span style="--c:var(--navy)">Video · cuenta anterior</span><span style="--c:var(--red)">Video · cuenta nueva</span><span style="--c:var(--gold)">Display</span></div>
+        <div class="keys"><span style="--c:var(--red)">Video (YouTube)</span><span style="--c:var(--gold)">Display</span></div>
         <div class="chart" id="c-g"></div>
       </section>
       <section class="card s5">
@@ -594,7 +594,7 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
       <summary>Notas sobre las cifras</summary>
       <ul>
         <li>Alcance, usuarios únicos, frecuencia y CPM se toman de cada mes o periodo y no se suman entre periodos; en "promedio" se muestra el promedio de los periodos.</li>
-        <li>Google: del 1 de enero al 24 de agosto se usa la cuenta anterior (video y display); desde el 25 de agosto, la cuenta nueva (video).</li>
+        <li>Google: usuarios únicos, frecuencia y CPM se toman de cada periodo y no se suman entre periodos; agosto se presenta en dos periodos (1–24 y 25–31).</li>
         <li>Meta: ER = interacciones / impresiones; Meta incluye las reproducciones de video dentro de las interacciones; los clics en el enlace salen de las campañas de alcance e interacción.</li>
         <li>Spotify en febrero no reporta inversión diaria; se registra el total del mes. Teads reporta los totales de su campaña de febrero.</li>
         <li>Inversión = costo en plataforma en USD.</li>
@@ -757,19 +757,19 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
     box.querySelectorAll('rect[data-k]').forEach((rc) => { const x = D.plat_mes[rc.dataset.k], tot = PL.reduce((s, p) => s + x[p], 0), on = (ev) => tp.show(ev, [F.mes(rc.dataset.k), ...PL.map((p) => `${p}: ${F.int(x[p])} (${F.pct1(x[p] / tot)})`)]); rc.addEventListener('pointermove', on); rc.addEventListener('pointerdown', on); rc.addEventListener('pointerleave', () => tp.hide()); }); };
 
   // ---------- Google ----------
-  $('lead-google').innerHTML = `Google sumó <b>${F.int(TG.imp)}</b> impresiones y <b>${F.int(TGv.views)}</b> views en YouTube con <b>${F.usd(TG.costo)}</b>. En agosto la pauta pasó a una cuenta nueva: desde el 25 de agosto se reporta con su propia data y, por eso, usuarios, frecuencia y CPM se muestran por periodo sin sumarse.`;
-  { const act = (k) => { const rs = byC('Google', (r) => r.mes === k); const a = rs.some((r) => r.cuenta === 'Anterior'), n = rs.some((r) => r.cuenta === 'Nueva'); return a && n ? 'mix' : a ? 'a' : n ? 'n' : ''; };
+  $('lead-google').innerHTML = `Google sumó <b>${F.int(TG.imp)}</b> impresiones y <b>${F.int(TGv.views)}</b> views en YouTube con <b>${F.usd(TG.costo)}</b>. Usuarios únicos, frecuencia y CPM se muestran por periodo y no se suman entre periodos.`;
+  { const act = (k) => { const rs = byC('Google', (r) => r.mes === k); const v = rs.some((r) => r.sub === 'Video'), d = rs.some((r) => r.sub === 'Display'); return v && d ? 'mix' : v ? 'v' : d ? 'd' : ''; };
     $('tl-bar').innerHTML = MESES.map((k) => `<div class="${act(k)}" title="${F.mes(k)}"></div>`).join(''); $('tl-m').innerHTML = MESES.map((k) => `<span>${F.mesc(k)}</span>`).join(''); }
   $('tbl-google').innerHTML = '<thead><tr><th>Periodo</th><th>Formatos</th><th>Usuarios únicos</th><th>Frecuencia</th><th>CPM</th></tr></thead><tbody>'
-    + RG.map((x) => `<tr><td>${x.periodo || F.mes(x.mes)}<span class="tag ${x.cuenta === 'Nueva' ? 'new' : ''}">${x.cuenta === 'Nueva' ? 'nueva' : 'anterior'}</span></td><td>${x.display && x.display.usuarios && x.display.usuarios !== x.usuarios ? 'Video y display' : 'Video'}</td><td class="num">${F.int(x.usuarios)}</td><td class="num">${F.d1(x.frecuencia)}</td><td class="num">${F.usd(x.cpm)}</td></tr>`).join('')
+    + RG.map((x) => `<tr><td>${x.periodo || F.mes(x.mes)}</td><td>${(() => { const rs = byC('Google', (r) => r.mes === x.mes && r.cuenta === x.cuenta), v = rs.some((r) => r.sub === 'Video'), d = rs.some((r) => r.sub === 'Display'); return v && d ? 'Video y display' : d ? 'Display' : 'Video'; })()}</td><td class="num">${F.int(x.usuarios)}</td><td class="num">${F.d1(x.frecuencia)}</td><td class="num">${F.usd(x.cpm)}</td></tr>`).join('')
     + `<tr class="tot"><td>Promedio por periodo</td><td></td><td class="num">${F.int(gAvg('usuarios'))}</td><td class="num">${F.d1(gAvg('frecuencia'))}</td><td class="num">${F.usd(TG.costo / TG.imp * 1000)}</td></tr></tbody>`;
-  $('tbl-cuentas').innerHTML = '<thead><tr><th>Video YouTube</th><th>Anterior</th><th>Nueva</th></tr></thead><tbody>' + [
-    ['Periodo', rng(byC('Google', (r) => r.cuenta === 'Anterior' && r.sub === 'Video')), rng(byC('Google', (r) => r.cuenta === 'Nueva'))],
-    ['Impresiones', F.int(TGa.imp), F.int(TGn.imp)], ['Views', F.int(TGa.views), F.int(TGn.views)], ['VTR', F.pct1(TGa.views / TGa.imp), F.pct1(TGn.views / TGn.imp)],
-    ['CPV', F.usd4(TGa.costo / TGa.views), F.usd4(TGn.costo / TGn.views)], ['CPM', F.usd(TGa.costo / TGa.imp * 1000), F.usd(TGn.costo / TGn.imp * 1000)], ['Clics', F.int(TGa.clics), F.int(TGn.clics)], ['Inversión', F.usd(TGa.costo), F.usd(TGn.costo)]
-  ].map(([a, b, c]) => `<tr><td>${a}</td><td class="num">${b}</td><td class="num">${c}</td></tr>`).join('') + `<tr><td>Display (solo anterior)</td><td class="num">${F.int(TGd.imp)} imp.</td><td class="num">CTR ${F.pct2(TGd.clics / TGd.imp)}</td></tr></tbody>`;
+  $('tbl-cuentas').innerHTML = '<thead><tr><th></th><th>Video (YouTube)</th><th>Display</th></tr></thead><tbody>' + [
+    ['Periodo', rng(byC('Google', (r) => r.sub === 'Video')), rng(byC('Google', (r) => r.sub === 'Display'))],
+    ['Impresiones', F.int(TGv.imp), F.int(TGd.imp)], ['Views / clics', F.int(TGv.views) + ' views', F.int(TGd.clics) + ' clics'], ['VTR / CTR', F.pct1(TGv.views / TGv.imp), F.pct2(TGd.clics / TGd.imp)],
+    ['CPV / CPC', F.usd4(TGv.costo / TGv.views), F.usd(TGd.costo / TGd.clics)], ['CPM', F.usd(TGv.costo / TGv.imp * 1000), F.usd(TGd.costo / TGd.imp * 1000)], ['Clics', F.int(TGv.clics), F.int(TGd.clics)], ['Inversión', F.usd(TGv.costo), F.usd(TGd.costo)]
+  ].map(([a, b, c]) => `<tr><td>${a}</td><td class="num">${b}</td><td class="num">${c}</td></tr>`).join('') + '</tbody>';
   let metG = 'impresiones';
-  const drawG = () => stack($('c-g'), cats, [['Video · cuenta anterior', 'var(--navy)', (r) => r.sub === 'Video' && r.cuenta === 'Anterior'], ['Video · cuenta nueva', 'var(--red)', (r) => r.cuenta === 'Nueva'], ['Display', 'var(--gold)', (r) => r.sub === 'Display']].map(([n, c, f]) => ({ n, c, v: MESES.map((k) => sum(byC('Google', (r) => r.mes === k && f(r)), metG)) })), metG === 'costo' ? (v) => '$' + F.M(v) : F.M, metG === 'costo' ? F.usd : F.int, 240);
+  const drawG = () => stack($('c-g'), cats, [['Video (YouTube)', 'var(--red)', (r) => r.sub === 'Video'], ['Display', 'var(--gold)', (r) => r.sub === 'Display']].map(([n, c, f]) => ({ n, c, v: MESES.map((k) => sum(byC('Google', (r) => r.mes === k && f(r)), metG)) })), metG === 'costo' ? (v) => '$' + F.M(v) : F.M, metG === 'costo' ? F.usd : F.int, 240);
   segs('seg-g', (v) => { metG = v; drawG(); });
   let qO = 'todo'; const drawQ = () => { const v = byC('Google', (r) => r.sub === 'Video' && (qO === 'todo' || (qO === 'a' ? r.cuenta === 'Anterior' : r.cuenta === 'Nueva'))), imp = sum(v, 'impresiones'), q = [['25%', sum(v, 'v25')], ['50%', sum(v, 'v50')], ['75%', sum(v, 'v75')], ['100%', sum(v, 'v100')]];
     $('qs').innerHTML = q.map(([k, n]) => `<div class="q"><span>${k}</span><div class="bar"><i style="width:${n / q[0][1] * 100}%"></i></div><b class="num">${F.pct1(n / imp)}</b></div>`).join('');
@@ -873,7 +873,7 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
   const POOL = {
     meta: () => [...D.cre_meta].sort((a, b) => b.impresiones - a.impresiones).map((c) => ({ img: c.url, t: nomMeta(c.anuncio), k: 'Meta · ' + c.objetivo, d: F.fecha(c.desde) + ' – ' + F.fecha(c.hasta), main: c.impresiones,
       kv: [['Impresiones', F.int(c.impresiones)], ['Facebook', F.pct(c.plat.Facebook / c.impresiones)], ['Instagram', F.pct(c.plat.Instagram / c.impresiones)], ['Meses activos', c.meses.length]] })),
-    youtube: () => [...D.cre_video].sort((a, b) => b.impresiones - a.impresiones).map((c) => ({ img: yt(c.video), href: 'https://www.youtube.com/watch?v=' + c.video, t: '', ph: 'Video de YouTube', k: 'YouTube · cuenta ' + c.cuenta.toLowerCase(), d: F.fecha(c.desde) + ' – ' + F.fecha(c.hasta), main: c.impresiones,
+    youtube: () => [...D.cre_video].sort((a, b) => b.impresiones - a.impresiones).map((c) => ({ img: yt(c.video), href: 'https://www.youtube.com/watch?v=' + c.video, t: '', ph: 'Video de YouTube', k: 'YouTube', d: F.fecha(c.desde) + ' – ' + F.fecha(c.hasta), main: c.impresiones,
       kv: [['Impresiones', F.int(c.impresiones)], ['Views', F.int(c.views)], ['VTR', F.pct1(c.views / c.impresiones)], ['Completo (100%)', c.q && c.q.impresiones ? F.pct1(c.q.v100 / c.q.impresiones) : '—']] })),
     display: () => [...D.cre_display].sort((a, b) => b.impresiones - a.impresiones).map((c) => ({ img: c.img || c.preview, t: c.nombre.replace(/\.(jpg|png)$/i, '').replace(/^BannerWEBBOREAL/i, 'Banner ').replace(/_/g, ' '), k: 'Google Display', d: F.fecha(c.desde) + ' – ' + F.fecha(c.hasta), main: c.impresiones,
       kv: [['Impresiones', F.int(c.impresiones)], ['Clics', F.int(c.clics)], ['CTR', F.pct2(c.clics / c.impresiones)], ['CPM', F.usd(c.costo / c.impresiones * 1000)]] })),
@@ -932,7 +932,7 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
 
   // ---------- Barra de capítulos e índice ----------
   const CHS = [...document.querySelectorAll('.ch[data-ch]')], CHC = ['var(--navy)', 'var(--c-meta)', 'var(--red)', 'var(--c-spotify)', 'var(--navy-l)', 'var(--gold)', 'var(--red)'];
-  const IDX = [['Inversión, impresiones y canales', F.usd0(TOT.costo) + ' invertidos'], ['Global, objetivos y plataformas', F.M(TM.imp) + ' impresiones'], ['Cuenta anterior y nueva', F.M(TGv.views) + ' views'], ['Audio, video y alto impacto', F.M(spImp + TD.impresiones) + ' impresiones'], ['Calendario día por día', days.filter((f) => R.some((r) => r.fecha === f)).length + ' días con pauta'], ['Género, edad y región', 'Meta y Google'], ['Aprendizajes y oportunidades', '6 hallazgos']];
+  const IDX = [['Inversión, impresiones y canales', F.usd0(TOT.costo) + ' invertidos'], ['Global, objetivos y plataformas', F.M(TM.imp) + ' impresiones'], ['YouTube y Display', F.M(TGv.views) + ' views'], ['Audio, video y alto impacto', F.M(spImp + TD.impresiones) + ' impresiones'], ['Calendario día por día', days.filter((f) => R.some((r) => r.fecha === f)).length + ' días con pauta'], ['Género, edad y región', 'Meta y Google'], ['Aprendizajes y oportunidades', '6 hallazgos']];
   $('rail-ch').innerHTML = CHS.map((s) => `<a href="#${s.id}" data-t="${s.id}"><i>${s.dataset.ch}</i><span>${s.dataset.t}</span></a>`).join('');
   $('idx-g').innerHTML = CHS.map((s, i) => `<a href="#${s.id}" style="--c:${CHC[i]}"><i>${s.dataset.ch}</i><b>${s.dataset.t}</b><span>${IDX[i][0]}</span><em>${IDX[i][1]}</em></a>`).join('');
   const idx = $('idx'), openIdx = () => { idx.classList.add('on'); $('idx-close').focus(); }, closeIdx = () => { idx.classList.remove('on'); $('idx-open').focus(); };
