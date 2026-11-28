@@ -681,9 +681,14 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
     if (c === 'Spotify') { const rs = byC('Spotify', (r) => r.mes === k); if (met === 'costo') return sum(rs, 'costo') + (k === '2026-02' ? SP.feb.costo : 0); return sum(rs, 'impresiones'); }
     return sum(byC(c, (r) => r.mes === k), met); }) }));
   let metMes = 'impresiones';
-  const SR = [['Alcance Meta (global)', 'var(--c-meta)', (k) => (RM.global_[k] || {}).alcance || 0], ['Usuarios únicos Google · cuenta anterior', 'var(--gold)', (k) => sum(RG.filter((x) => x.mes === k && x.cuenta === 'Anterior'), 'usuarios')], ['Usuarios únicos Google · cuenta nueva', 'var(--red)', (k) => sum(RG.filter((x) => x.mes === k && x.cuenta === 'Nueva'), 'usuarios')]];
-  const drawMes = () => { if (metMes === 'alcance') { grouped($('c-mes'), cats, SR.map(([n, c, f]) => ({ n, c, v: MESES.map(f) })), F.M, F.int, 260);
-      $('keys-mes').innerHTML = SR.map(([n, c]) => `<span style="--c:${c}">${n}</span>`).join(''); $('sub-mes').textContent = 'Alcance mensual de Meta (global) y usuarios únicos de Google por cuenta. Son valores de cada mes, no se suman entre sí ni entre meses; agosto muestra las dos cuentas por el cambio del 25 de agosto y octubre de la cuenta nueva incluye hasta el 1 de noviembre.'; return; }
+  const gU = (k, cu) => sum(RG.filter((x) => x.mes === k && x.cuenta === cu), 'usuarios');
+  const SR = [['Alcance Meta (global)', 'var(--c-meta)', (k) => (RM.global_[k] || {}).alcance || 0],
+    ['Usuarios únicos Google', 'var(--red)', (k) => k < '2026-08' ? gU(k, 'Anterior') : k > '2026-08' ? gU(k, 'Nueva') : gU(k, 'Anterior')],
+    ['Usuarios únicos Google (25–31 ago)', 'var(--red)', (k) => k === '2026-08' ? gU(k, 'Nueva') : 0, true],
+    ['Usuarios únicos Display', 'var(--gold)', (k) => ((RG.find((x) => x.mes === k && x.display && x.display.usuarios) || {}).display || {}).usuarios || 0]];
+  const k8 = (n) => n;
+  const drawMes = () => { if (metMes === 'alcance') { grouped($('c-mes'), cats, SR.map(([n, c, f, opt]) => ({ n: k8(n), c, opt: true, v: MESES.map(f) })), F.M, F.int, 260);
+      $('keys-mes').innerHTML = SR.filter((x) => !x[3]).map(([n, c]) => `<span style="--c:${c}">${n}</span>`).join(''); $('sub-mes').textContent = 'Alcance mensual de Meta (global) y usuarios únicos de Google (total y Display). Son valores de cada mes y no se suman entre sí ni entre meses; agosto muestra dos barras de Google: del 1 al 24 y del 25 al 31.'; return; }
     $('keys-mes').innerHTML = CH.map((c) => `<span style="--c:${CC[c]}">${c}</span>`).join(''); $('sub-mes').textContent = 'Barras apiladas por canal. Teads y Spotify se registran en los meses en que estuvieron activos.';
     stack($('c-mes'), cats, porMes(metMes), metMes === 'costo' ? (v) => '$' + F.M(v) : F.M, metMes === 'costo' ? F.usd : F.int); };
   segs('seg-mes', (v) => { metMes = v; drawMes(); });
@@ -730,10 +735,10 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
     const W = Math.max(box.clientWidth, 300), m = { t: 16, r: 6, b: 26, l: 50 }, mx = Math.max(...series.flatMap((s) => s.v)) * 1.12 || 1;
     const gw = (W - m.l - m.r) / cats.length, bw = Math.min(22, gw * .8 / series.length), y = (v) => H - m.b - v / mx * (H - m.t - m.b);
     let g = ''; for (let k = 0; k <= 4; k++) { const v = mx / 1.12 * k / 4; g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--line)"></line><text x="${m.l - 8}" y="${y(v) + 3}" text-anchor="end">${fmt(v)}</text>`; }
-    cats.forEach((c, i) => { const x0 = m.l + i * gw + (gw - bw * series.length) / 2; series.forEach((s, j) => { const v = s.v[i] || 0; if (v) g += `<rect x="${x0 + j * bw}" y="${y(v)}" width="${bw - 2}" height="${y(0) - y(v)}" rx="3" style="fill:${s.c}"></rect>`; });
+    cats.forEach((c, i) => { const act = series.filter((s) => s.v[i]), x0 = m.l + i * gw + (gw - bw * act.length) / 2; act.forEach((s, j) => { const v = s.v[i] || 0; if (v) g += `<rect x="${x0 + j * bw}" y="${y(v)}" width="${bw - 2}" height="${y(0) - y(v)}" rx="3" style="fill:${s.c}"></rect>`; });
       g += `<text x="${m.l + i * gw + gw / 2}" y="${H - 8}" text-anchor="middle">${c.l}</text><rect data-i="${i}" x="${m.l + i * gw}" y="${m.t}" width="${gw}" height="${H - m.t - m.b}" style="fill:transparent"></rect>`; });
     box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`; const tp = tipFor(box);
-    box.querySelectorAll('rect[data-i]').forEach((rc) => { const i = +rc.dataset.i, on = (ev) => tp.show(ev, [cats[i].t, ...series.map((s) => s.n + ': ' + (s.v[i] ? tf(s.v[i]) : '—'))]); rc.addEventListener('pointermove', on); rc.addEventListener('pointerdown', on); rc.addEventListener('pointerleave', () => tp.hide()); }); };
+    box.querySelectorAll('rect[data-i]').forEach((rc) => { const i = +rc.dataset.i, on = (ev) => tp.show(ev, [cats[i].t, ...series.filter((s) => !s.opt || s.v[i]).map((s) => s.n + ': ' + (s.v[i] ? tf(s.v[i]) : '—'))]); rc.addEventListener('pointermove', on); rc.addEventListener('pointerdown', on); rc.addEventListener('pointerleave', () => tp.hide()); }); };
   let metObj = 'impresiones'; const catsM = mesesMeta.map((k) => ({ k, l: F.mesc(k), t: F.mes(k) }));
   const drawObj = () => grouped($('c-obj'), catsM, [['Alcance', 'var(--c-rch)', RM.alcance], ['Interacción', 'var(--c-eng)', RM.interaccion]].map(([n, c, rm]) => ({ n, c, v: catsM.map(({ k }) => metObj === 'alcance' ? (rm[k] || {}).alcance || 0 : sum(mObj(n).filter((r) => r.mes === k), metObj)) })), F.M, F.int);
   segs('seg-obj', (v) => { metObj = v; drawObj(); });
