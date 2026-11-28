@@ -508,7 +508,8 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
       </section>
       <section class="card s5">
         <h3>Retención del video</h3>
-        <p class="sub">Cuenta anterior: porcentaje de las impresiones que llegó a cada punto del video.</p>
+        <p class="sub">Video de YouTube en todo el año: porcentaje de las impresiones que llegó a cada punto del video.</p>
+        <div class="ctl">Ver <span class="seg" id="seg-q"><button type="button" data-v="todo" aria-pressed="true">Global</button><button type="button" data-v="a" aria-pressed="false">Ene – 24 ago</button><button type="button" data-v="n" aria-pressed="false">25 ago – 1 nov</button></span></div>
         <div class="fill"><div class="qs" id="qs"></div><p class="sub" id="qs-n" style="margin-top:12px"></p></div>
       </section>
     </div>
@@ -770,9 +771,10 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
   let metG = 'impresiones';
   const drawG = () => stack($('c-g'), cats, [['Video · cuenta anterior', 'var(--navy)', (r) => r.sub === 'Video' && r.cuenta === 'Anterior'], ['Video · cuenta nueva', 'var(--red)', (r) => r.cuenta === 'Nueva'], ['Display', 'var(--gold)', (r) => r.sub === 'Display']].map(([n, c, f]) => ({ n, c, v: MESES.map((k) => sum(byC('Google', (r) => r.mes === k && f(r)), metG)) })), metG === 'costo' ? (v) => '$' + F.M(v) : F.M, metG === 'costo' ? F.usd : F.int, 240);
   segs('seg-g', (v) => { metG = v; drawG(); });
-  { const v = byC('Google', (r) => r.cuenta === 'Anterior' && r.sub === 'Video'), imp = sum(v, 'impresiones'), q = [['25%', sum(v, 'v25')], ['50%', sum(v, 'v50')], ['75%', sum(v, 'v75')], ['100%', sum(v, 'v100')]];
+  let qO = 'todo'; const drawQ = () => { const v = byC('Google', (r) => r.sub === 'Video' && (qO === 'todo' || (qO === 'a' ? r.cuenta === 'Anterior' : r.cuenta === 'Nueva'))), imp = sum(v, 'impresiones'), q = [['25%', sum(v, 'v25')], ['50%', sum(v, 'v50')], ['75%', sum(v, 'v75')], ['100%', sum(v, 'v100')]];
     $('qs').innerHTML = q.map(([k, n]) => `<div class="q"><span>${k}</span><div class="bar"><i style="width:${n / q[0][1] * 100}%"></i></div><b class="num">${F.pct1(n / imp)}</b></div>`).join('');
-    $('qs-n').innerHTML = `De quienes vieron el 25% del video, el <b>${F.pct(q[3][1] / q[0][1])}</b> lo terminó (${F.int(q[3][1])} reproducciones completas).`; }
+    $('qs-n').innerHTML = `De quienes vieron el 25% del video, el <b>${F.pct(q[3][1] / q[0][1])}</b> lo terminó (${F.int(q[3][1])} reproducciones completas de ${F.int(imp)} impresiones).`; };
+  segs('seg-q', (v) => { qO = v; drawQ(); }); drawQ();
 
 
   // ---------- Gráficos diarios (barras + línea) ----------
@@ -912,7 +914,7 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
     const pt = PL.reduce((o, p) => (o[p] = Object.values(D.plat_mes).reduce((s, x) => s + x[p], 0), o), {}), ptt = pt.Facebook + pt.Instagram + pt.Otras, ie = D.plat_obj['Interacción'], iet = ie.Facebook + ie.Instagram + ie.Otras;
     const feb = RM.global_['2026-02'], best = mesesMeta.reduce((a, k) => RM.global_[k].alcance > RM.global_[a].alcance ? k : a, mesesMeta[0]);
     const ea = T(mObj('Alcance')), ei = T(mObj('Interacción'));
-    const vq = byC('Google', (r) => r.cuenta === 'Anterior' && r.sub === 'Video'), comp = sum(vq, 'v100') / sum(vq, 'v25');
+    const vq = byC('Google', (r) => r.sub === 'Video'), comp = sum(vq, 'v100') / sum(vq, 'v25');
     const am = D.audiencia.meta.global_, ed = am.edad.map(([k, a, i]) => [k, a]), et = ed.reduce((s, x) => s + x[1], 0), top2 = [...ed].sort((a, b) => b[1] - a[1]).slice(0, 2);
     const fuera = 1 - (am.region.find((x) => x[0] === 'Managua') || [0, 0])[1] / am.region.reduce((s, x) => s + x[1], 0);
     const cards = [
@@ -921,7 +923,7 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
       ['Lanzamiento', 'var(--navy)', `El lanzamiento de febrero fue el mayor golpe de cobertura del año: <b>${F.int(feb.alcance)}</b> personas en Meta${best === '2026-02' ? ', el alcance mensual más alto' : ''}, apoyado por YouTube, Spotify y Teads a la vez.`, 'Repetir la lógica de lanzamiento multicanal en cada ola clave (nuevas presentaciones, temporadas altas) en lugar de distribuir la inversión de forma plana.'],
       ['Alcance e interacción', 'var(--c-rch)', `La campaña de alcance compra cobertura a <b>${F.usd(ea.costo / ea.imp * 1000)}</b> de CPM. La de interacción logra un <b>ER de ${F.pct1(ei.inter / ei.imp)}</b> (${F.int(ei.inter)} interacciones sobre ${F.int(ei.imp)} impresiones) a <b>${F.usd4(ei.costo / ei.inter)}</b> por interacción, con el ${F.pct(ei.costo / TM.costo)} de la inversión de Meta. El ER es alto porque Meta cuenta las reproducciones de video como interacciones.`, 'Mantener alcance como base de frecuencia y subir el peso de interacción en meses de contenido fuerte para construir comunidad alrededor de la marca.'],
       ['Plataforma', 'var(--c-ig)', `Facebook concentra el <b>${F.pct(pt.Facebook / ptt)}</b> de las impresiones del año, pero en la campaña de interacción Instagram sube a <b>${F.pct(ie.Instagram / iet)}</b>: es donde la marca conversa.`, 'Diseñar piezas nativas para Instagram (reels, historias y colaboraciones) y dejar a Facebook la cobertura masiva de bajo costo.'],
-      ['Video', 'var(--red-l)', `En YouTube, el <b>${F.pct(comp)}</b> de quienes ven el 25% del video llega al final, y el VTR pasó de ${F.pct1(TGa.views / TGa.imp)} en la cuenta anterior a <b>${F.pct1(TGn.views / TGn.imp)}</b> en la nueva.`, 'Abrir con producto y marca en los primeros segundos y sumar cortes de 6 a 15 segundos para frecuencia; la historia completa, para quienes ya la vieron.'],
+      ['Video', 'var(--red-l)', `En YouTube, el <b>${F.pct(comp)}</b> de quienes ven el 25% del video llega al final, con un VTR de <b>${F.pct1(TGv.views / TGv.imp)}</b> en el año (${F.int(TGv.views)} views).`, 'Abrir con producto y marca en los primeros segundos y sumar cortes de 6 a 15 segundos para frecuencia; la historia completa, para quienes ya la vieron.'],
       ['Audiencia', 'var(--gold)', `El núcleo es <b>${top2[0][0]}</b> años (${F.pct(top2[0][1] / et)} del alcance en Meta), seguido de ${top2[1][0]}, y el <b>${F.pct(fuera)}</b> del alcance está fuera de Managua.`, 'Llevar "El arte de vivir" a planes locales en los departamentos (fiestas, deportes y gastronomía) y reforzar el mensaje premium para 25-44 años.']
     ];
     $('finds').innerHTML = cards.map(([k, c, t, o]) => `<div class="find" style="--c:${c}"><small>${k}</small><p class="t">${t}</p><p class="op"><b>Oportunidad:</b> ${o}</p></div>`).join(''); }

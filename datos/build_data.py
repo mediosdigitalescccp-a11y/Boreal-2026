@@ -38,7 +38,7 @@ for r in ga[1:]:
 for r in gn[1:]:
     if g(r, 1) and r[1] >= CORTE:
         diario.append(dict(canal='Google', sub='Video', cuenta='Nueva', campana=r[2], fecha=r[1], mes=mes(r[1]), alcance=I(r[3]), impresiones=I(r[4]),
-                           views=I(r[5]), clics=I(r[8]), costo=round(N(r[7]), 2)))
+                           views=I(r[5]), clics=I(r[8]), costo=round(N(r[7]), 2), v25=I(g(r, 9)), v50=I(g(r, 10)), v75=I(g(r, 11)), v100=I(g(r, 12))))
 # ---------- Spotify ----------
 for r in spf[1:]:
     if g(r, 9): diario.append(dict(canal='Spotify', sub='Video', campana='Spotify · lanzamiento feb', fecha=r[9], mes=mes(r[9]), impresiones=I(r[11]), views=I(r[10]), clics=I(r[12]), costo=None))
@@ -68,9 +68,9 @@ for r in mts[1:]:
                    display=dict(usuarios=I(g(r, 34)), frecuencia=N(g(r, 30)), cpm=N(g(r, 26))) if g(r, 34) else None))
 NEWP = {'AGO': ('2026-08', 'Ago 25–31'), 'SEPT': ('2026-09', None), 'OCT': ('2026-10', 'Oct 6 – Nov 1')}
 for r in gn[1:]:
-    if g(r, 9):
+    if g(r, 13):
         k = [v for c, v in NEWP.items() if '_' + c + '_' in r[2]][0]
-        gm.append(dict(mes=k[0], periodo=k[1], cuenta='Nueva', usuarios=I(r[11]), frecuencia=N(r[9]), cpm=N(r[10]), video=None, display=None))
+        gm.append(dict(mes=k[0], periodo=k[1], cuenta='Nueva', usuarios=I(r[15]), frecuencia=N(r[13]), cpm=N(r[14]), video=None, display=None))
 gm.sort(key=lambda x: (x['mes'], x['cuenta'] == 'Nueva'))
 
 # ---------- Spotify y Teads (totales) ----------
