@@ -541,7 +541,7 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
         <h3 style="margin-top:10px">Mantenimiento</h3>
         <div class="minis" id="sp-ma"></div>
         <p class="sub" style="margin-top:14px">Clics por día</p>
-        <div class="chart" id="c-sp"></div>
+        <div class="chart" id="c-sp" style="flex:1 1 auto;min-height:150px"></div>
       </section>
       <section class="card s12" style="--c:var(--c-teads)">
         <span class="pill">Teads · febrero</span>
@@ -825,7 +825,7 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
   hb('sp-mus', [...SP.feb.dem.musica].filter(([k]) => k !== 'Indefinido').sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, v]) => [k, v]), 'var(--c-spotify)');
   hb('sp-plat', SP.feb.dem.plataforma.map(([k, v]) => [k, v]), 'var(--c-spotify)');
   hb('sp-gen', SP.feb.dem.genero.map(([k, v]) => [k, v]), 'var(--c-spotify)');
-  const drawSp = () => { const box = $('c-sp'), rs = byC('Spotify', (r) => r.sub === 'Display'), W = Math.max(box.clientWidth, 280), H = 150, m = { t: 10, r: 4, b: 22, l: 4 }, mx = Math.max(...rs.map((r) => r.clics)) * 1.15, gw = (W - m.l - m.r) / rs.length, bw = Math.max(2, gw * .66), y = (v) => H - m.b - v / mx * (H - m.t - m.b); let g = '';
+  const drawSp = () => { const box = $('c-sp'); box.innerHTML = ''; const rs = byC('Spotify', (r) => r.sub === 'Display'), W = Math.max(box.clientWidth, 280), H = Math.max(150, box.clientHeight - 6), m = { t: 10, r: 4, b: 22, l: 4 }, mx = Math.max(...rs.map((r) => r.clics)) * 1.15, gw = (W - m.l - m.r) / rs.length, bw = Math.max(2, gw * .66), y = (v) => H - m.b - v / mx * (H - m.t - m.b); let g = '';
     rs.forEach((r, i) => { const x = m.l + i * gw + (gw - bw) / 2; g += `<rect x="${x}" y="${y(r.clics)}" width="${bw}" height="${y(0) - y(r.clics)}" rx="2" style="fill:var(--c-spotify)"></rect>` + (i % 4 === 0 ? `<text x="${x + bw / 2}" y="${H - 6}" text-anchor="middle">${F.fecha(r.fecha)}</text>` : '') + `<rect data-i="${i}" x="${m.l + i * gw}" y="0" width="${gw}" height="${H - m.b}" style="fill:transparent"></rect>`; });
     box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`; const tp = tipFor(box); box.querySelectorAll('rect[data-i]').forEach((rc) => { const r = rs[+rc.dataset.i], on = (ev) => tp.show(ev, [F.fecha(r.fecha), 'Clics: ' + F.int(r.clics), 'Impresiones: ' + F.int(r.impresiones), 'Inversión: ' + F.usd(r.costo)]); rc.addEventListener('pointermove', on); rc.addEventListener('pointerdown', on); rc.addEventListener('pointerleave', () => tp.hide()); }); };
   minis('td-k', [['Inversión', F.usd(TD.costo)], ['Impresiones', F.int(TD.impresiones)], ['Únicas', F.int(TD.unicos)], ['Frecuencia', F.d2(TD.frecuencia)], ['CTR display', F.pct2(TD.display.ctr)], ['Finalización video', F.pct1(TD.video.finalizacion)]]);
@@ -948,7 +948,7 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
 
   const drawAll = () => { drawDM(); drawDG(); drawMes(); drawObj(); drawPlat(); drawPlatMes(); drawG(); drawSp(); drawCal(); drawDay(); drawCre(); drawAud(); onScroll(); };
   drawAll();
-  let w = innerWidth; addEventListener('resize', () => { if (Math.abs(innerWidth - w) < 40) return; w = innerWidth; drawCre(); drawDM(); drawDG(); drawMes(); drawObj(); drawPlatMes(); drawG(); drawSp(); drawSem(); });
+  let w = innerWidth; addEventListener('resize', () => { if (Math.abs(innerWidth - w) < 40) return; w = innerWidth; drawCre(); drawSp(); drawDM(); drawDG(); drawMes(); drawObj(); drawPlatMes(); drawG(); drawSp(); drawSem(); });
 })();
 </script>
 </body>
