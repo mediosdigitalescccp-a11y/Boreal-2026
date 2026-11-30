@@ -275,7 +275,7 @@ b { font-weight: 700; }
 
 /* Creativos por plataforma */
 .cg { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; --cols: 6; }
-.cg > .cgc { flex: 1 1 calc((100% - (var(--cols) - 1) * 14px) / var(--cols)); max-width: 100%; }
+.cg > .cgc { flex: 0 0 calc((100% - (var(--k, var(--cols)) - 1) * 14px) / var(--k, var(--cols))); max-width: 100%; min-width: 0; }
 .cgc { background: var(--ivory); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
 .cgc .im { position: relative; height: 200px; background: #0f1a2e; display: grid; place-items: center; overflow: hidden; }
 .cgc .im img { max-width: 100%; max-height: 200px; width: auto; height: auto; object-fit: contain; position: relative; z-index: 1; display: block; }
@@ -341,7 +341,7 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
   .cover-r { height: 380px; padding-top: 70px; }
   .cover-um { top: 22px; right: 18px; height: 34px; }
   .cover-motto { left: 18px; bottom: 18px; }
-  .cover-meta { grid-template-columns: 1fr 1fr; }
+  .cover-meta { grid-template-columns: 1fr 1fr; } .cover-meta > *:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .chs, .idx-g, .minis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .obj-k { grid-template-columns: 1fr 1fr; }
@@ -357,7 +357,7 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
   .day-k { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #td-k { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cg { gap: 10px; }
-  .cg > .cgc { flex-basis: calc((100% - 10px) / 2); }
+  .cg > .cgc { flex-basis: calc((100% - (var(--k, 2) - 1) * 10px) / var(--k, 2)); }
   .cgc .im { height: 150px; }
   .cgc .im img { max-height: 150px; }
   .cgc .kv { grid-template-columns: 1fr; }
@@ -890,7 +890,10 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
     const top = list.slice(0, st.n);
     $('cg-' + id).innerHTML = top.map((c, i) => `<article class="cgc"><div class="im"><span class="rk">${i + 1}</span><em>${esc(c.ph || c.t)}</em>${c.img ? `<img src="${esc(c.img)}" alt="${esc(c.ph || c.t)}" loading="lazy" onerror="this.remove()">` : ''}${c.href ? `<a class="play" href="${c.href}" target="_blank" rel="noopener" aria-label="Ver video en YouTube"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></a>` : ''}</div>`
       + `<div class="bd"><span class="k">${esc(c.k)}</span>${c.t ? `<b class="n">${esc(c.t)}</b>` : ''}<span style="font-size:11px;color:var(--muted)">${esc(c.d)}</span><div class="kv">${c.kv.map(([a, b]) => `<span>${a}</span><b class="num">${b}</b>`).join('')}</div></div></article>`).join('');
-    { const box = $('cg-' + id), mx = Math.max(1, Math.floor((box.clientWidth + 14) / 194)), rows = Math.ceil(top.length / mx); box.style.setProperty('--cols', Math.max(1, Math.ceil(top.length / rows))); }
+    { const box = $('cg-' + id), n = box.children.length, mx = Math.max(1, box.clientWidth < 500 ? Math.floor((box.clientWidth + 10) / 150) : Math.floor((box.clientWidth + 14) / 194)), rows = Math.max(1, Math.ceil(n / mx)), base = Math.floor(n / rows), extra = n % rows;
+      // filas parejas: cada fila lleva base o base+1 tarjetas y siempre ocupa todo el ancho
+      let i = 0; for (let r = 0; r < rows; r++) { const k = base + (r < extra ? 1 : 0); for (let j = 0; j < k && i < n; j++, i++) box.children[i].style.setProperty('--k', k); }
+      box.style.setProperty('--cols', Math.max(1, Math.ceil(n / rows))); }
     const mb = $('more-' + id); mb.hidden = list.length <= 6; mb.textContent = st.n < list.length ? `Ver todas (${list.length})` : 'Ver menos'; };
   Object.keys(CRE).forEach((id) => { segs('seg-cre-' + id, (v) => { CRE[id].v = v; CRE[id].n = 6; drawGal(id); }); $('more-' + id).addEventListener('click', () => { const st = CRE[id], tot = (id === 'meta' ? POOL.meta().filter((c) => st.v === 'todo' || c.k.includes(st.v)) : POOL[st.v]()).length; st.n = st.n < tot ? tot : 6; drawGal(id); }); });
   const drawCre = () => Object.keys(CRE).forEach(drawGal);
