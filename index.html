@@ -588,7 +588,7 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
   </section>
 
   <section class="ch" id="hallazgos" data-ch="07" data-t="Hallazgos">
-    <div class="ch-h"><span class="ch-n">07</span><span class="ch-k">Aprendizajes y oportunidades</span><h2>Hallazgos estratégicos</h2><p class="ch-lead">Insumos para la creatividad, la estrategia de pauta y nuevos momentos de consumo de la marca.</p></div>
+    <div class="ch-h"><span class="ch-n">07</span><span class="ch-k">Aprendizajes y oportunidades</span><h2>Hallazgos estratégicos</h2><p class="ch-lead">Cierre de la campaña de noviembre y aprendizajes del año: insumos para la creatividad, la estrategia de pauta y nuevos momentos de consumo.</p></div>
     <div class="finds" id="finds"></div>
     <details class="notes">
       <summary>Notas sobre las cifras</summary>
@@ -615,7 +615,7 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
   <div class="conf">Documento confidencial · Elaborado por CCCP UM Nicaragua para Cerveza Boreal. Prohibida su distribución sin autorización.</div>
 </footer>
 
-<script src="datos.js?v=202611302000"></script>
+<script src="datos.js?v=202612011100"></script>
 <script>
 (() => {
   const D = window.BR_DATA, R = D.diario, SP = D.spotify, TD = D.teads;
@@ -922,7 +922,18 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
     const vq = byC('Google', (r) => r.sub === 'Video'), comp = sum(vq, 'v100') / sum(vq, 'v25');
     const am = D.audiencia.meta.global_, ed = am.edad.map(([k, a, i]) => [k, a]), et = ed.reduce((s, x) => s + x[1], 0), top2 = [...ed].sort((a, b) => b[1] - a[1]).slice(0, 2);
     const fuera = 1 - (am.region.find((x) => x[0] === 'Managua') || [0, 0])[1] / am.region.reduce((s, x) => s + x[1], 0);
-    const cards = [
+    // Cierre de la campaña de noviembre
+    const mN = R.filter((r) => r.canal === 'Meta' && r.mes === '2026-11'), mO = R.filter((r) => r.canal === 'Meta' && r.mes === '2026-10');
+    const nN = RM.global_['2026-11'], nO = RM.global_['2026-10'], dN = new Set(mN.map((r) => r.fecha)).size;
+    const lkN = sum(mN, 'link'), lkO = sum(mO, 'link'), cpcN = sum(mN, 'costo') / (lkN || 1), cpcO = sum(mO, 'costo') / (lkO || 1);
+    const ctrN = sum(mN, 'clics') / sum(mN, 'impresiones'), ctrO = sum(mO, 'clics') / sum(mO, 'impresiones');
+    const creN = D.cre_meta.filter((c) => c.desde >= '2026-11-20').sort((a, b) => b.impresiones - a.impresiones), cTop = creN[0], cImp = creN.reduce((s0, c) => s0 + c.impresiones, 0);
+    const cardsNov = [
+      ['Cierre de noviembre · cobertura', 'var(--red)', `En <b>${dN} días</b> de pauta la campaña de noviembre llegó a <b>${F.int(nN.alcance)}</b> personas en Meta con una frecuencia sana de <b>${F.d2(nN.frecuencia)}</b>: el ${F.pct(nN.alcance / nO.alcance)} de la cobertura de todo octubre con menos de la mitad de las impresiones.`, 'Usar ráfagas cortas e intensas como esta en los picos de consumo de diciembre (aguinaldo, Purísima, fin de año) para llegar a mucha gente sin saturarla.'],
+      ['Cierre de noviembre · acción', 'var(--navy)', `Noviembre fue el mes con más clics al enlace del segundo semestre: <b>${F.int(lkN)}</b>${lkN > lkO ? ` (${F.pct(lkN / lkO - 1)} más que octubre)` : ''}, a <b>${F.usd(cpcN)}</b> por clic${cpcN < cpcO ? `, ${F.pct(1 - cpcN / cpcO)} más eficiente que el mes anterior` : ''}, y el CTR ${ctrN > ctrO ? 'subió' : 'se mantuvo'} a <b>${F.pct2(ctrN)}</b>.`, 'Aprovechar ese interés con un destino claro en diciembre: puntos de venta, promociones de temporada o un localizador para comprar Boreal cerca.'],
+      ['Cierre de noviembre · creatividad', 'var(--gold)', cTop ? `Las piezas nuevas de fin de mes sumaron <b>${F.int(cImp)}</b> impresiones en una semana; <b>${esc(cTop.anuncio.replace(/_/g, ' '))}</b> lideró con <b>${F.int(cTop.impresiones)}</b>, lo que confirma que el territorio de compartir y los momentos con amigos conectan con la audiencia.` : '', 'Convertir "compartir" en el eje creativo de diciembre: reuniones, brindis y comidas de fin de año con Boreal en el centro.']
+    ].filter((c) => c[2]);
+    const cards = [...cardsNov,
       ['Momento de consumo', 'var(--red)', `La campaña de interacción responde mejor el <b>${DIAS[bd]}</b> (${F.pct2(byD[bd])} frente a ${F.pct2(restD)} del resto de días)` + (fin >= sem ? `, y de viernes a domingo interactúa al <b>${F.pct2(fin)}</b> contra ${F.pct2(sem)} de lunes a miércoles.` : `: la conversación ocurre entre semana (<b>${F.pct2(sem)}</b> de lunes a miércoles frente a ${F.pct2(fin)} de viernes a domingo), cuando la audiencia planifica.`),
         fin >= sem ? 'Concentrar el contenido conversacional y los boosts de viernes a domingo, asociando Boreal a reuniones, comidas y celebraciones del fin de semana.' : 'Publicar el contenido conversacional de lunes a miércoles para instalar el plan ("¿con quién este fin de semana?") y reservar el fin de semana para recordación en el momento de consumo.'],
       ['Lanzamiento', 'var(--navy)', `El lanzamiento de febrero fue el mayor golpe de cobertura del año: <b>${F.int(feb.alcance)}</b> personas en Meta${best === '2026-02' ? ', el alcance mensual más alto' : ''}, apoyado por YouTube, Spotify y Teads a la vez.`, 'Repetir la lógica de lanzamiento multicanal en cada ola clave (nuevas presentaciones, temporadas altas) en lugar de distribuir la inversión de forma plana.'],
