@@ -615,7 +615,7 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
   <div class="conf">Documento confidencial · Elaborado por CCCP UM Nicaragua para Cerveza Boreal. Prohibida su distribución sin autorización.</div>
 </footer>
 
-<script src="datos.js?v=202612011100"></script>
+<script src="datos.js?v=202612021930"></script>
 <script>
 (() => {
   const D = window.BR_DATA, R = D.diario, SP = D.spotify, TD = D.teads;
@@ -645,19 +645,21 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
   const CT = { Meta: { imp: TM.imp, costo: TM.costo, clics: TM.clics }, Google: { imp: TG.imp, costo: TG.costo, clics: TG.clics }, Spotify: { imp: spImp, costo: spCosto, clics: spClics }, Teads: { imp: TD.impresiones, costo: TD.costo, clics: TD.display.clics + sum(TD.cre_video, 'clics') } };
   const TOT = { imp: CH.reduce((s, c) => s + CT[c].imp, 0), costo: CH.reduce((s, c) => s + CT[c].costo, 0), clics: CH.reduce((s, c) => s + CT[c].clics, 0) };
   const RM = D.res_meta, mesesMeta = Object.keys(RM.global_).sort(), avg = (a) => a.reduce((s, x) => s + x, 0) / (a.length || 1);
-  const mAvg = (o, k) => avg(Object.values(o).map((x) => x[k]));
+  const mesAbierto = (() => { const d = new Date(D.actualizado + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + 1); return d.getUTCDate() === 1 ? '' : D.actualizado.slice(0, 7); })();
+  // El promedio mensual usa solo meses cerrados: el mes en curso tiene pocos días y bajaría el promedio
+  const mAvg = (o, k) => { const ks = Object.keys(o).filter((m) => m !== mesAbierto); return avg((ks.length ? ks : Object.keys(o)).map((m) => o[m][k])); };
   const RG = D.res_google, gAvg = (k) => avg(RG.map((x) => x[k]));
   const desde = R.reduce((a, r) => r.fecha < a ? r.fecha : a, '9999');
 
   $('cv-per').textContent = F.fecha(desde) + ' – ' + F.fecha(ult) + ' 2026';
   $('cv-act').textContent = F.fecha(ult) + ' 2026' + (enCurso ? ' (día en curso)' : '');
   $('cover-sub').textContent = 'Desempeño de la pauta digital de Cerveza Boreal durante el año: lanzamiento, mantenimiento y olas de comunicación en Meta, Google, Spotify y Teads.';
-  $('lead').innerHTML = `Entre el ${F.fecha(desde)} y el ${F.fecha(ult)}, Boreal sumó <b>${F.int(TOT.imp)}</b> impresiones con una inversión de <b>${F.usd(TOT.costo)}</b>. Meta llegó a un promedio de <b>${F.int(mAvg(RM.global_, 'alcance'))}</b> usuarios al mes y YouTube acumuló <b>${F.int(TGv.views)}</b> views, con un CPM general de <b>${F.usd(TOT.costo / TOT.imp * 1000)}</b>.`;
+  $('lead').innerHTML = `Entre el ${F.fecha(desde)} y el ${F.fecha(ult)}, Boreal sumó <b>${F.int(TOT.imp)}</b> impresiones con una inversión de <b>${F.usd(TOT.costo)}</b>. Meta llegó a un promedio de <b>${F.int(mAvg(RM.global_, 'alcance'))}</b> usuarios al mes${mesAbierto ? ' (meses cerrados)' : ''} y YouTube acumuló <b>${F.int(TGv.views)}</b> views, con un CPM general de <b>${F.usd(TOT.costo / TOT.imp * 1000)}</b>.`;
 
   $('kpis').innerHTML = [
     ['Inversión total', F.usd(TOT.costo), '4 canales', 'var(--red)'],
     ['Impresiones', F.int(TOT.imp), 'CPM ' + F.usd(TOT.costo / TOT.imp * 1000), 'var(--navy)'],
-    ['Alcance Meta · promedio mensual', F.int(mAvg(RM.global_, 'alcance')), 'frecuencia ' + F.d2(mAvg(RM.global_, 'frecuencia')), 'var(--c-meta)'],
+    ['Alcance Meta · promedio mensual', F.int(mAvg(RM.global_, 'alcance')), 'frecuencia ' + F.d2(mAvg(RM.global_, 'frecuencia')) + (mesAbierto ? ' · meses cerrados' : ''), 'var(--c-meta)'],
     ['Usuarios Google · promedio por periodo', F.int(gAvg('usuarios')), 'frecuencia ' + F.d2(gAvg('frecuencia')), 'var(--c-google)'],
     ['Views en YouTube', F.int(TGv.views), 'VTR ' + F.pct1(TGv.views / TGv.imp) + ' · CPV ' + F.usd4(TGv.costo / TGv.views), 'var(--red-l)'],
     ['Interacciones Meta', F.int(TM.inter), 'ER ' + F.pct2(TM.inter / TM.imp), 'var(--gold)']
@@ -927,11 +929,11 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
     const nN = RM.global_['2026-11'], nO = RM.global_['2026-10'], dN = new Set(mN.map((r) => r.fecha)).size;
     const lkN = sum(mN, 'link'), lkO = sum(mO, 'link'), cpcN = sum(mN, 'costo') / (lkN || 1), cpcO = sum(mO, 'costo') / (lkO || 1);
     const ctrN = sum(mN, 'clics') / sum(mN, 'impresiones'), ctrO = sum(mO, 'clics') / sum(mO, 'impresiones');
-    const creN = D.cre_meta.filter((c) => c.desde >= '2026-11-20').sort((a, b) => b.impresiones - a.impresiones), cTop = creN[0], cImp = creN.reduce((s0, c) => s0 + c.impresiones, 0);
+    const inN = (c) => (c.imp_mes || {})['2026-11'] || 0, creN = D.cre_meta.filter((c) => c.desde >= '2026-11-20' && inN(c)).sort((a, b) => inN(b) - inN(a)), cTop = creN[0], cImp = creN.reduce((s0, c) => s0 + inN(c), 0);
     const cardsNov = [
       ['Cierre de noviembre · cobertura', 'var(--red)', `En <b>${dN} días</b> de pauta la campaña de noviembre llegó a <b>${F.int(nN.alcance)}</b> usuarios en Meta con una frecuencia sana de <b>${F.d2(nN.frecuencia)}</b>: el ${F.pct(nN.alcance / nO.alcance)} de la cobertura de todo octubre con menos de la mitad de las impresiones.`, 'Usar ráfagas cortas e intensas como esta en los picos de consumo de diciembre (aguinaldo, Purísima, fin de año) para llegar a mucha gente sin saturarla.'],
       ['Cierre de noviembre · acción', 'var(--navy)', `Noviembre fue el mes con más clics al enlace del segundo semestre: <b>${F.int(lkN)}</b>${lkN > lkO ? ` (${F.pct(lkN / lkO - 1)} más que octubre)` : ''}, a <b>${F.usd(cpcN)}</b> por clic${cpcN < cpcO ? `, ${F.pct(1 - cpcN / cpcO)} más eficiente que el mes anterior` : ''}, y el CTR ${ctrN > ctrO ? 'subió' : 'se mantuvo'} a <b>${F.pct2(ctrN)}</b>.`, 'Aprovechar ese interés con un destino claro en diciembre: puntos de venta, promociones de temporada o un localizador para comprar Boreal cerca.'],
-      ['Cierre de noviembre · creatividad', 'var(--gold)', cTop ? `Las piezas nuevas de fin de mes sumaron <b>${F.int(cImp)}</b> impresiones en una semana; <b>${esc(cTop.anuncio.replace(/_/g, ' '))}</b> lideró con <b>${F.int(cTop.impresiones)}</b>, lo que confirma que el territorio de compartir y los momentos con amigos conectan con la audiencia.` : '', 'Convertir "compartir" en el eje creativo de diciembre: reuniones, brindis y comidas de fin de año con Boreal en el centro.']
+      ['Cierre de noviembre · creatividad', 'var(--gold)', cTop ? `Las piezas nuevas de fin de mes sumaron <b>${F.int(cImp)}</b> impresiones en una semana; <b>${esc(cTop.anuncio.replace(/_/g, ' '))}</b> lideró con <b>${F.int(inN(cTop))}</b>, lo que confirma que el territorio de compartir y los momentos con amigos conectan con la audiencia.` : '', 'Convertir "compartir" en el eje creativo de diciembre: reuniones, brindis y comidas de fin de año con Boreal en el centro.']
     ].filter((c) => c[2]);
     const cards = [...cardsNov,
       ['Momento de consumo', 'var(--red)', `La campaña de interacción responde mejor el <b>${DIAS[bd]}</b> (${F.pct2(byD[bd])} frente a ${F.pct2(restD)} del resto de días)` + (fin >= sem ? `, y de viernes a domingo interactúa al <b>${F.pct2(fin)}</b> contra ${F.pct2(sem)} de lunes a miércoles.` : `: la conversación ocurre entre semana (<b>${F.pct2(sem)}</b> de lunes a miércoles frente a ${F.pct2(fin)} de viernes a domingo), cuando la audiencia planifica.`),

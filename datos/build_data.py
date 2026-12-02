@@ -18,7 +18,7 @@ def obj(c):
 
 # ---------- Meta diario (bloque global) + clics en el enlace (bloques RCH y ENG) ----------
 lk = {}
-for di, ci, li in ((30, 31, 40), (48, 49, 58)):
+for di, ci, li in ((29, 30, 39), (49, 50, 59)):
     for r in fb[1:]:
         if g(r, di): lk[(r[di], r[ci])] = I(g(r, li))
 diario = []
@@ -52,12 +52,12 @@ def lista(ci, cf, cp):
     v = [(I(r[ci]), N(r[cf]), N(r[cp])) for r in fb[1:] if g(r, ci)]
     assert len(v) == len(mm), (len(v), mm)
     return {m: dict(alcance=a, frecuencia=round(f, 2), cpm=round(p, 2)) for m, (a, p, f) in zip(mm, [(x[0], x[1], x[2]) for x in v])}
-# columnas: Reach Nuevo, CPM Nuevo, Frec
+# columnas: Year-Month, Reach Nuevo, CPM Nuevo, Frec (meses sin pauta vienen vacíos)
 def lista2(ci):
-    v = [(I(r[ci]), N(r[ci + 1]), N(r[ci + 2])) for r in fb[1:] if g(r, ci)]
-    assert len(v) == len(mm), (len(v), mm)
-    return {m: dict(alcance=a, cpm=round(p, 2), frecuencia=round(f, 2)) for m, (a, p, f) in zip(mm, v)}
-res_meta = dict(global_=lista2(11), alcance=lista2(42), interaccion=lista2(60))
+    v = {mes(r[ci]): dict(alcance=I(r[ci + 1]), cpm=round(N(r[ci + 2]), 2), frecuencia=round(N(r[ci + 3]), 2)) for r in fb[1:] if g(r, ci) and g(r, ci + 1)}
+    assert sorted(v) == sorted(mm), (sorted(v), mm)
+    return v
+res_meta = dict(global_=lista2(13), alcance=lista2(43), interaccion=lista2(63))
 gm = []  # periodos de Google
 lab = lambda m: m
 for r in mts[1:]:
@@ -98,21 +98,22 @@ teads = dict(periodo='feb 2026', costo=N(t[1]), impresiones=I(t[2]), unicos=I(t[
 
 # ---------- Creativos ----------
 objc = collections.defaultdict(set)
-for di, ni, o in ((67, 68, 'Alcance'), (75, 76, 'Interacción')):
+for di, ni, o in ((69, 70, 'Alcance'), (77, 78, 'Interacción')):
     for r in fb[1:]:
         if g(r, di): objc[r[ni]].add(o)
 cm = collections.OrderedDict()
-for r in sorted([r for r in fb[1:] if g(r, 20)], key=lambda r: r[20]):
-    n = r[21]; p = {'facebook': 'Facebook', 'instagram': 'Instagram'}.get(r[23], 'Otras')
-    o = cm.setdefault(n, dict(anuncio=n, impresiones=0, plat={'Facebook': 0, 'Instagram': 0, 'Otras': 0}, desde=r[20], hasta=r[20], url='', meses=set()))
-    o['impresiones'] += I(r[25]); o['plat'][p] += I(r[25]); o['hasta'] = r[20]; o['meses'].add(mes(r[20]))
-    if g(r, 22): o['url'] = r[22]
+for r in sorted([r for r in fb[1:] if g(r, 19)], key=lambda r: r[19]):
+    n = r[20]; p = {'facebook': 'Facebook', 'instagram': 'Instagram'}.get(r[22], 'Otras')
+    o = cm.setdefault(n, dict(anuncio=n, impresiones=0, plat={'Facebook': 0, 'Instagram': 0, 'Otras': 0}, desde=r[19], hasta=r[19], url='', meses=set()))
+    o['impresiones'] += I(r[24]); o['plat'][p] += I(r[24]); o['hasta'] = r[19]; o['meses'].add(mes(r[19]))
+    o.setdefault('imp_mes', {}); o['imp_mes'][mes(r[19])] = o['imp_mes'].get(mes(r[19]), 0) + I(r[24])
+    if g(r, 21): o['url'] = r[21]
 plat_mes = collections.defaultdict(lambda: {'Facebook': 0, 'Instagram': 0, 'Otras': 0})
 for r in fb[1:]:
-    if g(r, 20): plat_mes[mes(r[20])][{'facebook': 'Facebook', 'instagram': 'Instagram'}.get(r[23], 'Otras')] += I(r[25])
+    if g(r, 19): plat_mes[mes(r[19])][{'facebook': 'Facebook', 'instagram': 'Instagram'}.get(r[22], 'Otras')] += I(r[24])
 # Desglose de plataforma por objetivo (bloques RCH / ENG)
 plat_obj = {}
-for di, pi, ii, o in ((67, 69, 72, 'Alcance'), (75, 77, 80, 'Interacción')):
+for di, pi, ii, o in ((69, 71, 74, 'Alcance'), (77, 79, 82, 'Interacción')):
     d = {'Facebook': 0, 'Instagram': 0, 'Otras': 0}
     for r in fb[1:]:
         if g(r, di): d[{'facebook': 'Facebook', 'instagram': 'Instagram'}.get(r[pi], 'Otras')] += I(r[ii])
