@@ -100,13 +100,13 @@ teads = dict(periodo='feb 2026', costo=N(t[1]), impresiones=I(t[2]), unicos=I(t[
 objc = collections.defaultdict(set)
 for di, ni, o in ((69, 70, 'Alcance'), (77, 78, 'Interacción')):
     for r in fb[1:]:
-        if g(r, di): objc[r[ni]].add(o)
+        if g(r, di): objc[(r[ni], mes(r[di]))].add(o)
 cm = collections.OrderedDict()
 for r in sorted([r for r in fb[1:] if g(r, 19)], key=lambda r: r[19]):
     n = r[20]; p = {'facebook': 'Facebook', 'instagram': 'Instagram'}.get(r[22], 'Otras')
-    o = cm.setdefault(n, dict(anuncio=n, impresiones=0, plat={'Facebook': 0, 'Instagram': 0, 'Otras': 0}, desde=r[19], hasta=r[19], url='', meses=set()))
-    o['impresiones'] += I(r[24]); o['plat'][p] += I(r[24]); o['hasta'] = r[19]; o['meses'].add(mes(r[19]))
-    o.setdefault('imp_mes', {}); o['imp_mes'][mes(r[19])] = o['imp_mes'].get(mes(r[19]), 0) + I(r[24])
+    # Un registro por creativo y mes: las piezas que siguen corriendo al mes siguiente no mezclan resultados
+    o = cm.setdefault((n, mes(r[19])), dict(anuncio=n, mes=mes(r[19]), impresiones=0, plat={'Facebook': 0, 'Instagram': 0, 'Otras': 0}, desde=r[19], hasta=r[19], url=''))
+    o['impresiones'] += I(r[24]); o['plat'][p] += I(r[24]); o['hasta'] = r[19]
     if g(r, 21): o['url'] = r[21]
 plat_mes = collections.defaultdict(lambda: {'Facebook': 0, 'Instagram': 0, 'Otras': 0})
 for r in fb[1:]:
@@ -120,7 +120,8 @@ for di, pi, ii, o in ((69, 71, 74, 'Alcance'), (77, 79, 82, 'Interacción')):
     plat_obj[o] = d
 cre_meta = []
 for o in cm.values():
-    o['objetivo'] = ' y '.join(sorted(objc.get(o['anuncio'], []))) or 'Global'; o['meses'] = sorted(o['meses']); cre_meta.append(o)
+    o['objetivo'] = ' y '.join(sorted(objc.get((o['anuncio'], o['mes']), []))) or 'Global'
+    o['otros_meses'] = sorted(m for (a, m) in cm if a == o['anuncio'] and m != o['mes']); cre_meta.append(o)
 vids = collections.OrderedDict()
 for r in ga[1:]:
     if g(r, 34) and r[34] < CORTE:

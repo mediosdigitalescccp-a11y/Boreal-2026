@@ -140,6 +140,9 @@ b { font-weight: 700; }
 .keys span.ln::before { height: 3px; border-radius: 2px; width: 14px; }
 
 /* Controles */
+.msel { display: inline-flex; align-items: center; gap: 8px; }
+.msel select { appearance: none; -webkit-appearance: none; background: var(--panel-2, rgba(255,255,255,.08)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9a24a' stroke-width='3'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center / 12px; color: inherit; border: 1px solid var(--line, rgba(255,255,255,.18)); border-radius: 999px; padding: 7px 30px 7px 14px; font-size: 12px; font-weight: 700; letter-spacing: 0; text-transform: none; cursor: pointer; }
+.msel select option { color: #12203a; }
 .ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 12px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
 .seg { display: inline-flex; flex-wrap: wrap; background: var(--sand); border-radius: 999px; padding: 3px; gap: 2px; }
 .seg button { border: 0; background: transparent; font: inherit; font-size: 12px; letter-spacing: 0; text-transform: none; font-weight: 600; color: var(--muted); padding: 6px 13px; border-radius: 999px; cursor: pointer; }
@@ -468,8 +471,8 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
     </div>
     <section class="card mt" id="cre-meta">
       <h3>Creativos de Meta</h3>
-      <p class="sub">Piezas ordenadas por impresiones del año, con su reparto entre Facebook e Instagram.</p>
-      <div class="ctl">Ver <span class="seg" id="seg-cre-meta"><button type="button" data-v="todo" aria-pressed="true">Todas</button><button type="button" data-v="Alcance" aria-pressed="false">Alcance</button><button type="button" data-v="Interacción" aria-pressed="false">Interacción</button></span></div>
+      <p class="sub">Piezas ordenadas por impresiones, con su reparto entre Facebook e Instagram. Cada pieza muestra sus resultados por mes: si siguió corriendo al mes siguiente, aparece por separado en cada mes.</p>
+      <div class="ctl">Ver <span class="seg" id="seg-cre-meta"><button type="button" data-v="todo" aria-pressed="true">Todas</button><button type="button" data-v="Alcance" aria-pressed="false">Alcance</button><button type="button" data-v="Interacción" aria-pressed="false">Interacción</button></span><label class="msel">Mes <select id="sel-cre-mes" aria-label="Mes de los creativos"></select></label></div>
       <div class="cg" id="cg-meta"></div>
       <button type="button" class="cg-more" id="more-meta"></button>
     </section>
@@ -615,7 +618,7 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
   <div class="conf">Documento confidencial · Elaborado por CCCP UM Nicaragua para Cerveza Boreal. Prohibida su distribución sin autorización.</div>
 </footer>
 
-<script src="datos.js?v=202612021930"></script>
+<script src="datos.js?v=202612022000"></script>
 <script>
 (() => {
   const D = window.BR_DATA, R = D.diario, SP = D.spotify, TD = D.teads;
@@ -875,8 +878,8 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
   const yt = (id) => `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`;
   const nomMeta = (n) => n.replace(/_/g, ' ');
   const POOL = {
-    meta: () => [...D.cre_meta].sort((a, b) => b.impresiones - a.impresiones).map((c) => ({ img: c.url, t: nomMeta(c.anuncio), k: 'Meta · ' + c.objetivo, d: F.fecha(c.desde) + ' – ' + F.fecha(c.hasta), main: c.impresiones,
-      kv: [['Impresiones', F.int(c.impresiones)], ['Facebook', F.pct(c.plat.Facebook / c.impresiones)], ['Instagram', F.pct(c.plat.Instagram / c.impresiones)], ['Meses activos', c.meses.length]] })),
+    meta: () => [...D.cre_meta].sort((a, b) => b.impresiones - a.impresiones).map((c) => ({ img: c.url, t: nomMeta(c.anuncio), k: 'Meta · ' + c.objetivo + ' · ' + MESL[+c.mes.slice(5) - 1], d: (c.desde === c.hasta ? F.fecha(c.desde) : F.fecha(c.desde) + ' – ' + F.fecha(c.hasta)) + (c.otros_meses.length ? ' · también en ' + c.otros_meses.map((m) => MES[+m.slice(5) - 1]).join(', ') : ''), main: c.impresiones, mes: c.mes,
+      kv: [['Impresiones', F.int(c.impresiones)], ['Facebook', F.pct(c.plat.Facebook / c.impresiones)], ['Instagram', F.pct(c.plat.Instagram / c.impresiones)], ['Mes', MESL[+c.mes.slice(5) - 1]]] })),
     youtube: () => [...D.cre_video].sort((a, b) => b.impresiones - a.impresiones).map((c) => ({ img: yt(c.video), href: 'https://www.youtube.com/watch?v=' + c.video, t: '', ph: 'Video de YouTube', k: 'YouTube', d: F.fecha(c.desde) + ' – ' + F.fecha(c.hasta), main: c.impresiones,
       kv: [['Impresiones', F.int(c.impresiones)], ['Views', F.int(c.views)], ['VTR', F.pct1(c.views / c.impresiones)], ['Completo (100%)', c.q && c.q.impresiones ? F.pct1(c.q.v100 / c.q.impresiones) : '—']] })),
     display: () => [...D.cre_display].sort((a, b) => b.impresiones - a.impresiones).map((c) => ({ img: c.img || c.preview, t: c.nombre.replace(/\.(jpg|png)$/i, '').replace(/^BannerWEBBOREAL/i, 'Banner ').replace(/_/g, ' '), k: 'Google Display', d: F.fecha(c.desde) + ' – ' + F.fecha(c.hasta), main: c.impresiones,
@@ -888,7 +891,7 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
   };
   const CRE = { meta: { v: 'todo', n: 6 }, google: { v: 'youtube', n: 6 }, audio: { v: 'spotify', n: 6 } };
   const drawGal = (id) => { const st = CRE[id]; let list;
-    if (id === 'meta') list = POOL.meta().filter((c) => st.v === 'todo' || c.k.includes(st.v)); else list = POOL[st.v]();
+    if (id === 'meta') list = POOL.meta().filter((c) => (st.v === 'todo' || c.k.includes(st.v)) && (creMes === 'todo' || c.mes === creMes)); else list = POOL[st.v]();
     const top = list.slice(0, st.n);
     $('cg-' + id).innerHTML = top.map((c, i) => `<article class="cgc"><div class="im"><span class="rk">${i + 1}</span><em>${esc(c.ph || c.t)}</em>${c.img ? `<img src="${esc(c.img)}" alt="${esc(c.ph || c.t)}" loading="lazy" onerror="this.remove()">` : ''}${c.href ? `<a class="play" href="${c.href}" target="_blank" rel="noopener" aria-label="Ver video en YouTube"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></a>` : ''}</div>`
       + `<div class="bd"><span class="k">${esc(c.k)}</span>${c.t ? `<b class="n">${esc(c.t)}</b>` : ''}<span style="font-size:11px;color:var(--muted)">${esc(c.d)}</span><div class="kv">${c.kv.map(([a, b]) => `<span>${a}</span><b class="num">${b}</b>`).join('')}</div></div></article>`).join('');
@@ -897,7 +900,11 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
       let i = 0; for (let r = 0; r < rows; r++) { const k = base + (r < extra ? 1 : 0); for (let j = 0; j < k && i < n; j++, i++) box.children[i].style.setProperty('--k', k); }
       box.style.setProperty('--cols', Math.max(1, Math.ceil(n / rows))); }
     const mb = $('more-' + id); mb.hidden = list.length <= 6; mb.textContent = st.n < list.length ? `Ver todas (${list.length})` : 'Ver menos'; };
-  Object.keys(CRE).forEach((id) => { segs('seg-cre-' + id, (v) => { CRE[id].v = v; CRE[id].n = 6; drawGal(id); }); $('more-' + id).addEventListener('click', () => { const st = CRE[id], tot = (id === 'meta' ? POOL.meta().filter((c) => st.v === 'todo' || c.k.includes(st.v)) : POOL[st.v]()).length; st.n = st.n < tot ? tot : 6; drawGal(id); }); });
+  Object.keys(CRE).forEach((id) => { segs('seg-cre-' + id, (v) => { CRE[id].v = v; CRE[id].n = 6; drawGal(id); }); $('more-' + id).addEventListener('click', () => { const st = CRE[id], tot = (id === 'meta' ? POOL.meta().filter((c) => (st.v === 'todo' || c.k.includes(st.v)) && (creMes === 'todo' || c.mes === creMes)) : POOL[st.v]()).length; st.n = st.n < tot ? tot : 6; drawGal(id); }); });
+  let creMes = 'todo';
+  { const sm = $('sel-cre-mes'), ms = [...new Set(D.cre_meta.map((c) => c.mes))].sort().reverse();
+    sm.innerHTML = '<option value="todo">Todos los meses</option>' + ms.map((m) => `<option value="${m}">${MESL[+m.slice(5) - 1]}</option>`).join('');
+    sm.addEventListener('change', () => { creMes = sm.value; CRE.meta.n = 6; drawGal('meta'); }); }
   const drawCre = () => Object.keys(CRE).forEach(drawGal);
 
   // ---------- Audiencia ----------
@@ -929,11 +936,11 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
     const nN = RM.global_['2026-11'], nO = RM.global_['2026-10'], dN = new Set(mN.map((r) => r.fecha)).size;
     const lkN = sum(mN, 'link'), lkO = sum(mO, 'link'), cpcN = sum(mN, 'costo') / (lkN || 1), cpcO = sum(mO, 'costo') / (lkO || 1);
     const ctrN = sum(mN, 'clics') / sum(mN, 'impresiones'), ctrO = sum(mO, 'clics') / sum(mO, 'impresiones');
-    const inN = (c) => (c.imp_mes || {})['2026-11'] || 0, creN = D.cre_meta.filter((c) => c.desde >= '2026-11-20' && inN(c)).sort((a, b) => inN(b) - inN(a)), cTop = creN[0], cImp = creN.reduce((s0, c) => s0 + inN(c), 0);
+    const creN = D.cre_meta.filter((c) => c.mes === '2026-11' && c.desde >= '2026-11-20').sort((a, b) => b.impresiones - a.impresiones), cTop = creN[0], cImp = creN.reduce((s0, c) => s0 + c.impresiones, 0);
     const cardsNov = [
       ['Cierre de noviembre · cobertura', 'var(--red)', `En <b>${dN} días</b> de pauta la campaña de noviembre llegó a <b>${F.int(nN.alcance)}</b> usuarios en Meta con una frecuencia sana de <b>${F.d2(nN.frecuencia)}</b>: el ${F.pct(nN.alcance / nO.alcance)} de la cobertura de todo octubre con menos de la mitad de las impresiones.`, 'Usar ráfagas cortas e intensas como esta en los picos de consumo de diciembre (aguinaldo, Purísima, fin de año) para llegar a mucha gente sin saturarla.'],
       ['Cierre de noviembre · acción', 'var(--navy)', `Noviembre fue el mes con más clics al enlace del segundo semestre: <b>${F.int(lkN)}</b>${lkN > lkO ? ` (${F.pct(lkN / lkO - 1)} más que octubre)` : ''}, a <b>${F.usd(cpcN)}</b> por clic${cpcN < cpcO ? `, ${F.pct(1 - cpcN / cpcO)} más eficiente que el mes anterior` : ''}, y el CTR ${ctrN > ctrO ? 'subió' : 'se mantuvo'} a <b>${F.pct2(ctrN)}</b>.`, 'Aprovechar ese interés con un destino claro en diciembre: puntos de venta, promociones de temporada o un localizador para comprar Boreal cerca.'],
-      ['Cierre de noviembre · creatividad', 'var(--gold)', cTop ? `Las piezas nuevas de fin de mes sumaron <b>${F.int(cImp)}</b> impresiones en una semana; <b>${esc(cTop.anuncio.replace(/_/g, ' '))}</b> lideró con <b>${F.int(inN(cTop))}</b>, lo que confirma que el territorio de compartir y los momentos con amigos conectan con la audiencia.` : '', 'Convertir "compartir" en el eje creativo de diciembre: reuniones, brindis y comidas de fin de año con Boreal en el centro.']
+      ['Cierre de noviembre · creatividad', 'var(--gold)', cTop ? `Las piezas nuevas de fin de mes sumaron <b>${F.int(cImp)}</b> impresiones en una semana; <b>${esc(cTop.anuncio.replace(/_/g, ' '))}</b> lideró con <b>${F.int(cTop.impresiones)}</b>, lo que confirma que el territorio de compartir y los momentos con amigos conectan con la audiencia.` : '', 'Convertir "compartir" en el eje creativo de diciembre: reuniones, brindis y comidas de fin de año con Boreal en el centro.']
     ].filter((c) => c[2]);
     const cards = [...cardsNov,
       ['Momento de consumo', 'var(--red)', `La campaña de interacción responde mejor el <b>${DIAS[bd]}</b> (${F.pct2(byD[bd])} frente a ${F.pct2(restD)} del resto de días)` + (fin >= sem ? `, y de viernes a domingo interactúa al <b>${F.pct2(fin)}</b> contra ${F.pct2(sem)} de lunes a miércoles.` : `: la conversación ocurre entre semana (<b>${F.pct2(sem)}</b> de lunes a miércoles frente a ${F.pct2(fin)} de viernes a domingo), cuando la audiencia planifica.`),
