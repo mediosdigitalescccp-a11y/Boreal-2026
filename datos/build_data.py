@@ -107,7 +107,9 @@ for r in sorted([r for r in fb[1:] if g(r, 19)], key=lambda r: r[19]):
     # Un registro por creativo y mes: las piezas que siguen corriendo al mes siguiente no mezclan resultados
     o = cm.setdefault((n, mes(r[19])), dict(anuncio=n, mes=mes(r[19]), impresiones=0, plat={'Facebook': 0, 'Instagram': 0, 'Otras': 0}, desde=r[19], hasta=r[19], url=''))
     o['impresiones'] += I(r[24]); o['plat'][p] += I(r[24]); o['hasta'] = r[19]
-    if g(r, 21): o['url'] = r[21]
+    if g(r, 21): o.setdefault('_u', collections.Counter())[r[21]] += I(r[24])
+for o in cm.values():
+    if o.get('_u'): o['url'] = o.pop('_u').most_common(1)[0][0]  # imagen del anuncio con más impresiones (hay anuncios distintos con el mismo nombre)
 plat_mes = collections.defaultdict(lambda: {'Facebook': 0, 'Instagram': 0, 'Otras': 0})
 for r in fb[1:]:
     if g(r, 19): plat_mes[mes(r[19])][{'facebook': 'Facebook', 'instagram': 'Instagram'}.get(r[22], 'Otras')] += I(r[24])
