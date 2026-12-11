@@ -101,15 +101,39 @@ objc = collections.defaultdict(set)
 for di, ni, o in ((69, 70, 'Alcance'), (77, 78, 'Interacción')):
     for r in fb[1:]:
         if g(r, di): objc[(r[ni], mes(r[di]))].add(o)
-cm = collections.OrderedDict()
+# Un registro por pieza: si varios anuncios comparten nombre pero tienen creativo distinto, cada creativo va por separado
+import re, os, subprocess, hashlib
+_CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '.imgcache'); os.makedirs(_CACHE, exist_ok=True)
+def _hash(u):
+    f = os.path.join(_CACHE, hashlib.md5(_ukey(u).encode()).hexdigest())
+    if not os.path.exists(f): subprocess.run(['curl', '-sL', '-m', '30', '-o', f, u])
+    try:
+        from PIL import Image
+        im = Image.open(f).convert('L').resize((9, 8)); px = list(im.getdata())
+        return [px[r * 9 + c] > px[r * 9 + c + 1] for r in range(8) for c in range(8)]
+    except Exception: return None
+def _ukey(u):
+    m = re.search(r'/(\d+_\d+_\d+)_n\.', u)
+    if m: return m.group(1)
+    m = re.search(r'[?&](?:d|url)=([^&]+)', u); return m.group(1) if m else u.split('?')[0]
+def _igual(a, b): return a is not None and b is not None and sum(x != y for x, y in zip(a, b)) <= 10
+cm = collections.OrderedDict(); _grp = {}
 for r in sorted([r for r in fb[1:] if g(r, 19)], key=lambda r: r[19]):
-    n = r[20]; p = {'facebook': 'Facebook', 'instagram': 'Instagram'}.get(r[22], 'Otras')
-    # Un registro por creativo y mes: las piezas que siguen corriendo al mes siguiente no mezclan resultados
-    o = cm.setdefault((n, mes(r[19])), dict(anuncio=n, mes=mes(r[19]), impresiones=0, plat={'Facebook': 0, 'Instagram': 0, 'Otras': 0}, desde=r[19], hasta=r[19], url=''))
+    n = r[20]; p = {'facebook': 'Facebook', 'instagram': 'Instagram'}.get(r[22], 'Otras'); m = mes(r[19])
+    u = r[21] if g(r, 21) else ''; uk = _ukey(u) if u else ''
+    gs = _grp.setdefault((n, m), [])  # grupos de creativos [clave, hash, urls]
+    gi = next((i for i, x in enumerate(gs) if uk in x[2]), None)
+    if gi is None and u:
+        h = _hash(u); gi = next((i for i, x in enumerate(gs) if _igual(h, x[1])), None)
+        if gi is None: gs.append([uk, h, {uk}]); gi = len(gs) - 1
+        else: gs[gi][2].add(uk)
+    gi = gi or 0
+    if not gs: gs.append(['', None, {''}])
+    o = cm.setdefault((n, m, gi), dict(anuncio=n, mes=m, impresiones=0, plat={'Facebook': 0, 'Instagram': 0, 'Otras': 0}, desde=r[19], hasta=r[19], url=''))
     o['impresiones'] += I(r[24]); o['plat'][p] += I(r[24]); o['hasta'] = r[19]
-    if g(r, 21): o.setdefault('_u', collections.Counter())[r[21]] += I(r[24])
+    if u: o.setdefault('_u', collections.Counter())[u] += I(r[24])
 for o in cm.values():
-    if o.get('_u'): o['url'] = o.pop('_u').most_common(1)[0][0]  # imagen del anuncio con más impresiones (hay anuncios distintos con el mismo nombre)
+    if o.get('_u'): o['url'] = o.pop('_u').most_common(1)[0][0]
 plat_mes = collections.defaultdict(lambda: {'Facebook': 0, 'Instagram': 0, 'Otras': 0})
 for r in fb[1:]:
     if g(r, 19): plat_mes[mes(r[19])][{'facebook': 'Facebook', 'instagram': 'Instagram'}.get(r[22], 'Otras')] += I(r[24])
@@ -123,7 +147,7 @@ for di, pi, ii, o in ((69, 71, 74, 'Alcance'), (77, 79, 82, 'Interacción')):
 cre_meta = []
 for o in cm.values():
     o['objetivo'] = ' y '.join(sorted(objc.get((o['anuncio'], o['mes']), []))) or 'Global'
-    o['otros_meses'] = sorted(m for (a, m) in cm if a == o['anuncio'] and m != o['mes']); cre_meta.append(o)
+    o['otros_meses'] = sorted({m for (a, m, _) in cm if a == o['anuncio'] and m != o['mes']}); cre_meta.append(o)
 vids = collections.OrderedDict()
 for r in ga[1:]:
     if g(r, 34) and r[34] < CORTE:
