@@ -502,7 +502,9 @@ svg text { font-family: 'Montserrat', sans-serif; }
 html.embed, html.embed body { background: transparent !important; }
 html.embed body::before, html.embed body::after, html.embed .side, html.embed .hero, html.embed #kpis, html.embed .cierre, html.embed footer, html.embed .wrap:has(> .kpis), html.embed .wrap:has(> .cierre) { display: none !important; }
 html.embed .main { margin-left: 0 !important; }
-html.embed { --bg: #16223a; --card: rgba(34, 49, 79, .94); --line: rgba(212, 165, 72, .42); }
+html.embed .rol { display: none !important; }
+html.embed main.wrap > section:first-child, html.embed main.wrap > section:first-child > :first-child { margin-top: 0 !important; padding-top: 0 !important; }
+html.embed body, html.embed .main, html.embed main.wrap { margin-top: 0 !important; padding-top: 0 !important; }
 html.embed main.wrap, html.embed .wrap { padding: 0 !important; }
 @media (min-width: 981px) and (max-width: 1280px) { html.embed .rol { grid-template-columns: 300px minmax(0, 1fr) !important; } html.embed .rol .card:last-child { grid-column: 1 / -1 !important; } }
 </style>

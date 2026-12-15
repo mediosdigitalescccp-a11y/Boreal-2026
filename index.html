@@ -384,6 +384,22 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
 .hu-cmp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .hu-cmp div { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
 .hu-cmp small { display: block; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--muted); } .hu-cmp b { display: block; font-size: 20px; font-weight: 800; color: var(--hd); margin-top: 4px; } .hu-link a { color: var(--red); font-weight: 700; }
 </style>
+<style id="hu-skin">
+/* Capítulo Heavy Up con el estilo propio de su campaña (negro y dorado) */
+#heavyup { position: relative; isolation: isolate; padding-bottom: 48px;
+  --paper: rgba(22, 20, 17, .9); --paper-2: rgba(30, 27, 22, .95); --line: rgba(232, 184, 82, .5); --ink: #f6f1e7; --muted: #cfc5ae; --hd: #f6f1e7;
+  --gold: #f2bf4b; --gold-l: #ffd979; --navy-l: #8a7d62; --navy: #cfc5ae; --red: #f2bf4b; --c-meta: #f2bf4b; --c-google: #f7e3a6; --sand: rgba(242, 191, 75, .12); }
+#heavyup::before { content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; left: calc(50% - 50vw); width: 100vw;
+  background: linear-gradient(rgba(14, 13, 11, .45), rgba(14, 13, 11, .45)), url(heavy-up/img/fondo.webp) center / cover fixed, #161514;
+  border-top: 1px solid rgba(232, 184, 82, .5); border-bottom: 1px solid rgba(232, 184, 82, .5); }
+#heavyup .ch-k { color: var(--gold); }
+#heavyup .ch-h h2 { text-transform: uppercase; letter-spacing: .01em; }
+#heavyup .ch-h h2::after { content: ''; display: block; width: 220px; height: 3px; margin-top: 10px; background: linear-gradient(90deg, #a8741a, #f2bf4b 40%, #ffe08f 60%, transparent); }
+#heavyup .card, #heavyup .kpi { box-shadow: 0 14px 32px rgba(0, 0, 0, .45); }
+#heavyup .kpi b, #heavyup .card h3, #heavyup .hu-cmp b { color: var(--gold); }
+#heavyup .seg button[aria-pressed="true"] { background: var(--gold); color: #1a1408; }
+#heavyup .kpi::before { background: var(--gold) !important; }
+</style>
 </head>
 <body>
 
@@ -595,11 +611,11 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
         <h3>Diciembre día a día</h3>
         <p class="sub" id="sub-hud">Impresiones por día: pauta de mantenimiento y Heavy Up.</p>
         <div class="ctl">Ver <span class="seg" id="seg-hud"><button type="button" data-v="impresiones" aria-pressed="true">Impresiones</button><button type="button" data-v="costo" aria-pressed="false">Inversión</button></span></div>
-        <div class="keys"><span style="--c:var(--navy-l)">Mantenimiento y boost</span><span style="--c:var(--gold)">Heavy Up · Meta</span><span style="--c:var(--red)">Heavy Up · YouTube</span></div>
+        <div class="keys"><span style="--c:var(--navy-l)">Mantenimiento y boost</span><span style="--c:var(--gold)">Heavy Up · Meta</span><span style="--c:var(--c-google)">Heavy Up · YouTube</span></div>
         <div class="chart" id="c-hud"></div>
       </section>
     </div>
-    <div class="hu-emb mt"><iframe id="hu-frame" src="heavy-up/index.html?embed=1&v=202612160400" title="Reporte del Heavy Up" loading="eager" scrolling="no"></iframe>
+    <div class="hu-emb mt"><iframe id="hu-frame" src="heavy-up/index.html?embed=1&v=202612160500" title="Reporte del Heavy Up" loading="eager" scrolling="no"></iframe>
     </div>
   </section>
 
@@ -655,7 +671,7 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
   <div class="conf">Documento confidencial · Elaborado por CCCP UM Nicaragua para Cerveza Boreal. Prohibida su distribución sin autorización.</div>
 </footer>
 
-<script src="datos.js?v=202612160400"></script>
+<script src="datos.js?v=202612160500"></script>
 <script>
 (() => {
   const D = window.BR_DATA, R = D.diario, SP = D.spotify, TD = D.teads;
@@ -988,7 +1004,7 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
     const dcats = dias.map((f) => ({ k: f, l: String(+f.slice(8)), t: F.fecha(f) + (f === ult && enCurso ? ' (día en curso)' : '') }));
     let met = 'impresiones';
     const draw = () => { const by = (f, fn) => dias.map((d) => sum(dic.filter((r) => r.fecha === d && fn(r)), f));
-      stack($('c-hud'), dcats, [{ n: 'Mantenimiento y boost', c: 'var(--navy-l)', v: by(met, (r) => !esHU(r)) }, { n: 'Heavy Up · Meta', c: 'var(--gold)', v: by(met, (r) => esHU(r) && r.canal === 'Meta') }, { n: 'Heavy Up · YouTube', c: 'var(--red)', v: by(met, (r) => esHU(r) && r.canal === 'Google') }],
+      stack($('c-hud'), dcats, [{ n: 'Mantenimiento y boost', c: 'var(--navy-l)', v: by(met, (r) => !esHU(r)) }, { n: 'Heavy Up · Meta', c: 'var(--gold)', v: by(met, (r) => esHU(r) && r.canal === 'Meta') }, { n: 'Heavy Up · YouTube', c: 'var(--c-google)', v: by(met, (r) => esHU(r) && r.canal === 'Google') }],
         met === 'costo' ? (v) => '$' + Math.round(v) : (v) => v >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : Math.round(v / 1000) + 'K', met === 'costo' ? F.usd : F.int); };
     segs('seg-hud', (v) => { met = v; $('sub-hud').textContent = (v === 'costo' ? 'Inversión' : 'Impresiones') + ' por día: pauta de mantenimiento y Heavy Up.'; draw(); });
     draw(); return draw;
