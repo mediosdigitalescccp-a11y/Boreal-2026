@@ -371,6 +371,7 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
 </style>
 <style id="heavy-up">
 .hu-hb { gap: 14px; margin-top: 18px; } .hu-hb .hb-r { grid-template-columns: minmax(120px, 46%) 1fr 56px; }
+.hu-emb iframe { display: block; width: 100%; border: 0; height: 2400px; background: transparent; }
 .hu-link { margin: 4px 0 0; font-size: 12.5px; color: var(--muted); text-align: justify; }
 .hu-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
 .hu-g div { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
@@ -597,17 +598,8 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
         <div class="keys"><span style="--c:var(--navy-l)">Mantenimiento y boost</span><span style="--c:var(--gold)">Heavy Up · Meta</span><span style="--c:var(--red)">Heavy Up · YouTube</span></div>
         <div class="chart" id="c-hud"></div>
       </section>
-      <section class="card s6 hu-p">
-        <h3>Heavy Up · Meta</h3>
-        <p class="sub">Datos propios de la campaña de alcance.</p>
-        <div class="hu-g" id="hu-meta"></div>
-      </section>
-      <section class="card s6 hu-p">
-        <h3>Heavy Up · YouTube</h3>
-        <p class="sub">Datos propios de la campaña de video.</p>
-        <div class="hu-g" id="hu-yt"></div>
-      </section>
-      <p class="s12 hu-link">Alcance, usuarios únicos, frecuencia y CPM son los de cada campaña y no se suman entre plataformas. Detalle completo en su reporte: <a href="https://mediosdigitalescccp-a11y.github.io/Boreal-Heavy-Up/" target="_blank" rel="noopener">Boreal · Heavy Up</a></p>
+    </div>
+    <div class="hu-emb mt"><iframe id="hu-frame" src="heavy-up/index.html?embed=1&v=202612160400" title="Reporte del Heavy Up" loading="eager" scrolling="no"></iframe>
     </div>
   </section>
 
@@ -663,7 +655,7 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
   <div class="conf">Documento confidencial · Elaborado por CCCP UM Nicaragua para Cerveza Boreal. Prohibida su distribución sin autorización.</div>
 </footer>
 
-<script src="datos.js?v=202612160300"></script>
+<script src="datos.js?v=202612160400"></script>
 <script>
 (() => {
   const D = window.BR_DATA, R = D.diario, SP = D.spotify, TD = D.teads;
@@ -881,7 +873,7 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
   minis('td-k', [['Inversión', F.usd(TD.costo)], ['Impresiones', F.int(TD.impresiones)], ['Únicas', F.int(TD.unicos)], ['Frecuencia', F.d2(TD.frecuencia)], ['CTR display', F.pct2(TD.display.ctr)], ['Finalización video', F.pct1(TD.video.finalizacion)]]);
   $('td-d').innerHTML = '<thead><tr><th>Creativo</th><th>Imp.</th><th>CTR</th><th>Visib.</th></tr></thead><tbody>' + [...TD.cre_display].sort((a, b) => b.ctr - a.ctr).map((c) => `<tr><td>${esc(c.nombre)}</td><td class="num">${F.M(c.impresiones)}</td><td class="num">${F.pct2(c.ctr)}</td><td class="num">${F.pct(c.visibilidad)}</td></tr>`).join('') + '</tbody>';
   $('td-v').innerHTML = '<thead><tr><th>Creativo</th><th>Imp.</th><th>CTR</th><th>Final.</th></tr></thead><tbody>' + [...TD.cre_video].sort((a, b) => b.impresiones - a.impresiones).map((c) => `<tr><td>${esc(c.nombre)}</td><td class="num">${F.M(c.impresiones)}</td><td class="num">${F.pct2(c.ctr)}</td><td class="num">${F.pct1(c.finalizacion)}</td></tr>`).join('') + '</tbody>';
-  const ES = { 'Running & Jogging': 'Running y trote', 'Tennis': 'Tenis', 'Outdoor activities': 'Actividades al aire libre', 'Car racing': 'Automovilismo', "Beauty & Fashion - children's clothing": 'Belleza y moda · ropa infantil', 'Beauty & Fashion - beauty': 'Belleza y moda · belleza', 'Hobbies & Entertainment - people': 'Entretenimiento · personas', 'Events - soporting events': 'Eventos deportivos', 'Hobbies & Entertainment - sports': 'Entretenimiento · deportes', 'Household with children': 'Hogares con hijos', 'Household without children': 'Hogares sin hijos', 'Living in couple': 'En pareja', 'Single': 'Solteros' };
+  const ES = { 'Running & Jogging': 'Running y trote', 'Tennis': 'Tenis', 'Outdoor activities': 'Actividades al aire libre', 'Car racing': 'Automovilismo', "Beauty & Fashion - children's clothing": 'Belleza y moda · ropa infantil', 'Beauty & Fashion - beauty': 'Belleza y moda · belleza', 'Hobbies & Entertainment - people': 'Entretenimiento · figuras públicas', 'Events - soporting events': 'Eventos deportivos', 'Hobbies & Entertainment - sports': 'Entretenimiento · deportes', 'Household with children': 'Hogares con hijos', 'Household without children': 'Hogares sin hijos', 'Living in couple': 'En pareja', 'Single': 'Solteros' };
   const tr = (k) => ES[k] || k;
   $('td-a').innerHTML = [['Intereses', TD.audiencia.intereses], ['Contexto de contenido', TD.audiencia.contextual], ['Hogar', TD.audiencia.hogar]].map(([t, xs]) => `<p class="sub" style="margin-top:8px">${t}</p><div class="chips" style="--c:var(--c-teads)">${xs.map(([k, v]) => `<span>${esc(tr(k))}<b>${v}</b></span>`).join('')}</div>`).join('') + `<p class="sub" style="margin-top:10px">Sitios principales: ${TD.sitios.map(esc).join(', ')}. Valores de afinidad reportados por Teads.</p>`;
 
@@ -992,12 +984,6 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
     const rest = dic.filter((r) => !esHU(r)), cpmR = sum(rest, 'costo') / sum(rest, 'impresiones') * 1000, cpmH = hCos / hImp * 1000;
     $('hu-cmp').innerHTML = `<div><small>CPM Heavy Up</small><b class="num">${F.usd(cpmH)}</b></div><div><small>CPM resto de diciembre</small><b class="num">${F.usd(cpmR)}</b></div><div><small>Días de pauta</small><b class="num">${new Set(hu.map((r) => r.fecha)).size}</b></div>`;
     $('sub-hua').textContent = `Participación en lo ejecutado del año y de diciembre en Meta y Google, con la data anual (${F.int(hImp)} impresiones del Heavy Up a la fecha).`;
-    const tile = (k, v, h) => `<div><small>${k}</small><b class="num">${v}</b>${h ? `<i>${h}</i>` : ''}</div>`;
-    const opt = (k, v) => v >= 100 ? tile(k, F.int(v)) : '';
-    $('hu-meta').innerHTML = tile('Alcance', F.int(M.alcance), 'Frecuencia ' + F.d2(M.frecuencia)) + tile('Impresiones', F.int(M.impresiones)) + tile('Inversión', F.usd(M.costo), 'CPM ' + F.usd(M.cpm))
-      + opt('Reproducciones', M.views) + opt('Interacciones', M.interacciones) + opt('Clics', M.clics);
-    $('hu-yt').innerHTML = tile('Usuarios únicos', F.int(Y.usuarios), 'Frecuencia ' + F.d2(Y.frecuencia)) + tile('Impresiones', F.int(Y.impresiones)) + tile('Inversión', F.usd(Y.costo), 'CPM ' + F.usd(Y.cpm))
-      + opt('Views', Y.views) + tile('VTR', F.pct1(Y.views / Y.impresiones)) + opt('Clics', Y.clics);
     const dias = [...new Set(dic.map((r) => r.fecha))].sort();
     const dcats = dias.map((f) => ({ k: f, l: String(+f.slice(8)), t: F.fecha(f) + (f === ult && enCurso ? ' (día en curso)' : '') }));
     let met = 'impresiones';
@@ -1037,7 +1023,7 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
     const cards = [...cardsNov,
       ['Momento de consumo', 'var(--red)', `La campaña de interacción responde mejor el <b>${DIAS[bd]}</b> (${F.pct2(byD[bd])} frente a ${F.pct2(restD)} del resto de días)` + (fin >= sem ? `, y de viernes a domingo interactúa al <b>${F.pct2(fin)}</b> contra ${F.pct2(sem)} de lunes a miércoles.` : `: la conversación ocurre entre semana (<b>${F.pct2(sem)}</b> de lunes a miércoles frente a ${F.pct2(fin)} de viernes a domingo), cuando la audiencia planifica.`),
         fin >= sem ? 'Concentrar el contenido conversacional y los boosts de viernes a domingo, asociando Boreal a reuniones, comidas y celebraciones del fin de semana.' : 'Publicar el contenido conversacional de lunes a miércoles para instalar el plan ("¿con quién este fin de semana?") y reservar el fin de semana para recordación en el momento de consumo.'],
-      ['Lanzamiento', 'var(--navy)', `El lanzamiento de febrero fue el mayor golpe de cobertura del año: un alcance de <b>${F.int(feb.alcance)}</b> en Meta${best === '2026-02' ? ', el alcance mensual más alto' : ''}, apoyado por YouTube, Spotify y Teads a la vez. Ese mes sumó <b>${F.int(R.filter((r) => r.mes === '2026-02').reduce((t, r) => t + r.impresiones, 0))}</b> impresiones en Meta, Google y Spotify.`, 'Repetir la lógica de lanzamiento multicanal en cada ola clave (nuevas presentaciones, temporadas altas) en lugar de distribuir la inversión de forma plana.'],
+      ['Lanzamiento', 'var(--navy)', `El lanzamiento de febrero registró la mayor cobertura del año, con un alcance de <b>${F.int(feb.alcance)}</b> en Meta${best === '2026-02' ? ', el alcance mensual más alto' : ''}, apoyado por YouTube, Spotify y Teads a la vez. Ese mes sumó <b>${F.int(R.filter((r) => r.mes === '2026-02').reduce((t, r) => t + r.impresiones, 0))}</b> impresiones en Meta, Google y Spotify.`, 'Repetir la lógica de lanzamiento multicanal en cada ola clave (nuevas presentaciones, temporadas altas) en lugar de distribuir la inversión de forma plana.'],
       ['Alcance e interacción', 'var(--c-rch)', `La campaña de alcance compra cobertura a <b>${F.usd(ea.costo / ea.imp * 1000)}</b> de CPM. La de interacción logra un <b>ER de ${F.pct1(ei.inter / ei.imp)}</b> (${F.int(ei.inter)} interacciones sobre ${F.int(ei.imp)} impresiones) a <b>${F.usd4(ei.costo / ei.inter)}</b> por interacción, con el ${F.pct(ei.costo / TM.costo)} de la inversión de Meta. El ER es alto porque Meta cuenta las reproducciones de video como interacciones.`, 'Mantener alcance como base de frecuencia y subir el peso de interacción en meses de contenido fuerte para construir comunidad alrededor de la marca.'],
       ['Plataforma', 'var(--c-ig)', `Facebook concentra el <b>${F.pct(pt.Facebook / ptt)}</b> de las impresiones del año, pero en la campaña de interacción Instagram sube a <b>${F.pct(ie.Instagram / iet)}</b>: es donde la marca conversa.`, 'Diseñar piezas nativas para Instagram (reels, historias y colaboraciones) y dejar a Facebook la cobertura masiva de bajo costo.'],
       ['Video', 'var(--red-l)', `En YouTube, el <b>${F.pct(comp)}</b> de quienes ven el 25% del video llega al final, con un VTR de <b>${F.pct1(TGv.views / TGv.imp)}</b> en el año (${F.int(TGv.views)} views).`, 'Abrir con producto y marca en los primeros segundos y sumar cortes de 6 a 15 segundos para frecuencia; la historia completa, para quienes ya la vieron.'],
@@ -1085,6 +1071,9 @@ p::first-letter,li::first-letter,td::first-letter,dd::first-letter,figcaption::f
   addEventListener('load', fix);
   new MutationObserver(later).observe(document.documentElement, {childList:true, subtree:true});
 })();
+  // Reporte del Heavy Up incrustado: la altura sigue al contenido
+  { const fr = document.getElementById('hu-frame'); const fit = () => { try { const d = fr.contentDocument; if (d && d.body) fr.style.height = d.documentElement.scrollHeight + 'px'; } catch (e) {} };
+    fr.addEventListener('load', () => { fit(); try { new ResizeObserver(fit).observe(fr.contentDocument.body); } catch (e) {} setTimeout(fit, 800); setTimeout(fit, 2500); }); addEventListener('resize', () => setTimeout(fit, 300)); }
 </script>
 </body>
 </html>

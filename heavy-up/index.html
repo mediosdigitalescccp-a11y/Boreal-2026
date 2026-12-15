@@ -1,0 +1,1073 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boreal · Reporte de pauta digital Heavy Up</title>
+<meta name="description" content="Reporte de pauta digital del Heavy Up de Cerveza Boreal para la temporada de fiestas.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CCCP UM Nicaragua">
+<meta property="og:title" content="Boreal · Reporte de pauta digital Heavy Up">
+<meta property="og:description" content="Reporte de pauta digital del Heavy Up de Cerveza Boreal para la temporada de fiestas.">
+<meta property="og:url" content="https://mediosdigitalescccp-a11y.github.io/Boreal-Heavy-Up/">
+<meta property="og:image" content="https://mediosdigitalescccp-a11y.github.io/Boreal-Heavy-Up/img/preview.jpg?v=2">
+<meta property="og:image:secure_url" content="https://mediosdigitalescccp-a11y.github.io/Boreal-Heavy-Up/img/preview.jpg?v=2">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cerveza Boreal · Reporte de pauta digital Heavy Up Diciembre">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mediosdigitalescccp-a11y.github.io/Boreal-Heavy-Up/img/preview.jpg?v=2">
+<meta name="theme-color" content="#151413">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #161514; --card: rgba(22, 20, 17, .9); --line: rgba(232, 184, 82, .5);
+  --gold: #f2bf4b; --gold2: #ffd979; --gold3: #b8821f; --ink: #f6f1e7; --muted: #cfc5ae; --dim: #948a75;
+  --meta: #f2bf4b; --yt: #f7e3a6;
+  --grad: linear-gradient(90deg, #a8741a 0%, #f2bf4b 30%, #ffe08f 55%, #f2bf4b 75%, #b8821f 100%);
+  --side: 230px;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scroll-behavior: smooth; }
+body { margin: 0; font-family: 'Montserrat', sans-serif; color: var(--ink); line-height: 1.5; -webkit-font-smoothing: antialiased;
+  background: linear-gradient(rgba(14, 13, 11, .35), rgba(14, 13, 11, .35)), url(img/fondo.webp) center / cover fixed, var(--bg); }
+/* Trama de puntos dorados como en el plan */
+body::before, body::after { content: ''; position: fixed; z-index: 0; pointer-events: none; width: 420px; height: 320px;
+  background: radial-gradient(circle, rgba(242, 191, 75, .55) 1.3px, transparent 1.8px) 0 0 / 11px 11px; }
+body::before { top: 0; left: var(--side); -webkit-mask-image: radial-gradient(ellipse at 0 0, #000, transparent 70%); mask-image: radial-gradient(ellipse at 0 0, #000, transparent 70%); }
+body::after { bottom: 0; right: 0; -webkit-mask-image: radial-gradient(ellipse at 100% 100%, #000, transparent 70%); mask-image: radial-gradient(ellipse at 100% 100%, #000, transparent 70%); }
+p, li { text-align: justify; hyphens: none; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* Índice lateral */
+.side { position: fixed; inset: 0 auto 0 0; width: var(--side); z-index: 30; background: linear-gradient(180deg, rgba(10, 9, 8, .97), rgba(20, 17, 12, .97)); border-right: 1px solid rgba(242, 191, 75, .35); display: flex; flex-direction: column; padding: 26px 18px; }
+.side .brand { font-weight: 900; letter-spacing: .08em; font-size: 15px; line-height: 1.25; }
+.side .brand span { display: block; color: var(--gold); font-style: italic; font-size: 22px; }
+.side .brand .bl { padding: 4px 18px 6px; margin-bottom: 6px; }
+.side .brand .bl img { width: 100%; display: block; }
+.hero .hb { position: absolute; top: 20px; right: 226px; z-index: 2; padding-right: 22px; border-right: 1px solid rgba(255, 255, 255, .45); }
+.hero .hb img { width: 96px; display: block; }
+.side .rule { width: 100%; margin: 14px 0 18px; }
+.side nav { display: grid; gap: 4px; }
+.side a { display: flex; align-items: center; gap: 12px; color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 600; padding: 9px 10px; border-radius: 12px; transition: .25s; }
+.side a i { font-style: normal; font-size: 11px; font-weight: 800; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; color: var(--gold); flex: none; transition: .25s; }
+.side a:hover { color: var(--ink); background: rgba(242, 191, 75, .08); }
+.side a.on { color: #1a1408; background: var(--grad); font-weight: 800; }
+.side a.on i { background: #1a1408; color: var(--gold2); border-color: #1a1408; }
+.side .foot { margin-top: auto; font-size: 11px; color: var(--dim); }
+.side .foot b { display: block; color: var(--gold2); font-size: 13px; }
+.side .foot img { width: 150px; margin-bottom: 12px; display: block; }
+.main { margin-left: var(--side); position: relative; z-index: 1; }
+.wrap { padding: 0 clamp(20px, 3vw, 48px); }
+
+/* Portada */
+.hero { position: relative; min-height: 600px; display: grid; align-items: center; overflow: hidden; border-bottom: 1px solid rgba(242, 191, 75, .35);
+  background: radial-gradient(ellipse at 18% 25%, rgba(242, 191, 75, .28), transparent 45%), linear-gradient(90deg, #2c2b2a, #1d1c1b); }
+.hero .copas { position: absolute; left: 3%; top: 2%; height: 86%; aspect-ratio: 550 / 570; max-width: 46%; }
+.hero .copas::after, .hero .copas .bub { -webkit-mask: url(img/portada_copas.webp) center top / contain no-repeat; mask: url(img/portada_copas.webp) center top / contain no-repeat; }
+.hero .copas img { width: 100%; height: 100%; object-fit: contain; object-position: center top; display: block; -webkit-mask-image: linear-gradient(0deg, transparent, #000 22%); mask-image: linear-gradient(0deg, transparent, #000 22%); }
+.hero .txt { position: relative; margin-left: 46%; padding: 60px clamp(20px, 3vw, 48px) 110px 0; }
+.hero .k { font-size: 13px; letter-spacing: .32em; font-weight: 700; color: var(--muted); }
+.hero h1 { margin: 10px 0 6px; font-weight: 900; font-size: clamp(36px, 4.2vw, 60px); line-height: 1.04; text-transform: uppercase; }
+.tag { display: inline-block; margin: 10px 0; padding: 4px 26px 8px; background: var(--grad); background-size: 200% 100%; color: #1a1408; transform: skewX(-12deg); animation: shine 5s linear infinite; }
+.tag i { display: inline-block; transform: skewX(12deg); }
+@keyframes shine { 0% { background-position: 0 0; } 50% { background-position: 100% 0; } 100% { background-position: 0 0; } }
+.hero .sub { color: var(--muted); font-size: 16px; max-width: 640px; margin: 16px 0 24px; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { border: 1px solid var(--line); border-radius: 99px; padding: 8px 16px; font-size: 13px; font-weight: 600; color: var(--muted); background: rgba(0, 0, 0, .35); }
+.chip b { color: var(--gold); }
+.um { position: absolute; top: 24px; right: 30px; width: 170px; z-index: 2; }
+
+/* KPIs */
+.kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: -64px; position: relative; z-index: 3; }
+.kpi { background: linear-gradient(160deg, rgba(48, 39, 23, .98), rgba(17, 15, 11, .98)); border: 1px solid var(--line); border-radius: 20px; padding: 20px 22px; transition: transform .3s, box-shadow .3s; }
+.kpi:hover { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(242, 191, 75, .18); }
+.kpi small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.kpi b { display: block; font-size: clamp(26px, 2.4vw, 36px); font-weight: 900; color: var(--gold2); margin: 4px 0 4px; line-height: 1.1; }
+.kpi span { font-size: 12px; color: var(--muted); }
+.kpi .bar { margin-top: 10px; }
+
+/* Secciones */
+section { padding: 64px 0 0; scroll-margin-top: 10px; }
+.h2 { font-weight: 900; font-size: clamp(26px, 2.6vw, 38px); text-transform: uppercase; margin: 0; line-height: 1.1; }
+.h2 span { color: var(--gold); }
+.rule { height: 2px; width: 280px; max-width: 100%; margin: 12px 0 12px; background: linear-gradient(90deg, var(--gold), transparent); }
+.lead { color: var(--muted); font-size: 15px; max-width: 980px; margin: 0 0 22px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 24px; box-shadow: 0 12px 32px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 217, 121, .14); transition: border-color .3s, box-shadow .3s; }
+.card:hover { border-color: rgba(255, 217, 121, .85); box-shadow: 0 12px 36px rgba(0, 0, 0, .45), 0 0 0 1px rgba(242, 191, 75, .15); }
+.card h3 { margin: 0 0 4px; font-size: 15px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--gold); }
+.card .note { color: var(--dim); font-size: 12px; margin: 10px 0 0; text-align: left; }
+.grid { display: grid; gap: 20px; }
+.g2 { grid-template-columns: 1fr 1fr; }
+.grid > *, .rol > *, .cre > *, .aud > *, .yt > *, .avz > * { min-width: 0; }
+.scroll { overflow-x: auto; }
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* Racional y rol */
+.rol { display: grid; grid-template-columns: 230px 1.1fr 1fr; gap: 20px; align-items: stretch; }
+.rol .img { border-radius: 22px; overflow: hidden; border: 1px solid var(--line); position: relative; min-height: 260px; }
+.rol .img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; }
+.items { display: grid; gap: 16px; align-content: space-evenly; }
+.item { display: grid; grid-template-columns: 64px 1fr; gap: 18px; align-items: center; }
+.ico { width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--gold); display: grid; place-items: center; background: radial-gradient(circle, rgba(242, 191, 75, .2), rgba(0, 0, 0, .3)); transition: transform .3s; }
+.item:hover .ico { transform: rotate(-8deg) scale(1.06); }
+.ico svg { width: 30px; height: 30px; stroke: var(--gold2); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.item h4 { margin: 0 0 4px; font-size: 16px; font-weight: 800; color: var(--gold); text-transform: uppercase; }
+.item p { margin: 0; font-size: 14px; color: var(--muted); }
+.item p b { color: var(--ink); }
+.eco { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+.eco div { border: 1px solid rgba(242, 191, 75, .35); border-radius: 16px; padding: 14px; background: rgba(0, 0, 0, .25); }
+.eco b { display: flex; align-items: center; gap: 8px; color: var(--gold2); font-size: 14px; margin-bottom: 6px; }
+.lg { width: 30px; height: 20px; object-fit: contain; flex: none; display: inline-block; }
+.eco p { margin: 0; font-size: 12.5px; color: var(--muted); text-align: left; }
+
+/* KPI vs avance */
+.avz { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.plat { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.plat .lg { width: 38px; height: 25px; }
+.plat h3 { margin: 0; }
+.rings { display: grid; grid-template-columns: repeat(var(--n, 4), 1fr); gap: 12px; }
+.ring { text-align: center; border: 1px solid rgba(242, 191, 75, .28); border-radius: 18px; padding: 14px 8px; background: rgba(0, 0, 0, .25); transition: transform .3s; }
+.ring:hover { transform: translateY(-4px); }
+.ring svg { width: 100%; max-width: 120px; display: block; margin: 0 auto 6px; }
+.ring circle.v { transition: stroke-dashoffset 1.6s cubic-bezier(.2, .8, .2, 1); }
+.ring small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.ring b { display: block; font-size: 17px; font-weight: 800; color: var(--gold2); margin-top: 2px; }
+.ring span { display: block; font-size: 11px; color: var(--dim); }
+.wait { opacity: .55; }
+.pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: rgba(247, 227, 166, .12); color: var(--yt); border: 1px solid var(--line); margin-left: auto; }
+
+
+/* Cerveza en movimiento: brillo que fluye y burbujas que suben */
+.fx { position: relative; overflow: hidden; isolation: isolate; }
+.fx > img { animation: sway 7s ease-in-out infinite; transform-origin: 50% 100%; }
+.fx::after { content: ''; position: absolute; inset: -20% -60%; z-index: 2; pointer-events: none; mix-blend-mode: screen;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 224, 143, .28) 47%, rgba(255, 255, 255, .45) 50%, rgba(255, 224, 143, .28) 53%, transparent 60%);
+  animation: flow 4.5s ease-in-out infinite; }
+.fx .bub { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.fx .bub b { position: absolute; bottom: -12px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, .95), rgba(255, 236, 170, .55) 45%, rgba(255, 220, 120, .1) 70%); box-shadow: 0 0 6px rgba(255, 230, 150, .6); animation: rise linear infinite; }
+@keyframes flow { 0% { transform: translateX(-60%); } 55%, 100% { transform: translateX(60%); } }
+@keyframes rise { 0% { transform: translate(0, 0) scale(.6); opacity: 0; } 12% { opacity: .95; } 50% { transform: translate(6px, -55vh) scale(1); } 100% { transform: translate(-6px, -110vh) scale(1.1); opacity: 0; } }
+@keyframes sway { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-6px) rotate(.4deg); } }
+/* Borde dorado animado alrededor de la lata y la botella */
+@property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.glow { border: 0 !important; padding: 3px; border-radius: 22px; background: conic-gradient(from var(--ang), #3a2a0c 0deg, #f2bf4b 60deg, #fff3c4 90deg, #f2bf4b 120deg, #3a2a0c 200deg, #b8821f 300deg, #3a2a0c 360deg); animation: spin 4s linear infinite; box-shadow: 0 0 28px rgba(242, 191, 75, .35); }
+.glow > img { border-radius: 19px; position: absolute; inset: 3px; width: calc(100% - 6px) !important; height: calc(100% - 6px) !important; object-fit: cover; }
+.glow .bub, .glow::after { inset: 3px; border-radius: 19px; }
+@keyframes spin { to { --ang: 360deg; } }
+
+
+/* Imágenes completas, sin recorte */
+.rol .img, .yt .img, .aud .glow { min-height: 0 !important; align-self: center; height: auto; }
+.rol .img img, .yt .img img { position: relative !important; inset: auto !important; width: 100% !important; height: auto !important; object-fit: contain !important; }
+.glow > img { position: relative !important; inset: auto !important; width: 100% !important; height: auto !important; object-fit: contain !important; border-radius: 19px; }
+@media (max-width: 1100px) { .rol .img, .yt .img, .aud .glow { max-width: 340px; width: 100%; justify-self: center; } .aud .plan { grid-template-columns: 1fr; } }
+/* Cierre unido al fondo */
+.cierre { margin-top: 40px; position: relative; }
+.cierre img { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%); mask-image: linear-gradient(180deg, transparent 0, #000 22%); }
+
+
+/* Hallazgos */
+.finds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.find { position: relative; overflow: hidden; display: flex; flex-direction: column; }
+.find::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--grad); }
+.find small { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.find .t { margin: 10px 0 14px; font-size: 15px; text-align: justify; hyphens: none; }
+.find .t b { color: var(--gold2); }
+.find .op { margin: auto 0 0; padding-top: 14px; border-top: 1px dashed rgba(242, 191, 75, .35); font-size: 14px; color: var(--muted); text-align: justify; hyphens: none; }
+.find .op b { color: var(--gold); }
+@keyframes ola { from { background-position: 40% 100%; transform: translateY(6px); } to { background-position: 60% 100%; transform: translateY(0); } }
+/* Cierre animado */
+.cierre { overflow: hidden; }
+.cierre img { animation: cierre 16s ease-in-out infinite alternate; transform-origin: 50% 70%; }
+@keyframes cierre { from { transform: scale(1); } to { transform: scale(1.05); } }
+.cierre::after { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 30%); mask-image: linear-gradient(180deg, transparent 0, #000 30%); }
+@media (max-width: 1200px) { .finds { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .finds { grid-template-columns: 1fr; } }
+
+/* Tablas */
+.tbl { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+.tbl th { background: var(--grad); color: #1a1408; font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; padding: 12px 14px; text-align: center; white-space: nowrap; }
+.tbl th:first-child { border-radius: 14px 0 0 14px; text-align: left; }
+.tbl th:last-child { border-radius: 0 14px 14px 0; }
+.tbl td { padding: 14px; border-bottom: 1px solid rgba(242, 191, 75, .2); text-align: center; vertical-align: middle; }
+.tbl td:first-child { text-align: left; font-weight: 700; white-space: nowrap; }
+.tbl tr.tot td { font-weight: 800; color: var(--gold2); border-bottom: 0; }
+.tbl .m { display: inline-flex; align-items: center; gap: 8px; }
+.tbl .m .lg { width: 28px; height: 19px; }
+.tbl small { display: block; color: var(--dim); font-size: 11px; font-weight: 600; }
+.bar { height: 8px; border-radius: 99px; background: rgba(255, 255, 255, .09); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--grad); border-radius: 99px; transition: width 1.4s cubic-bezier(.2, .8, .2, 1); }
+
+/* Inversión */
+.donut { display: grid; grid-template-columns: 240px 1fr; gap: 22px; align-items: center; }
+.donut svg { width: 100%; max-width: 240px; display: block; margin: 0 auto; }
+.donut svg path { transition: stroke-dashoffset 1.4s ease; }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 10px; justify-content: center; }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+/* Meta */
+.metas { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; }
+.mets { display: flex; flex-wrap: wrap; gap: 12px; }
+.mets .met { flex: 1 1 calc(25% - 12px); min-width: 130px; }
+.metas > .card { display: flex; flex-direction: column; }
+.metas .mets { flex: 1; align-content: stretch; }
+.metas .met { display: flex; flex-direction: column; justify-content: center; }
+.met { border: 1px solid rgba(242, 191, 75, .3); border-radius: 16px; padding: 14px 16px; background: rgba(0, 0, 0, .25); transition: transform .3s, border-color .3s; }
+.met:hover { transform: translateY(-3px); border-color: var(--gold); }
+.met small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.met b { display: block; font-size: 22px; font-weight: 800; color: var(--gold2); margin-top: 2px; }
+.met span { font-size: 11px; color: var(--dim); }
+.chart { display: flex; flex-direction: column; }
+.chart #diario { flex: 1; display: flex; align-items: flex-end; }
+.chart svg { width: 100%; height: auto; display: block; }
+.chart text { font-family: 'Montserrat', sans-serif; }
+
+/* Creativo */
+.cre { display: grid; grid-template-columns: minmax(340px, 420px) 1fr; gap: 32px; align-items: stretch; }
+.cre .phone { width: 100%; max-width: 420px; justify-self: center; }
+.phone { border-radius: 26px; overflow: hidden; border: 2px solid var(--gold); box-shadow: 0 0 46px rgba(242, 191, 75, .28); background: #000; aspect-ratio: 9 / 16; }
+.phone video { width: 100%; height: 100%; display: block; object-fit: cover; }
+.cre-txt { display: flex; flex-direction: column; justify-content: flex-start; padding-top: 6px; }
+.cre dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 16px 0 0; }
+.cre dl div { border: 1px solid rgba(242, 191, 75, .3); border-radius: 14px; padding: 14px 16px; background: rgba(0, 0, 0, .25); }
+.cre dt { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.cre dd { margin: 2px 0 0; font-size: 24px; font-weight: 800; color: var(--gold2); }
+.cre { position: relative; overflow: hidden; }
+.cre > .phone, .cre > .cre-txt { position: relative; z-index: 1; }
+.foam { position: absolute; left: 0; right: 0; bottom: 0; height: 42%; z-index: 0; pointer-events: none; background: url(img/ola.webp) center bottom / cover no-repeat; animation: ola 12s ease-in-out infinite alternate; -webkit-mask-image: linear-gradient(180deg, transparent, #000 45%); mask-image: linear-gradient(180deg, transparent, #000 45%); }
+
+/* Audiencia */
+.aud { display: grid; grid-template-columns: 1.55fr 1fr 1fr; gap: 20px; }
+.aud .plan { display: grid; grid-template-columns: minmax(0, 1fr) minmax(150px, 42%); gap: 18px; align-items: center; }
+.aud .plan .glow { width: 100%; max-width: 280px; justify-self: end; }
+.aud .plan > div:last-child { position: relative; }
+.aud .plan img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 16px; }
+.rows { display: grid; gap: 9px; }
+.row { display: grid; grid-template-columns: 110px 1fr 54px; gap: 10px; align-items: center; font-size: 13px; }
+.row span { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row b { text-align: right; font-weight: 700; }
+.row .bar { height: 10px; }
+
+/* YouTube */
+.yt { display: grid; grid-template-columns: 1fr 1fr 400px; gap: 20px; }
+.yt .img { border-radius: 22px; overflow: hidden; border: 1px solid var(--line); position: relative; }
+.yt .img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.yt .card { display: flex; flex-direction: column; }
+.plc { display: grid; gap: 10px; flex: 1; align-content: space-between; margin-top: 12px; }
+.plc div { border: 1px solid rgba(242, 191, 75, .3); border-radius: 12px; padding: 10px 12px; background: rgba(0, 0, 0, .25); }
+.plc b { display: inline-block; font-size: 12px; font-weight: 800; color: #1a1408; background: var(--grad); padding: 2px 10px; border-radius: 99px; margin-bottom: 4px; }
+.plc p { margin: 0; font-size: 12.5px; color: var(--muted); text-align: left; }
+.status { display: flex; gap: 12px; align-items: center; border: 1px dashed var(--line); border-radius: 14px; padding: 14px; margin-top: 12px; background: rgba(242, 191, 75, .06); }
+.status p { margin: 0; font-size: 13px; color: var(--muted); }
+.status .pill { margin: 0; flex: none; }
+
+/* Cierre */
+.cierre { margin-top: 64px; }
+.cierre img { width: 100%; display: block; }
+footer { text-align: center; color: var(--dim); font-size: 12px; padding: 20px 24px 28px; background: #0d0c0a; }
+
+@media (max-width: 1280px) {
+  .rol { grid-template-columns: 200px 1fr; } .rol .card:last-child { grid-column: 1 / -1; }
+  .aud { grid-template-columns: 1fr 1fr; } .aud .plan { grid-column: 1 / -1; }
+  .metas { grid-template-columns: 1fr; }
+  #r-meta { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 980px) {
+  :root { --side: 0px; }
+  .side { inset: auto 0 0 0; width: auto; height: auto; flex-direction: row; padding: 8px 10px; border-right: 0; border-top: 1px solid rgba(242, 191, 75, .35); }
+  .side .brand, .side .rule, .side .foot { display: none; }
+  .side nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .side nav::-webkit-scrollbar { display: none; }
+  .side a { white-space: nowrap; padding: 7px 10px; font-size: 12px; } .side a i { display: none; }
+  body { padding-bottom: 56px; }
+  body::before { left: 0; }
+  .hero { min-height: 0; }
+  .hero .copas { left: 50%; transform: translateX(-50%); top: 0; bottom: auto; height: 340px; max-width: none; }
+  .hero .copas img { -webkit-mask-image: linear-gradient(0deg, transparent, #000 30%); mask-image: linear-gradient(0deg, transparent, #000 30%); }
+  .hero .txt { margin: 0; padding: 330px 20px 100px; }
+  .hero .hb { left: 16px; right: auto; top: 16px; } .hero .hb img { width: 70px; }
+  .cre { padding-bottom: 150px; } .foam { height: 190px; }
+  .kpis, .avz, .g2, .rol, .donut, .cre, .yt, .aud { grid-template-columns: 1fr; }
+  .rol .img { max-height: 300px; } .rol .card:last-child { grid-column: auto; }
+  .yt .img { display: none; }
+  .kpis { grid-template-columns: repeat(2, 1fr); } .kpis > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .phone { max-width: 300px; margin: 0 auto; width: 100%; }
+  .aud .plan { grid-template-columns: 1fr; } .aud .plan > div:last-child { display: none; }
+}
+@media (max-width: 560px) {
+  .mets .met { flex-basis: calc(50% - 12px); }
+  .eco { grid-template-columns: 1fr; }
+  .row { grid-template-columns: 92px 1fr 50px; }
+  .card { padding: 18px; }
+  .cre dl { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .fx::after, .fx .bub { display: none; } .reveal { opacity: 1; transform: none; } * { transition: none !important; animation: none !important; } }
+
+/* Ajustes: imágenes al alto de su fila, cierre en cuadro e índice sin choques */
+.side { overflow-y: auto; scrollbar-width: none; }
+.side::-webkit-scrollbar { display: none; }
+.side nav { gap: 2px; }
+.side nav { margin-bottom: 16px; }
+.side .foot { padding-top: 16px; border-top: 1px solid rgba(242, 191, 75, .25); }
+@media (max-height: 820px) { .side { padding: 18px 16px; } .side a { padding: 7px 10px; } .side .brand .bl { padding: 0 26px 4px; } .side .foot img { width: 110px; margin-bottom: 6px; } .side .brand .bl img { max-width: 150px; margin: 0 auto; } }
+@media (min-width: 1101px) {
+  .rol { grid-template-columns: 300px 1.1fr 1fr; }
+  .rol .img, .yt .img, .aud .plan .glow { align-self: stretch !important; height: auto; min-height: 100% !important; }
+  .rol .img img, .yt .img img, .aud .plan .glow > img { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center !important; }
+  .yt .img.glow > img, .aud .plan .glow > img { inset: 3px !important; width: calc(100% - 6px) !important; height: calc(100% - 6px) !important; }
+  .aud .plan { align-items: stretch; grid-template-columns: minmax(0, 1fr) minmax(170px, 44%); }
+  .aud .plan .glow { max-width: none; justify-self: stretch; }
+  .yt { align-items: stretch; }
+}
+.cierre { margin: 64px 0 40px; border-radius: 26px; overflow: hidden; border: 2px solid var(--gold); box-shadow: 0 0 0 6px rgba(242, 191, 75, .08), 0 0 60px rgba(242, 191, 75, .35), 0 20px 50px rgba(0, 0, 0, .55); animation: pulso 4s ease-in-out infinite; }
+.cierre img { -webkit-mask-image: none !important; mask-image: none !important; }
+.cierre::after { -webkit-mask-image: none !important; mask-image: none !important; }
+@keyframes pulso { 0%, 100% { box-shadow: 0 0 0 6px rgba(242, 191, 75, .08), 0 0 40px rgba(242, 191, 75, .25), 0 20px 50px rgba(0, 0, 0, .55); } 50% { box-shadow: 0 0 0 6px rgba(242, 191, 75, .14), 0 0 80px rgba(242, 191, 75, .5), 0 20px 50px rgba(0, 0, 0, .55); } }
+
+/* Banner de confidencialidad */
+footer.wrap { background: none; padding-top: 0; padding-bottom: 32px; text-align: left; }
+.conf { width: 100%; background: #fbf6ea; border-radius: 18px; padding: 16px 24px; display: flex; align-items: center; gap: 14px; box-shadow: 0 10px 26px rgba(0, 0, 0, .35); border: 1px solid rgba(242, 191, 75, .5); border-left: 5px solid var(--gold); }
+.conf svg { flex: none; width: 22px; height: 22px; }
+.conf p { margin: 0; font-size: 14px; color: #5b5146; line-height: 1.5; }
+.conf b { color: #1a1408; }
+.cierre { margin-bottom: 28px !important; }
+/* Copas más grandes */
+.hero { min-height: 660px; }
+.hero .copas { left: 1% !important; top: 0 !important; height: 100% !important; max-width: 52% !important; }
+.hero .txt { margin-left: 50%; }
+@media (max-width: 980px) { .hero { min-height: 0; } .hero .copas { left: 50% !important; height: 380px !important; max-width: none !important; } .hero .txt { margin-left: 0; padding-top: 360px; } .hero .hb { border-right: 0; padding-right: 0; } }
+
+/* Espuma que cae en el banner */
+.hero .copas .drips { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.drips b { position: absolute; width: var(--s); height: calc(var(--s) * 1.25); margin-left: calc(var(--s) / -2); border-radius: 50% 50% 50% 50% / 60% 60% 42% 42%;
+  background: radial-gradient(circle at 38% 32%, #fff 0, #fffaf0 40%, rgba(250, 236, 205, .9) 70%, rgba(240, 220, 180, .6) 100%); box-shadow: 0 2px 6px rgba(0, 0, 0, .25), inset -1px -2px 3px rgba(200, 160, 90, .35);
+  opacity: 0; animation: caer var(--t) cubic-bezier(.55, 0, .85, .45) var(--w) infinite; }
+.drips i { position: absolute; width: var(--s); height: var(--h); margin-left: calc(var(--s) / -2); border-radius: 0 0 99px 99px; transform-origin: top;
+  background: linear-gradient(180deg, rgba(255, 250, 238, .95), rgba(250, 238, 210, .85) 75%, rgba(255, 255, 255, .95)); box-shadow: 0 1px 4px rgba(0, 0, 0, .2);
+  opacity: 0; animation: escurrir var(--t) ease-in var(--w) infinite; }
+@keyframes caer { 0% { transform: translateY(0) scale(.5); opacity: 0; } 8% { transform: translateY(2px) scale(1, 1.05); opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(var(--d)) scale(.85, 1.35); opacity: 0; } }
+@keyframes escurrir { 0% { transform: scaleY(0); opacity: 0; } 12% { opacity: .95; } 65% { transform: scaleY(1); opacity: .95; } 100% { transform: scaleY(1) translateY(30px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .drips { display: none; } }
+
+/* Gráficos por día */
+.ch-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.ch-h h3 { margin: 0; }
+.seg { display: flex; gap: 4px; padding: 4px; border-radius: 99px; border: 1px solid var(--line); background: rgba(0, 0, 0, .3); flex-wrap: wrap; }
+.seg button { font: 700 12px 'Montserrat', sans-serif; color: var(--muted); background: none; border: 0; padding: 6px 12px; border-radius: 99px; cursor: pointer; transition: .25s; }
+.seg button.on { background: var(--grad); color: #1a1408; }
+.cv { flex: 1; display: flex; align-items: stretch; min-height: 230px; }
+.cv svg { width: 100%; height: auto; display: block; }
+.cv text { font-family: 'Montserrat', sans-serif; }
+.cv .empty { width: 100%; min-height: 230px; display: grid; place-items: center; text-align: center; border: 1px dashed rgba(242, 191, 75, .35); border-radius: 16px; color: var(--muted); font-size: 14px; padding: 18px; }
+.cv .empty b { display: block; color: var(--gold2); font-size: 15px; margin-bottom: 4px; }
+.charts2, .charts3 { margin-top: 20px; }
+.charts2 { display: grid; gap: 20px; }
+.charts3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 1200px) { .charts3 { grid-template-columns: 1fr 1fr; } .charts3 > :last-child { grid-column: 1 / -1; } }
+@media (max-width: 760px) { .charts3, .charts2 { grid-template-columns: 1fr; } .charts3 > :last-child { grid-column: auto; } }
+
+/* Indicadores de Meta: mosaico */
+.metas .mets { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; flex: 1; align-content: stretch; }
+.mx-hero { grid-column: 1 / -1; display: flex; align-items: center; gap: 22px; padding: 18px 22px; border-radius: 18px; position: relative; overflow: hidden;
+  background: radial-gradient(circle at 12% 50%, rgba(242, 191, 75, .22), transparent 55%), linear-gradient(135deg, rgba(60, 44, 14, .9), rgba(16, 14, 11, .95)); border: 1px solid rgba(242, 191, 75, .55); box-shadow: inset 0 1px 0 rgba(255, 230, 160, .2); }
+.mx-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255, 240, 200, .14) 45%, transparent 60%); transform: translateX(-100%); animation: mxsh 5s ease-in-out infinite; pointer-events: none; }
+@keyframes mxsh { 0%, 40% { transform: translateX(-100%); } 80%, 100% { transform: translateX(100%); } }
+.mx-ring { position: relative; width: 128px; flex: none; }
+.mx-ring svg { width: 100%; display: block; }
+.mx-ring circle.v { transition: stroke-dashoffset 1.8s cubic-bezier(.2, .8, .2, 1); }
+.mx-c { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.mx-c .mi { width: 22px; height: 22px; margin: 0 auto 2px; }
+.mx-c b { font-size: 18px; font-weight: 900; color: var(--gold2); line-height: 1.1; }
+.mx-c span { font-size: 10px; color: var(--muted); }
+.mx-ht small, .mx-t small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.mx-ht b { display: block; font-size: clamp(34px, 3.2vw, 46px); font-weight: 900; line-height: 1.05; background: linear-gradient(180deg, #fff6d8, #f2bf4b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.mx-ht > span { font-size: 12px; color: var(--dim); }
+.mx-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.mx-chips em { font-style: normal; font-size: 12px; color: var(--muted); border: 1px solid rgba(242, 191, 75, .4); border-radius: 99px; padding: 4px 12px; background: rgba(0, 0, 0, .3); }
+.mx-chips strong { color: var(--gold2); }
+.mx-t { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; border: 1px solid rgba(242, 191, 75, .28); background: linear-gradient(160deg, rgba(255, 255, 255, .04), rgba(0, 0, 0, .3)); transition: transform .3s, border-color .3s, box-shadow .3s; }
+.mx-t:hover { transform: translateY(-4px); border-color: var(--gold); box-shadow: 0 10px 24px rgba(0, 0, 0, .4), 0 0 18px rgba(242, 191, 75, .18); }
+.mx-t > div { flex: 1; min-width: 0; }
+.mx-t b { display: block; font-size: 22px; font-weight: 800; color: var(--gold2); margin: 2px 0 1px; }
+.mx-t span { display: block; font-size: 11px; color: var(--dim); }
+.mx-t .bar { margin-top: 8px; height: 6px; }
+.mi { width: 38px; height: 38px; flex: none; padding: 8px; border-radius: 12px; fill: none; stroke: var(--gold2); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; background: rgba(242, 191, 75, .12); border: 1px solid rgba(242, 191, 75, .35); box-sizing: border-box; }
+.mx-c .mi { padding: 0; background: none; border: 0; }
+.mx-badge { display: inline-block; font-style: normal; font-weight: 800; font-size: 10px; color: #1a1408; background: var(--grad); border-radius: 99px; padding: 2px 8px; }
+.mets .mx-t:nth-child(even):last-child { grid-column: 1 / -1; }
+@media (max-width: 560px) { .metas .mets { grid-template-columns: 1fr; } .mx-hero { flex-direction: column; text-align: center; } .mx-chips { justify-content: center; } }
+#yt-status .tbl { table-layout: fixed; width: 100%; }
+#yt-status .tbl th, #yt-status .tbl td { padding: 10px 8px; font-size: 12.5px; }
+#yt-status .tbl th:first-child, #yt-status .tbl td:first-child { width: 34%; }
+#yt-status .tbl small { display: block; font-size: 10.5px; line-height: 1.35; white-space: normal; }
+.pf-t { display: flex; align-items: center; gap: 10px; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: var(--gold2); margin: 0 0 14px; }
+.pf-t .lg { height: 18px; width: auto; }
+.ytc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.ytv { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.ytv .th { position: relative; aspect-ratio: 16 / 9; background: #000 center / cover no-repeat; cursor: pointer; border-bottom: 1px solid var(--line); }
+.ytv .th::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, .55)); }
+.ytv .th i { position: absolute; left: 50%; top: 50%; width: 68px; height: 48px; margin: -24px 0 0 -34px; border-radius: 14px; background: rgba(196, 48, 43, .92); z-index: 1; transition: transform .25s; box-shadow: 0 6px 20px rgba(0, 0, 0, .5); }
+.ytv .th i::after { content: ''; position: absolute; left: 27px; top: 14px; border-style: solid; border-width: 10px 0 10px 17px; border-color: transparent transparent transparent #fff; }
+.ytv .th:hover i { transform: scale(1.1); }
+.ytv .th em { position: absolute; left: 14px; bottom: 12px; z-index: 1; font-style: normal; font-size: 11px; font-weight: 800; letter-spacing: .08em; color: #1a1408; background: var(--grad); border-radius: 99px; padding: 4px 10px; }
+.ytv iframe { width: 100%; height: 100%; border: 0; position: absolute; inset: 0; z-index: 2; }
+.ytv .bd { padding: 18px 20px 20px; }
+.ytv .bd h4 { margin: 0 0 4px; font-size: 16px; color: var(--ink, #fff); }
+.ytv dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0 0; }
+.ytv dl div { border: 1px solid rgba(242, 191, 75, .3); border-radius: 12px; padding: 10px 12px; background: rgba(0, 0, 0, .25); min-width: 0; }
+.ytv dt { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.ytv dd { margin: 2px 0 0; font-size: 18px; font-weight: 800; color: var(--gold2); }
+.ytv .sh { margin-top: 14px; font-size: 12px; color: var(--muted); }
+.ytv .sh .bar { margin-top: 6px; }
+.gdon { display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: center; }
+.gdon svg { width: 100%; display: block; }
+.gdon ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.gdon li { display: grid; grid-template-columns: 12px 1fr auto; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
+.gdon li i { width: 12px; height: 12px; border-radius: 4px; }
+.gdon li b { color: var(--gold2); font-weight: 800; }
+.keys { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin: 0 0 4px; }
+.keys span { display: flex; align-items: center; gap: 6px; }
+.keys i { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+@media (max-width: 980px) { .ytc { grid-template-columns: 1fr; } .ytv dl { grid-template-columns: repeat(2, 1fr); } }
+#soi .tbl { table-layout: fixed; width: 100%; min-width: 0; }
+#soi .tbl th, #soi .tbl td { padding-left: 8px; padding-right: 8px; font-size: 12.5px; }
+#soi .tbl th:first-child, #soi .tbl td:first-child { width: 30%; }
+.donut { grid-template-columns: 190px 1fr; gap: 16px; } .donut svg { max-width: 190px; }
+#soi .m .lg { display: none; } #soi .tbl th { font-size: 10px; letter-spacing: 0; padding-left: 6px; padding-right: 6px; } #soi .tbl th:nth-child(3), #soi .tbl td:nth-child(3) { width: 15%; }
+@media (max-width: 980px) { .donut { grid-template-columns: 1fr; } }
+#soi .tbl small { display: block; font-size: 10.5px; white-space: normal; }
+.sub-t { font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: var(--gold2); margin: 30px 0 14px; display: flex; align-items: center; gap: 12px; }
+.sub-t::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(242, 191, 75, .45), transparent); }
+.pf-h { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.pf-h .lg { height: .8em; width: auto; }
+.audp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.aud1 { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: stretch; grid-auto-rows: minmax(300px, auto); } .aud1 .plan { display: flex !important; align-items: center; }
+.aud1 .plan .items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-content: center; }
+.aud1 .plan .item { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; } .aud1 .plan p { text-align: left; }
+.aud1 .plan { display: block; min-height: 0; }
+.aud1 .glow { position: relative; min-height: 0; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); }
+.aud1 .glow > img { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center 8% !important; }
+.tbl.dly td, .tbl.dly th { white-space: nowrap; }
+.ytv .bd h4 { font-size: 17px; }
+@media (max-width: 980px) { .audp, .aud1, .aud1 .plan .items { grid-template-columns: 1fr; } .aud1 .glow { display: none; } }
+.side nav { gap: 2px; }
+.side a.sub { padding: 5px 10px 5px 48px; font-size: 12px; font-weight: 600; color: var(--dim); position: relative; border-radius: 10px; }
+.side a.sub::before { content: ''; position: absolute; left: 22px; top: 50%; width: 14px; height: 1px; background: rgba(242, 191, 75, .45); }
+.side a.sub.on { background: rgba(242, 191, 75, .14); color: var(--gold2); font-weight: 800; }
+.side a.sub.on::before { background: var(--gold2); height: 2px; }
+.side a.par { color: var(--gold2); background: rgba(242, 191, 75, .08); }
+.blk { scroll-margin-top: 0; }
+.side a:not(.sub) { padding-top: 7px; padding-bottom: 7px; }
+.side a.sub { padding-top: 4px; padding-bottom: 4px; }
+.side .brand .bl { padding-bottom: 2px; margin-bottom: 2px; } .side .rule { margin: 10px 0 12px; }
+.audp > .card:last-child { display: flex; flex-direction: column; } .audp > .card:last-child .rows { flex: 1; align-content: space-evenly; }
+.blk + .blk > .sub-t:first-child, .blk > .sub-t:first-child { margin-top: 30px; }
+@media (max-width: 980px) { .side a.sub { display: none; } }
+</style>
+<style id="img-completas">
+/* Producto completo: la imagen se ve entera y el espacio sobrante se llena con la misma imagen desenfocada */
+.full { position: relative; overflow: hidden; background: #0e0b07; }
+.full::before { content: ""; position: absolute; inset: -30px; background: var(--bf) center / cover no-repeat; filter: blur(22px) brightness(.55) saturate(1.2); z-index: 0; }
+.full > img { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; object-fit: contain !important; object-position: center !important; z-index: 1; border-radius: 0 !important; }
+.full > .bub { z-index: 2; }
+.aud1 { grid-template-columns: minmax(0, 1fr) 260px !important; grid-auto-rows: minmax(382px, auto) !important; }
+.rol .full { min-height: 400px; }
+</style>
+<style id="tips-indice">
+/* Recuadro de datos */
+.btip { position: fixed; z-index: 999; pointer-events: none; min-width: 190px; max-width: 280px; padding: 12px 14px; border-radius: 14px; background: linear-gradient(160deg, #241b0d, #120e08); border: 1px solid rgba(242, 191, 75, .55); box-shadow: 0 14px 34px rgba(0, 0, 0, .55); color: #f6efe1; font-family: 'Montserrat', sans-serif; font-size: 12px; line-height: 1.45; opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s; }
+.btip.on { opacity: 1; transform: none; }
+.btip b { display: block; font-size: 12.5px; font-weight: 800; color: #ffd979; margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px solid rgba(242, 191, 75, .25); }
+.btip div { display: flex; justify-content: space-between; gap: 16px; font-weight: 700; }
+.btip div span { color: #b9ad94; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.btip div.tt { margin-top: 4px; padding-top: 5px; border-top: 1px solid rgba(242, 191, 75, .2); color: #ffd979; }
+.btip em { display: block; font-style: normal; color: #b9ad94; font-weight: 500; margin-top: 4px; }
+.btip i.dm, .btip i.dy { width: 9px; height: 9px; border-radius: 3px; background: #e5b54a; display: inline-block; } .btip i.dy { background: #e0453a; }
+.btip { font-variant-numeric: tabular-nums; }
+svg .hit { fill: transparent; cursor: pointer; } svg .hit.hov { fill: rgba(255, 217, 121, .07); }
+.mx-t[data-tip] { cursor: pointer; } .mx-t.hov { border-color: rgba(242, 191, 75, .7); }
+svg text { font-family: 'Montserrat', sans-serif; }
+/* Índice desplegable */
+.side a.sub { max-height: 0; padding-top: 0 !important; padding-bottom: 0 !important; opacity: 0; overflow: hidden; transition: max-height .3s ease, opacity .25s ease, padding .3s ease; }
+.side a.sub.show { max-height: 34px; padding-top: 4px !important; padding-bottom: 4px !important; opacity: 1; }
+.side a.grp::after { content: ''; margin-left: auto; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .25s; opacity: .7; }
+.side a.grp.open::after { transform: rotate(45deg); }
+</style>
+<style id="embed">
+html.embed, html.embed body { background: transparent !important; }
+html.embed body::before, html.embed body::after, html.embed .side, html.embed .hero, html.embed #kpis, html.embed .cierre, html.embed footer, html.embed .wrap:has(> .kpis), html.embed .wrap:has(> .cierre) { display: none !important; }
+html.embed .main { margin-left: 0 !important; }
+html.embed { --bg: #16223a; --card: rgba(34, 49, 79, .94); --line: rgba(212, 165, 72, .42); }
+html.embed main.wrap, html.embed .wrap { padding: 0 !important; }
+@media (min-width: 981px) and (max-width: 1280px) { html.embed .rol { grid-template-columns: 300px minmax(0, 1fr) !important; } html.embed .rol .card:last-child { grid-column: 1 / -1 !important; } }
+</style>
+<script>if (window !== window.top || /embed/.test(location.search)) document.documentElement.classList.add('embed');</script>
+</head>
+<body>
+<aside class="side">
+  <div class="brand"><span class="bl"><img src="img/logo_boreal_dark.png" alt="Cerveza Boreal"></span></div>
+  <div class="rule"></div>
+  <nav>
+    <a href="#resumen"><i>01</i>Resumen</a>
+    <a href="#racional"><i>02</i>Racional</a>
+    <a href="#avance"><i>03</i>KPI vs avance</a>
+    <a href="#hallazgos"><i>04</i>Hallazgos</a>
+    <a href="#inversion"><i>05</i>Inversión</a>
+    <a href="#meta"><i>06</i>Meta</a>
+    <a class="sub" href="#meta-met">Métricas</a>
+    <a class="sub" href="#meta-gra">Gráficos</a>
+    <a class="sub" href="#meta-aud">Audiencias</a>
+    <a class="sub" href="#meta-cre">Creativos</a>
+    <a class="sub" href="#meta-dly">Entrega diaria</a>
+    <a href="#youtube"><i>07</i>YouTube</a>
+    <a class="sub" href="#yt-met">Métricas</a>
+    <a class="sub" href="#yt-gra">Gráficos</a>
+    <a class="sub" href="#yt-aud">Audiencias</a>
+    <a class="sub" href="#yt-cre">Creativos</a>
+    <a class="sub" href="#yt-dly">Entrega diaria</a>
+  </nav>
+  <div class="foot"><img src="img/logo_cccp_um.png" alt="CCCP UM">Datos al<b id="fecha2">—</b>Diciembre 2026</div>
+</aside>
+
+<div class="main">
+<header class="hero" id="resumen">
+  <div class="copas fx"><img src="img/portada_copas.webp" alt="Copas de Cerveza Boreal brindando"><i class="bub"></i><i class="drips" aria-hidden="true"></i></div>
+  <span class="hb"><img src="img/logo_boreal_dark.png" alt="Cerveza Boreal"></span>
+  <img class="um" src="img/logo_cccp_um.png" alt="CCCP UM">
+  <div class="txt">
+    <h1>Reporte de<br>pauta digital<br><span class="tag"><i>Heavy Up</i></span><br>Diciembre</h1>
+    <p class="sub">Pauta adicional para acompañar la temporada de fiestas y fortalecer la conexión de Boreal con sus consumidores en Meta y YouTube.</p>
+    <div class="chips">
+      <span class="chip">Inversión plan <b>$2,500</b></span>
+      <span class="chip">Meta <b>60%</b> · YouTube <b>40%</b></span>
+      <span class="chip">Datos al <b id="fecha">—</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap"><div class="kpis" id="kpis"></div></div>
+
+<main class="wrap">
+  <section id="racional" class="reveal">
+    <div class="rol">
+      <div class="img fx full" style="--bf:url(img/vaso.webp)"><img src="img/vaso.webp" alt="Vaso de Cerveza Boreal"><i class="bub"></i></div>
+      <div class="card">
+        <h2 class="h2">Racional y <span>rol de medios</span></h2>
+        <div class="rule"></div>
+        <p class="lead" style="margin:0">La temporada de fiestas es una oportunidad estratégica para fortalecer la conexión de Boreal con sus consumidores, acompañando los momentos de celebración y encuentro. Esta implementación amplifica la presencia de la marca, fortalece su afinidad y la mantiene relevante en la mente del consumidor.</p>
+        <div class="eco">
+          <div><b><img class="lg" src="img/logo_meta.png" alt="Meta">Meta</b><p>Generación de alcance, interacción y consumo de video. Contenido: post y video de momentos de consumo.</p></div>
+          <div><b><svg class="lg" viewBox="0 0 28 20" aria-label="YouTube"><path fill="#fff" fill-rule="evenodd" d="M5 0h18a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V5a5 5 0 0 1 5-5zM11 5.5v9l7.5-4.5z"/></svg>YouTube</b><p>Visualización completa del spot y recordación de marca. Contenido: spot de 30 segundos.</p></div>
+        </div>
+      </div>
+      <div class="card items">
+        <div class="item"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg></div><div><h4>Presencia</h4><p>Potenciar la visibilidad de Boreal durante la temporada de fiestas, asegurando una <b>exposición de marca constante.</b></p></div></div>
+        <div class="item"><div class="ico"><svg viewBox="0 0 24 24"><path d="M8 3h4l-1 7a3 3 0 0 1-2 0L8 3zM14 5h4l-1 7a3 3 0 0 1-2 0l-1-7z"/><path d="M10 10v8M16 12v7M8 18h4M14 19h4"/></svg></div><div><h4>Conexión emocional</h4><p>Fortalecer el vínculo con los consumidores, asociando a Boreal con los <b>momentos de celebración y encuentro.</b></p></div></div>
+      </div>
+    </div>
+    <h3 class="sub-t">Audiencias objetivo</h3>
+    <div class="aud1">
+      <div class="card plan"><div class="items">
+        <div class="item"><div class="ico"><svg viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M17 3c-2 2-2 6 0 8v10"/></svg></div><div><h4>Premium beer | Gastronomía</h4><p>Foodie, café, gastronomía, cerveza artesanal, cerveza premium, mixología, steakhouse.</p></div></div>
+        <div class="item"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 8h9v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V8zM15 10h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2M6 8a3 3 0 0 1 5-3 3 3 0 0 1 4 3"/></svg></div><div><h4>Marcas internacionales</h4><p>Budweiser, Corona, Heineken, Guinness, Stella Artois, Brahma, Michelob Ultra, Modelo Especial, Blue Moon.</p></div></div>
+        <div class="item"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M9 7v13M15 7v13"/></svg></div><div><h4>Lifestyle</h4><p>Lifestyle, roadtrips, viajeros frecuentes.</p></div></div>
+      </div></div>
+      <div class="glow fx full" style="--bf:url(img/botella.webp)"><img src="img/botella.webp" alt="Botella de Cerveza Boreal"><i class="bub"></i></div>
+    </div>
+  </section>
+
+  <section id="avance" class="reveal">
+    <h2 class="h2">KPI <span>vs avance</span></h2>
+    <div class="rule"></div>
+    <p class="lead">Cumplimiento de cada indicador planificado para el periodo completo de campaña. El anillo muestra el porcentaje alcanzado a la fecha. *Presupuesto no incluye comisión ni IVA.</p>
+    <div class="avz">
+      <div class="card"><div class="plat"><img class="lg" src="img/logo_meta.png" alt="Meta"><h3>Meta FB/IG</h3><span class="pill" style="color:var(--gold2)">Activa</span></div><div class="rings" id="r-meta"></div></div>
+      <div class="card"><div class="plat"><svg class="lg" viewBox="0 0 28 20" aria-label="YouTube"><path fill="#fff" fill-rule="evenodd" d="M5 0h18a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V5a5 5 0 0 1 5-5zM11 5.5v9l7.5-4.5z"/></svg><h3>YouTube</h3><span class="pill" id="yt-pill">En aprobación</span></div><div class="rings" id="r-yt" style="--n:3"></div></div>
+    </div>
+  </section>
+
+  <section id="hallazgos" class="reveal">
+    <h2 class="h2">Hallazgos <span>estratégicos</span></h2>
+    <div class="rule"></div>
+    <p class="lead">Primeras señales de la pauta para orientar la optimización del Heavy Up en la temporada de fiestas.</p>
+    <div class="finds" id="finds"></div>
+  </section>
+
+  <section id="inversion" class="reveal">
+    <h2 class="h2">Estrategia de <span>inversión</span></h2>
+    <div class="rule"></div>
+    <p class="lead">La inversión se concentra en Meta y YouTube para maximizar la visibilidad de Boreal en la temporada de fiestas, con un esquema 60% – 40% que prioriza la fuerza de pauta en las primeras dos semanas.</p>
+    <div class="grid g2">
+      <div class="card"><h3>SOI · Planificado y ejecutado</h3>
+        <div class="donut"><div><div id="donut"></div><div class="legend"><span><i style="background:var(--meta)"></i>Meta</span><span><i style="background:var(--yt)"></i>YouTube</span><span><i style="background:var(--gold3)"></i>Ejecutado</span></div></div><div id="soi" class="scroll"></div></div>
+      </div>
+      <div class="card scroll"><h3>Distribución semanal</h3><table class="tbl" id="tbl-sem" style="margin-top:12px"></table>
+        <p class="note">*Presupuesto no incluye comisión ni IVA.</p></div>
+    </div>
+    <div class="card chart" style="margin-top:20px"><div class="ch-h"><h3>Entrega diaria por plataforma</h3><div class="seg" id="seg-pf"></div></div>
+      <p class="note" id="n-pf" style="margin:0 0 6px"></p><div class="keys"><span><i style="background:linear-gradient(#ffe08f,#b8821f)"></i>Meta</span><span><i style="background:linear-gradient(#ff7a6b,#c4302b)"></i>YouTube</span></div><div class="cv" id="c-pf"></div></div>
+  </section>
+
+  <section id="meta" class="reveal">
+    <h2 class="h2 pf-h"><img class="lg" src="img/logo_meta.png" alt=""><span>Meta</span> · Facebook e Instagram</h2>
+    <div class="rule"></div>
+    <div class="blk" id="meta-met">
+    <h3 class="sub-t">Métricas</h3>
+    <div class="metas">
+      <div class="card"><h3>Indicadores</h3><div class="mets" id="mets" style="margin-top:12px"></div></div>
+      <div class="card chart"><div class="ch-h"><h3>Resultados por día</h3><div class="seg" id="seg-meta"></div></div><p class="note" id="n-meta" style="margin:0 0 10px"></p><div class="cv" id="c-meta"></div></div>
+    </div>
+    </div>
+    <div class="blk" id="meta-gra">
+    <h3 class="sub-t">Gráficos</h3>
+    <div class="g2 charts2" style="margin-top:0">
+      <div class="card chart"><h3>Alcance vs impresiones</h3><p class="note" style="margin:0 0 10px">Barra dorada: impresiones del día; barra clara: alcance del día. La distancia entre ambas es la frecuencia.</p><div class="cv" id="c-ai"></div></div>
+      <div class="card chart"><h3>Interacciones vs CPM</h3><p class="note" style="margin:0 0 10px">Barras: interacciones del día; línea: costo por mil impresiones (eje derecho).</p><div class="cv" id="c-icpm"></div></div>
+    </div>
+    </div>
+    <div class="blk" id="meta-aud">
+    <h3 class="sub-t">Audiencias</h3>
+    <div class="audp">
+      <div class="card"><h3>Género</h3><p class="note" style="margin:0 0 12px">Alcance en Meta</p><div class="gdon" id="am-gen"></div>
+        <h3 style="margin-top:24px">Edad</h3><p class="note" style="margin:0 0 12px">Alcance en Meta</p><div class="rows" id="am-edad"></div></div>
+      <div class="card"><h3>Departamento</h3><p class="note" style="margin:0 0 12px">Alcance en Meta · principales 10</p><div class="rows" id="am-reg"></div></div>
+    </div>
+    </div>
+    <div class="blk" id="meta-cre">
+    <h3 class="sub-t">Creativos</h3>
+    <div class="card cre" id="cre"></div>
+    </div>
+    <div class="blk" id="meta-dly">
+    <h3 class="sub-t">Entrega diaria</h3>
+    <div class="card scroll"><table class="tbl dly" id="md-dly"></table><p class="note" id="md-dly-n" style="margin:10px 0 0"></p></div>
+    </div>
+  </section>
+
+  <section id="youtube" class="reveal">
+    <h2 class="h2 pf-h"><svg class="lg" viewBox="0 0 28 20" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="M5 0h18a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V5a5 5 0 0 1 5-5zM11 5.5v9l7.5-4.5z"/></svg><span>YouTube</span></h2>
+    <div class="rule"></div>
+    <div class="blk" id="yt-met">
+    <h3 class="sub-t">Métricas</h3>
+    <div class="yt">
+      <div class="card"><h3>Placements</h3>
+        <div class="plc">
+          <div><b>Negocios y finanzas</b><p>Ejecutivos, empresarios, inversionistas, alto poder adquisitivo.</p></div>
+          <div><b>Noticias internacionales premium</b><p>Profesionales informados, tomadores de decisión.</p></div>
+          <div><b>Viajes y planificación</b><p>Alta intención de compra: turismo, rent a car, hoteles.</p></div>
+          <div><b>Deportes premium</b><p>Golf, Fórmula 1, Motorsport Premium, tenis, deportes de élite, medios deportivos premium.</p></div>
+        </div>
+      </div>
+      <div class="card"><h3>Estado de la pauta</h3><div id="yt-status"></div></div>
+      <div class="img glow fx full" style="--bf:url(img/lata.webp)"><img src="img/lata.webp" alt="Lata de Cerveza Boreal"><i class="bub"></i></div>
+    </div>
+    <div class="metas" style="margin-top:20px">
+      <div class="card"><h3>Indicadores</h3><div class="mets" id="mets-yt" style="margin-top:12px"></div></div>
+      <div class="card chart"><div class="ch-h"><h3>Resultados por día</h3><div class="seg" id="seg-yt"></div></div><p class="note" id="n-yt" style="margin:0 0 10px"></p><div class="cv" id="c-yd"></div></div>
+    </div>
+    </div>
+    <div class="blk" id="yt-gra">
+    <h3 class="sub-t">Gráficos</h3>
+    <div class="g2 charts2" style="margin-top:0">
+      <div class="card chart"><h3>Views vs costo</h3><p class="note" style="margin:0 0 10px">Barras: views del día; línea: costo por view (eje derecho).</p><div class="cv" id="c-yvc"></div></div>
+      <div class="card chart"><h3>Views vs impresiones</h3><p class="note" style="margin:0 0 10px">Barra dorada: impresiones del día; barra clara: views. La relación entre ambas es el VTR.</p><div class="cv" id="c-yvi"></div></div>
+    </div>
+    </div>
+    <div class="blk" id="yt-aud">
+    <h3 class="sub-t">Audiencias</h3>
+    <div class="audp">
+      <div class="card"><h3>Género</h3><p class="note" style="margin:0 0 12px">Impresiones en YouTube</p><div class="gdon" id="ay-gen"></div>
+        <h3 style="margin-top:24px">Edad</h3><p class="note" style="margin:0 0 12px">Impresiones en YouTube</p><div class="rows" id="ay-edad"></div></div>
+      <div class="card"><h3>Departamento</h3><p class="note" style="margin:0 0 12px">Impresiones en YouTube · principales 10</p><div class="rows" id="ay-reg"></div></div>
+    </div>
+    </div>
+    <div class="blk" id="yt-cre">
+    <h3 class="sub-t">Creativos</h3>
+    <div class="ytc" id="cre-yt"></div>
+    </div>
+    <div class="blk" id="yt-dly">
+    <h3 class="sub-t">Entrega diaria</h3>
+    <div class="card scroll"><table class="tbl dly" id="yd-dly"></table><p class="note" id="yd-dly-n" style="margin:10px 0 0"></p></div>
+    </div>
+  </section>
+</main>
+
+<div class="wrap"><div class="cierre fx"><img src="img/cierre.webp" alt="Copas de Cerveza Boreal"><i class="bub"></i></div></div>
+<footer class="wrap"><div class="conf"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2" fill="none" stroke="#b8821f" stroke-width="2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" fill="none" stroke="#b8821f" stroke-width="2"/><circle cx="12" cy="15.5" r="1.4" fill="#b8821f"/></svg><p><b>Información confidencial.</b> Elaborado por CCCP UM Nicaragua para Cerveza Boreal. Uso interno; no distribuir sin autorización.</p></div></footer>
+</div>
+
+<script src="datos.js?v=202612160100"></script>
+<script>
+(() => {
+  const B = window.BH, M = B.meta;
+  const PLAN = {
+    meta: { budget: 1500, cpm: 0.26, alcance: 908890, impresiones: 6724238, bloques: [900, 600] },
+    yt: { budget: 1000, cpm: 0.26, views: 219023, impresiones: 2000000, bloques: [600, 400] },
+  };
+  const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  const F = {
+    int: (n) => Math.round(n).toLocaleString('en-US'),
+    usd: (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+    usd0: (n) => '$' + Math.round(n).toLocaleString('en-US'),
+    pct: (n) => (n * 100).toFixed(n < 0.1 ? 1 : 0) + '%',
+    fecha: (s) => { const [y, m, d] = s.split('-'); return +d + ' ' + MES[+m - 1]; },
+  };
+  const el = (id) => document.getElementById(id);
+  const icoMeta = '<img class="lg" src="img/logo_meta.png" alt="Meta">';
+  const icoYt = '<svg class="lg" viewBox="0 0 28 20" aria-label="YouTube"><path fill="#fff" fill-rule="evenodd" d="M5 0h18a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V5a5 5 0 0 1 5-5zM11 5.5v9l7.5-4.5z"/></svg>';
+  const enCurso = B.en_curso, ytOn = B.youtube.activo;
+  el('fecha').textContent = F.fecha(B.actualizado) + (enCurso ? ' (en curso)' : '');
+  el('fecha2').textContent = F.fecha(B.actualizado) + (enCurso ? ' (en curso)' : '');
+  const BUDGET = PLAN.meta.budget + PLAN.yt.budget, Y = B.youtube, YI = Y.impresiones || 0, YC = Y.costo || 0, YV = Y.views || 0;
+  const IMP = M.impresiones + YI, COSTO = M.costo + YC, PIMP = PLAN.meta.impresiones + PLAN.yt.impresiones;
+  const bar = (p) => `<div class="bar"><i data-w="${Math.max(.5, Math.min(100, p * 100))}"></i></div>`;
+
+  // KPIs principales: alcance primero, con número animado
+  el('kpis').innerHTML = [
+    ['Alcance Meta', M.alcance, 'int', F.pct(M.alcance / PLAN.meta.alcance) + ' de ' + F.int(PLAN.meta.alcance) + ' · frec. ' + M.frecuencia.toFixed(2), M.alcance / PLAN.meta.alcance],
+    ytOn ? ['Usuarios únicos YouTube', Y.usuarios, 'int', 'frec. ' + Y.frecuencia.toFixed(2) + ' · CPM ' + F.usd(Y.cpm), null] : null,
+    ['Impresiones', IMP, 'int', F.pct(IMP / PIMP) + ' de ' + F.int(PIMP) + ' · Meta y YouTube', IMP / PIMP],
+    ['Views YouTube', ytOn ? YV : null, 'int', F.pct(YV / PLAN.yt.views) + ' de ' + F.int(PLAN.yt.views) + ' views', YV / PLAN.yt.views],
+    ['Inversión ejecutada', COSTO, 'usd', F.pct(COSTO / BUDGET) + ' de ' + F.usd0(BUDGET), COSTO / BUDGET],
+  ].filter(Boolean)
+  .map(([k, v, f, s, p]) => `<div class="kpi"><small>${k}</small><b class="num"${v != null ? ` data-n="${v}" data-f="${f}"` : ''}>${v != null ? '0' : (ytOn ? '—' : 'En aprobación')}</b><span>${s}</span>${p != null ? bar(p) : ''}</div>`).join('');
+
+  // Anillos KPI vs avance
+  const ring = (lab, val, meta, p, wait) => {
+    const r = 46, c = 2 * Math.PI * r, q = Math.min(1, p);
+    return `<div class="ring${wait ? ' wait' : ''}"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="${r}" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="11"/>
+      <circle class="v" cx="60" cy="60" r="${r}" fill="none" stroke="url(#rg)" stroke-width="11" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c}" data-o="${c * (1 - Math.max(q, wait ? 0 : .012))}" transform="rotate(-90 60 60)"/>
+      <text x="60" y="66" text-anchor="middle" fill="#ffd979" font-size="20" font-weight="800" font-family="Montserrat">${wait ? '—' : F.pct(p)}</text>
+      <defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#ffe08f"/><stop offset="1" stop-color="#b8821f"/></linearGradient></defs></svg>
+      <small>${lab}</small><b class="num">${val}</b><span>meta ${meta}</span></div>`;
+  };
+  el('r-meta').innerHTML = [
+    ring('Alcance', F.int(M.alcance), F.int(PLAN.meta.alcance), M.alcance / PLAN.meta.alcance),
+    ring('Impresiones', F.int(M.impresiones), F.int(PLAN.meta.impresiones), M.impresiones / PLAN.meta.impresiones),
+    ring('Inversión', F.usd(M.costo), F.usd0(PLAN.meta.budget), M.costo / PLAN.meta.budget),
+    ring('CPM', F.usd(M.cpm), F.usd(PLAN.meta.cpm) + ' máx.', M.cpm ? Math.min(1, PLAN.meta.cpm / M.cpm) : 0),
+  ].join('');
+  el('r-yt').innerHTML = [
+    ring('Views', ytOn ? F.int(YV) : '—', F.int(PLAN.yt.views), YV / PLAN.yt.views, !ytOn), ring('Impresiones', ytOn ? F.int(YI) : '—', F.int(PLAN.yt.impresiones), YI / PLAN.yt.impresiones, !ytOn),
+    ring('Inversión', F.usd(YC), F.usd0(PLAN.yt.budget), YC / PLAN.yt.budget, !ytOn),
+  ].join('');
+  if (ytOn) { el('yt-pill').textContent = 'Activa'; el('yt-pill').style.color = 'var(--gold2)'; }
+
+  // Dona SOI
+  const arc = (cx, cy, r, a0, a1) => { const p = (a) => [cx + r * Math.sin(a), cy - r * Math.cos(a)]; const [x0, y0] = p(a0), [x1, y1] = p(a1); return `M${x0} ${y0}A${r} ${r} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${x1} ${y1}`; };
+  const T = Math.PI * 2, sm = PLAN.meta.budget / BUDGET, ejT = COSTO;
+  el('donut').innerHTML = `<svg viewBox="0 0 220 220" role="img" aria-label="Distribución de inversión">
+    <path d="${arc(110, 110, 88, 0, T * sm - .02)}" stroke="var(--meta)" stroke-width="26" fill="none"/>
+    <path d="${arc(110, 110, 88, T * sm + .02, T - .02)}" stroke="var(--yt)" stroke-width="26" fill="none"/>
+    <circle cx="110" cy="110" r="58" stroke="rgba(255,255,255,.09)" stroke-width="10" fill="none"/>
+    ${ejT ? `<path d="${arc(110, 110, 58, 0, Math.max(.05, T * Math.min(.999, ejT / BUDGET)))}" stroke="var(--gold3)" stroke-width="10" fill="none" stroke-linecap="round"/>` : ''}
+    <text x="110" y="100" text-anchor="middle" fill="var(--muted)" font-size="11" font-weight="700">USD</text>
+    <text x="110" y="123" text-anchor="middle" fill="var(--gold2)" font-size="24" font-weight="900">${F.usd0(BUDGET)}</text>
+    <text x="110" y="141" text-anchor="middle" fill="var(--dim)" font-size="10" font-weight="600">ejecutado ${F.usd(ejT)}</text></svg>`;
+  el('soi').innerHTML = `<table class="tbl"><tr><th>Medio</th><th>Plan</th><th>SOI</th><th>Ejecutado</th></tr>
+    <tr><td><span class="m">${icoMeta}Meta</span></td><td class="num">${F.usd0(PLAN.meta.budget)}</td><td>60%</td><td class="num">${F.usd(M.costo)}<small>${F.pct(M.costo / PLAN.meta.budget)} del plan</small></td></tr>
+    <tr><td><span class="m">${icoYt}YouTube</span></td><td class="num">${F.usd0(PLAN.yt.budget)}</td><td>40%</td>${ytOn ? `<td class="num">${F.usd(YC)}<small>${F.pct(YC / PLAN.yt.budget)} del plan</small></td>` : '<td>—<small>En aprobación</small></td>'}</tr>
+    <tr class="tot"><td>Total</td><td class="num">${F.usd0(BUDGET)}</td><td>100%</td><td class="num">${F.usd(ejT)}</td></tr></table>`;
+
+  // Distribución semanal
+  const blk = (d) => /W3-W4/.test(d.conjunto) ? 1 : 0;
+  const mB = [0, 0]; B.diario.forEach((d) => { mB[blk(d)] += d.costo; });
+  const yB = [0, 0]; (Y.diario || []).forEach((d) => { yB[d.fecha >= '2026-12-28' ? 1 : 0] += d.costo; });
+  el('tbl-sem').innerHTML = `<tr><th>Medio</th><th>Sem 1 – Sem 2 · 60%</th><th>Sem 3 – Sem 4 · 40%</th><th>Total</th></tr>
+    <tr><td><span class="m">${icoMeta}Meta</span></td>${PLAN.meta.bloques.map((p, i) => `<td class="num">${F.usd0(p)}${bar(mB[i] / p)}<small style="margin-top:4px">Ejecutado ${F.usd(mB[i])}</small></td>`).join('')}<td class="num">${F.usd0(PLAN.meta.budget)}</td></tr>
+    <tr><td><span class="m">${icoYt}YouTube</span></td>${PLAN.yt.bloques.map((p, i) => `<td class="num">${F.usd0(p)}${ytOn ? `${bar(yB[i] / p)}<small style="margin-top:4px">Ejecutado ${F.usd(yB[i])}</small>` : '<small>En aprobación</small>'}</td>`).join('')}<td class="num">${F.usd0(PLAN.yt.budget)}</td></tr>
+    <tr class="tot"><td>Total</td><td class="num">$1,500</td><td class="num">$1,000</td><td class="num">${F.usd0(BUDGET)}</td></tr>`;
+
+  // Indicadores de Meta (conteos menores a 100 no se muestran)
+  const er = M.impresiones ? M.interacciones / M.impresiones : 0;
+  const mets = [
+    ['Alcance', F.int(M.alcance), 'usuarios'], ['Frecuencia', M.frecuencia.toFixed(2), 'impresiones por usuario'],
+    ['Impresiones', F.int(M.impresiones), F.pct(M.impresiones / PLAN.meta.impresiones) + ' de la meta'], ['CPM', F.usd(M.cpm), 'plan ' + F.usd(PLAN.meta.cpm)],
+    ['Inversión', F.usd(M.costo), F.pct(M.costo / PLAN.meta.budget) + ' de ' + F.usd0(PLAN.meta.budget)],
+    M.interacciones >= 100 && ['Interacciones', F.int(M.interacciones), 'tasa ' + F.pct(er)],
+    M.reproducciones >= 100 && ['Reproducciones', F.int(M.reproducciones), 'del spot de 15 s'],
+    M.thruplays >= 100 && ['ThruPlays', F.int(M.thruplays), 'reproducciones completas'],
+    M.clics >= 100 && ['Clics', F.int(M.clics), 'en el enlace'],
+  ].filter(Boolean);
+  const IC = {
+    users: '<path d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19"/><circle cx="10" cy="7.5" r="3.5"/><path d="M20 19v-1.3a3 3 0 0 0-2.3-2.9M15.5 4.3a3.5 3.5 0 0 1 0 6.4"/>',
+    eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    tag: '<path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
+    coin: '<circle cx="12" cy="12" r="9"/><path d="M15 9.2c-.6-.9-1.7-1.4-3-1.4-1.8 0-3 .9-3 2.2 0 3 6 1.4 6 4.3 0 1.3-1.3 2.3-3.1 2.3-1.4 0-2.6-.6-3.1-1.6M12 6v1.8M12 16.6v1.6"/>',
+    heart: '<path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/>',
+    play: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.2v5.6l4.6-2.8z"/>',
+    click: '<path d="M9 9l11 4-4.5 1.5L14 19z"/><path d="M5 3v3M3 5h3M8 4.5l-1 1"/>'
+  };
+  const ico = (k) => `<svg class="mi" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+  const pA = Math.min(1, M.alcance / PLAN.meta.alcance), RR = 52, CC = 2 * Math.PI * RR;
+  const hero = `<div class="mx-hero"><div class="mx-ring"><svg viewBox="0 0 130 130"><circle cx="65" cy="65" r="${RR}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10"/><circle class="v" cx="65" cy="65" r="${RR}" fill="none" stroke="url(#gmx)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${CC}" stroke-dashoffset="${CC}" data-o="${CC * (1 - Math.max(pA, .015))}" transform="rotate(-90 65 65)"/><defs><linearGradient id="gmx" x1="0" x2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#d9a032"/></linearGradient></defs></svg><div class="mx-c">${ico('users')}<b>${F.pct(pA)}</b><span>de la meta</span></div></div>
+    <div class="mx-ht"><small>Alcance</small><b class="num" data-n="${M.alcance}">${F.int(M.alcance)}</b><span>usuarios · meta ${F.int(PLAN.meta.alcance)}</span>
+    <div class="mx-chips"><em>Frecuencia <strong>${M.frecuencia.toFixed(2)}</strong></em><em>CPM <strong>${F.usd(M.cpm)}</strong></em></div></div></div>`;
+  const ahorro = 1 - M.cpm / PLAN.meta.cpm;
+  const tiles = [
+    ['eye', 'Impresiones', M.impresiones, 'int', `${F.pct(M.impresiones / PLAN.meta.impresiones)} de ${F.int(PLAN.meta.impresiones)}`, M.impresiones / PLAN.meta.impresiones],
+    ['coin', 'Inversión', M.costo, 'usd', `${F.pct(M.costo / PLAN.meta.budget)} de ${F.usd0(PLAN.meta.budget)}`, M.costo / PLAN.meta.budget],
+    ['tag', 'CPM', M.cpm, 'usd', ahorro > 0 ? `<i class="mx-badge">${F.pct(ahorro)} bajo el plan</i>` : `plan ${F.usd(PLAN.meta.cpm)}`, Math.min(1, M.cpm / PLAN.meta.cpm)],
+    M.interacciones >= 100 && ['heart', 'Interacciones', M.interacciones, 'int', `tasa de interacción ${F.pct(er)}`, Math.min(1, er / .1)],
+    M.reproducciones >= 100 && ['play', 'Reproducciones', M.reproducciones, 'int', `${F.pct(M.reproducciones / M.impresiones)} de las impresiones`, M.reproducciones / M.impresiones],
+    M.clics >= 100 && ['click', 'Clics', M.clics, 'int', 'en el enlace', 0],
+  ].filter(Boolean);
+  const tileHTML = ([ic, k, v, f, sub, pr]) => `<div class="mx-t" data-tip="<b>${k}</b>${f === 'pct' ? F.pct(v) : f === 'usd' ? F.usd(v) : F.int(v)}<em>${sub}</em>">${ico(ic)}<div><small>${k}</small>${f === 'pct' ? `<b>${F.pct(v)}</b>` : `<b class="num" data-n="${v}" data-f="${f}">${f === 'usd' ? F.usd(v) : F.int(v)}</b>`}<span>${sub}</span>${pr ? `<div class="bar"><i data-w="${Math.max(2, Math.min(100, pr * 100)).toFixed(1)}"></i></div>` : ''}</div></div>`;
+  if (ytOn) {
+    const pV = Math.min(1, YV / PLAN.yt.views), vtrY = YI ? YV / YI : 0, ahY = 1 - Y.cpm / PLAN.yt.cpm;
+    const heroY = `<div class="mx-hero"><div class="mx-ring"><svg viewBox="0 0 130 130"><circle cx="65" cy="65" r="${RR}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10"/><circle class="v" cx="65" cy="65" r="${RR}" fill="none" stroke="url(#gmy)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${CC}" stroke-dashoffset="${CC}" data-o="${CC * (1 - Math.max(pV, .015))}" transform="rotate(-90 65 65)"/><defs><linearGradient id="gmy" x1="0" x2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#d9a032"/></linearGradient></defs></svg><div class="mx-c">${ico('play')}<b>${F.pct(YV / PLAN.yt.views)}</b><span>de la meta de views</span></div></div>
+    <div class="mx-ht"><small>Usuarios únicos</small><b class="num" data-n="${Y.usuarios}">${F.int(Y.usuarios)}</b><span>usuarios alcanzados en YouTube</span>
+    <div class="mx-chips"><em>Frecuencia <strong>${Y.frecuencia.toFixed(2)}</strong></em><em>CPM <strong>${F.usd(Y.cpm)}</strong></em></div></div></div>`;
+    const tY = [
+      ['play', 'Views', YV, 'int', `${F.pct(YV / PLAN.yt.views)} de ${F.int(PLAN.yt.views)}`, YV / PLAN.yt.views],
+      ['eye', 'Impresiones', YI, 'int', `${F.pct(YI / PLAN.yt.impresiones)} de ${F.int(PLAN.yt.impresiones)}`, YI / PLAN.yt.impresiones],
+      ['coin', 'Inversión', YC, 'usd', `${F.pct(YC / PLAN.yt.budget)} de ${F.usd0(PLAN.yt.budget)}`, YC / PLAN.yt.budget],
+      ['tag', 'CPM', Y.cpm, 'usd', ahY > 0 ? `<i class="mx-badge">${F.pct(ahY)} bajo el plan</i>` : `plan ${F.usd(PLAN.yt.cpm)}`, Math.min(1, Y.cpm / PLAN.yt.cpm)],
+      ['heart', 'VTR', vtrY, 'pct', `views sobre impresiones · CPV $${(YV ? YC / YV : 0).toFixed(3)}`, Math.min(1, vtrY / .3)],
+      Y.clics >= 100 && ['click', 'Clics', Y.clics, 'int', 'hacia el sitio', 0],
+    ].filter(Boolean);
+    el('mets-yt').innerHTML = heroY + tY.map(tileHTML).join('');
+  }
+  el('mets').innerHTML = hero + tiles.map(([ic, k, v, f, sub, pr]) => `<div class="mx-t" data-tip="<b>${k}</b>${f === 'pct' ? F.pct(v) : f === 'usd' ? F.usd(v) : F.int(v)}<em>${sub}</em>">${ico(ic)}<div><small>${k}</small><b class="num" data-n="${v}" data-f="${f}">${f === 'usd' ? F.usd(v) : F.int(v)}</b><span>${sub}</span>${pr ? `<div class="bar"><i data-w="${Math.max(2, Math.min(100, pr * 100)).toFixed(1)}"></i></div>` : ''}</div></div>`).join('');
+
+  // ---------- Gráficos por día ----------
+  const K = (n) => n >= 1e6 ? (n / 1e6).toFixed(1).replace('.0', '') + ' M' : n >= 1000 ? Math.round(n / 1000) + 'K' : n >= 10 ? Math.round(n) : n === 0 ? 0 : n.toFixed(1);
+  const porDia = (rows) => { const m = {}; rows.forEach((r) => { const o = m[r.fecha] || (m[r.fecha] = { fecha: r.fecha }); for (const k in r) if (typeof r[k] === 'number') o[k] = k === 'alcance' || k === 'usuarios' ? Math.max(o[k] || 0, r[k]) : (o[k] || 0) + r[k]; }); return Object.values(m).sort((a, b) => a.fecha < b.fecha ? -1 : 1); };
+  const MD = porDia(B.diario).map((d) => ({ ...d, cpm: d.impresiones ? d.costo / d.impresiones * 1000 : 0 }));
+  const YD = porDia((B.youtube && B.youtube.diario) || []).map((d) => ({ ...d, cpv: d.views ? d.costo / d.views : 0 }));
+  const dlab = (d) => F.fecha(d.fecha) + (d.fecha === B.actualizado && enCurso ? '*' : '');
+  const GR = '<defs><linearGradient id="gg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe08f"/><stop offset="1" stop-color="#b8821f"/></linearGradient><linearGradient id="gc" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff6dc"/><stop offset="1" stop-color="#d9c79a"/></linearGradient></defs>';
+  const frame = (id) => { const c = el(id), W = Math.max(300, c.clientWidth || 600), H = Math.max(250, Math.min(520, (c.clientHeight || 250) - 4)); return { c, W, H, P: { l: 50, r: 50, t: 26, b: 34 } }; };
+  const grid = (W, P, y, mx, fmt, side) => [0, .25, .5, .75, 1].map((t) => `${side ? '' : `<line x1="${P.l}" x2="${W - P.r}" y1="${y(mx * t)}" y2="${y(mx * t)}" stroke="rgba(255,255,255,.08)"/>`}<text x="${side ? W - P.r + 8 : P.l - 8}" y="${y(mx * t) + 4}" text-anchor="${side ? 'start' : 'end'}" fill="${side ? '#f6efe1' : '#948a75'}" font-size="11">${fmt(mx * t)}</text>`).join('');
+  const vacio = (id, msg) => { el(id).innerHTML = `<div class="empty"><div><b>${msg[0]}</b>${msg[1]}</div></div>`; };
+  const ev = (n, pw, min) => Math.max(1, Math.ceil(n * min / pw));
+  // Detalle por día al pasar o tocar
+  const fmtU = (v) => '$' + (v >= 100 ? F.int(Math.round(v)) : v.toFixed(2));
+  const tipM = (d) => `<b>${dlab(d)} · Meta</b><div><span>Alcance</span>${F.int(d.alcance || 0)}</div><div><span>Impresiones</span>${F.int(d.impresiones || 0)}</div><div><span>Frecuencia</span>${d.alcance ? (d.impresiones / d.alcance).toFixed(2) : '—'}</div><div><span>Views</span>${F.int(d.reproducciones || 0)}</div><div><span>Interacciones</span>${F.int(d.interacciones || 0)}</div><div><span>Inversión</span>${fmtU(d.costo || 0)}</div><div><span>CPM</span>$${(d.cpm || 0).toFixed(2)}</div>`;
+  const tipY = (d) => `<b>${dlab(d)} · YouTube</b><div><span>Usuarios únicos</span>${F.int(d.usuarios || 0)}</div><div><span>Impresiones</span>${F.int(d.impresiones || 0)}</div><div><span>Views</span>${F.int(d.views || 0)}</div><div><span>VTR</span>${d.impresiones ? F.pct(d.views / d.impresiones) : '—'}</div><div><span>Inversión</span>${fmtU(d.costo || 0)}</div><div><span>Costo por view</span>$${(d.cpv || 0).toFixed(3)}</div>`;
+  const TIPF = (D) => D === MD ? tipM : tipY;
+  const hits = (D, n, W, H, P, fn) => D.map((d, i) => { const cw = (W - P.l - P.r) / n; return `<rect class="hit" x="${P.l + i * cw}" y="${P.t - 14}" width="${cw}" height="${H - P.t - P.b + 14}" data-tip="${fn(d).replace(/"/g, '&quot;')}"/>`; }).join('');
+  // Barras simples (con valor arriba)
+  const barras = (id, D, key, lab) => {
+    const { c, W, H, P } = frame(id); P.r = 14; const n = D.length, mx = Math.max(...D.map((d) => d[key] || 0), 1) * 1.18;
+    const x = (i) => P.l + (i + .5) * (W - P.l - P.r) / n, y = (v) => P.t + (H - P.t - P.b) * (1 - v / mx), bw = Math.min(56, (W - P.l - P.r) / n * .62);
+    c.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${lab} por día">${GR}${grid(W, P, y, mx, K)}
+      ${D.map((d, i) => `<rect class="gb" x="${x(i) - bw / 2}" y="${y(d[key] || 0)}" width="${bw}" height="${y(0) - y(d[key] || 0)}" rx="6" fill="url(#gg)"></rect>
+      ${ev(n, W - P.l - P.r, 44) === 1 ? `<text x="${x(i)}" y="${y(d[key] || 0) - 8}" text-anchor="middle" fill="#ffd979" font-size="12" font-weight="700">${K(d[key] || 0)}</text>` : ''}
+      ${i % ev(n, W - P.l - P.r, 58) === 0 ? `<text x="${x(i)}" y="${H - 10}" text-anchor="middle" fill="#cfc5ae" font-size="11" font-weight="600">${dlab(d)}</text>` : ''}`).join('')}${hits(D, n, W, H, P, TIPF(D))}</svg>`;
+  };
+  // Dos barras superpuestas (grande y pequeña)
+  const pares = (id, D, big, small, lb, ls, rel) => {
+    const { c, W, H, P } = frame(id); P.r = 14; const n = D.length, mx = Math.max(...D.map((d) => d[big] || 0), 1) * 1.22;
+    const x = (i) => P.l + (i + .5) * (W - P.l - P.r) / n, y = (v) => P.t + (H - P.t - P.b) * (1 - v / mx), bw = Math.min(60, (W - P.l - P.r) / n * .66);
+    c.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${lb} vs ${ls}">${GR}${grid(W, P, y, mx, K)}
+      ${D.map((d, i) => `<rect x="${x(i) - bw / 2}" y="${y(d[big] || 0)}" width="${bw}" height="${y(0) - y(d[big] || 0)}" rx="6" fill="url(#gg)"></rect>
+      <rect x="${x(i) - bw / 4}" y="${y(d[small] || 0)}" width="${bw / 2}" height="${y(0) - y(d[small] || 0)}" rx="4" fill="url(#gc)"></rect>
+      ${ev(n, W - P.l - P.r, 78) === 1 ? `<text x="${x(i)}" y="${y(d[big] || 0) - 8}" text-anchor="middle" fill="#ffd979" font-size="11" font-weight="700">${rel(d)}</text>` : ''}
+      ${i % ev(n, W - P.l - P.r, 58) === 0 ? `<text x="${x(i)}" y="${H - 10}" text-anchor="middle" fill="#cfc5ae" font-size="11" font-weight="600">${dlab(d)}</text>` : ''}`).join('')}${hits(D, n, W, H, P, TIPF(D))}</svg>`;
+  };
+  // Barras + línea en eje derecho
+  const barLinea = (id, D, bk, lk, lb, ll, fl) => {
+    const { c, W, H, P } = frame(id); const n = D.length, mb = Math.max(...D.map((d) => d[bk] || 0), 1) * 1.18, ml = Math.max(...D.map((d) => d[lk] || 0), 1e-6) * 1.9;
+    const x = (i) => P.l + (i + .5) * (W - P.l - P.r) / n, yb = (v) => P.t + (H - P.t - P.b) * (1 - v / mb), yl = (v) => P.t + (H - P.t - P.b) * (1 - v / ml), bw = Math.min(56, (W - P.l - P.r) / n * .62);
+    const pts = D.map((d, i) => `${x(i)},${yl(d[lk] || 0)}`).join(' ');
+    c.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${lb} vs ${ll}">${GR}${grid(W, P, yb, mb, K)}${grid(W, P, yl, ml, fl, 1)}
+      ${D.map((d, i) => `<rect x="${x(i) - bw / 2}" y="${yb(d[bk] || 0)}" width="${bw}" height="${yb(0) - yb(d[bk] || 0)}" rx="6" fill="url(#gg)" opacity=".9"></rect>
+      ${i % ev(n, W - P.l - P.r, 58) === 0 ? `<text x="${x(i)}" y="${H - 10}" text-anchor="middle" fill="#cfc5ae" font-size="11" font-weight="600">${dlab(d)}</text>` : ''}`).join('')}
+      ${n > 1 ? `<polyline points="${pts}" fill="none" stroke="#fff3c4" stroke-width="2.5" stroke-linejoin="round"/>` : ''}
+      ${D.map((d, i) => `<circle cx="${x(i)}" cy="${yl(d[lk] || 0)}" r="5.5" fill="#1a1408" stroke="#fff3c4" stroke-width="2.5"></circle>
+      ${ev(n, W - P.l - P.r, 52) === 1 ? `<text x="${x(i)}" y="${yl(d[lk] || 0) - 10}" text-anchor="middle" fill="#fff3c4" font-size="11" font-weight="700" stroke="#1a1408" stroke-width="3" paint-order="stroke">${fl(d[lk] || 0)}</text>` : ''}`).join('')}${hits(D, n, W, H, P, TIPF(D))}</svg>`;
+  };
+  const segm = (sid, nid, opts, draw) => { let k = 0; const s2 = el(sid);
+    s2.innerHTML = opts.map((o, i) => `<button type="button" class="${i ? '' : 'on'}" data-i="${i}">${o[1]}</button>`).join('');
+    s2.onclick = (e) => { const b2 = e.target.closest('button'); if (!b2) return; k = +b2.dataset.i; [...s2.children].forEach((x, i) => x.classList.toggle('on', i === k)); draw(opts[k]); el(nid).textContent = opts[k][2]; };
+    el(nid).textContent = opts[0][2]; return () => draw(opts[k]); };
+  const nota = enCurso ? ' *Día en curso.' : '';
+  const META_OPT = [['alcance', 'Alcance', 'Alcance de cada día; no se suma entre días.' + nota], ['impresiones', 'Impresiones', 'Impresiones entregadas por día.' + nota], ['reproducciones', 'Views', 'Reproducciones del video por día.' + nota], ['interacciones', 'Interacciones', 'Interacciones con la pauta por día.' + nota]];
+  const YT_OPT = [['usuarios', 'Usuarios', 'Usuarios únicos de cada día; no se suman entre días.' + nota], ['impresiones', 'Impresiones', 'Impresiones entregadas por día.' + nota], ['views', 'Views', 'Views del video por día.' + nota]];
+  const ytMsg = ['YouTube en aprobación', 'El gráfico se activará con los primeros datos. Meta del plan: 219,023 views y 2,000,000 impresiones.'];
+  const redrawMeta = segm('seg-meta', 'n-meta', META_OPT, (o) => barras('c-meta', MD, o[0], o[1]));
+  const redrawYt = segm('seg-yt', 'n-yt', YT_OPT, (o) => YD.length ? barras('c-yd', YD, o[0], o[1]) : vacio('c-yd', ytMsg));
+  const PF = (() => { const m = {}; MD.forEach((d) => { (m[d.fecha] = m[d.fecha] || { fecha: d.fecha, mi: 0, yi: 0, mc: 0, yc: 0 }); m[d.fecha].mi += d.impresiones; m[d.fecha].mc += d.costo; });
+    YD.forEach((d) => { (m[d.fecha] = m[d.fecha] || { fecha: d.fecha, mi: 0, yi: 0, mc: 0, yc: 0 }); m[d.fecha].yi += d.impresiones; m[d.fecha].yc += d.costo; });
+    return Object.values(m).sort((a, b) => a.fecha < b.fecha ? -1 : 1); })();
+  const apilado = (id, D, km, ky, fmt) => {
+    const { c, W, H, P } = frame(id); P.r = 14; const n = D.length, mx = Math.max(...D.map((d) => d[km] + d[ky]), 1e-6) * 1.2;
+    const x = (i) => P.l + (i + .5) * (W - P.l - P.r) / n, y = (v) => P.t + (H - P.t - P.b) * (1 - v / mx), bw = Math.min(64, (W - P.l - P.r) / n * .6);
+    c.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Entrega por plataforma"><defs><linearGradient id="gy" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff7a6b"/><stop offset="1" stop-color="#c4302b"/></linearGradient></defs>${GR}${grid(W, P, y, mx, fmt)}
+      ${D.map((d, i) => { const t = d[km] + d[ky]; return `<rect x="${x(i) - bw / 2}" y="${y(d[km])}" width="${bw}" height="${y(0) - y(d[km])}" rx="5" fill="url(#gg)"></rect>
+      ${d[ky] ? `<rect x="${x(i) - bw / 2}" y="${y(t)}" width="${bw}" height="${y(d[km]) - y(t)}" rx="5" fill="url(#gy)"></rect>` : ''}
+      ${ev(n, W - P.l - P.r, 50) === 1 ? `<text x="${x(i)}" y="${y(t) - 8}" text-anchor="middle" fill="#ffd979" font-size="12" font-weight="700">${fmt(t)}</text>` : ''}
+      ${i % ev(n, W - P.l - P.r, 58) === 0 ? `<text x="${x(i)}" y="${H - 10}" text-anchor="middle" fill="#cfc5ae" font-size="11" font-weight="600">${dlab(d)}</text>` : ''}`; }).join('')}${hits(D, n, W, H, P, (d) => `<b>${dlab(d)}</b><div><span><i class="dm"></i>Meta</span>${fmt(d[km])}</div><div><span><i class="dy"></i>YouTube</span>${fmt(d[ky])}</div><div class="tt"><span>Total</span>${fmt(d[km] + d[ky])}</div>`)}</svg>`;
+  };
+  const PF_OPT = [['imp', 'Impresiones', 'Impresiones por día en Meta y YouTube.' + nota], ['cost', 'Inversión', 'Inversión por día en Meta y YouTube (USD, sin comisión ni IVA).' + nota]];
+  const redrawPf = segm('seg-pf', 'n-pf', PF_OPT, (o) => o[0] === 'imp' ? apilado('c-pf', PF, 'mi', 'yi', K) : apilado('c-pf', PF, 'mc', 'yc', (v) => '$' + (v >= 100 ? Math.round(v) : v.toFixed(2))));
+  const drawCharts = () => {
+    redrawMeta(); redrawYt(); redrawPf();
+    pares('c-ai', MD, 'impresiones', 'alcance', 'Impresiones', 'Alcance', (d) => 'Frec. ' + (d.alcance ? (d.impresiones / d.alcance).toFixed(2) : '—'));
+    barLinea('c-icpm', MD, 'interacciones', 'cpm', 'Interacciones', 'CPM', (v) => '$' + v.toFixed(2));
+    if (YD.length) { barLinea('c-yvc', YD, 'views', 'cpv', 'Views', 'Costo por view', (v) => '$' + v.toFixed(3)); pares('c-yvi', YD, 'impresiones', 'views', 'Impresiones', 'Views', (d) => 'VTR ' + (d.impresiones ? F.pct(d.views / d.impresiones) : '—')); }
+    else { vacio('c-yvc', ytMsg); vacio('c-yvi', ytMsg); }
+  };
+  drawCharts(); let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(drawCharts, 150); });
+
+  // Creativo
+  const c = B.creativos[0];
+  el('cre').innerHTML = `<div class="phone"><video src="video/spot_15s.mp4" poster="img/spot_poster.jpg" controls playsinline muted loop preload="metadata"></video></div>
+    <div class="cre-txt"><h3>Spot 15 s · Historias y Reels</h3><p class="lead" style="margin:6px 0 0">Video vertical 9:16 con momentos de celebración y consumo de Boreal, pautado con objetivo de alcance en Facebook e Instagram.</p>
+    ${c ? `<dl><div><dt>Alcance</dt><dd class="num">${F.int(B.creativos.length === 1 ? M.alcance : c.alcance)}</dd></div><div><dt>Impresiones</dt><dd class="num">${F.int(c.impresiones)}</dd></div>
+      ${c.interacciones >= 100 ? `<div><dt>Interacciones</dt><dd class="num">${F.int(c.interacciones)}</dd></div>` : ''}<div><dt>Fechas</dt><dd>${F.fecha(c.desde)}${c.hasta !== c.desde ? ' – ' + F.fecha(c.hasta) : ''}</dd></div>
+      <div><dt>Reproducciones</dt><dd class="num">${F.int(M.reproducciones)}</dd></div><div><dt>Tasa de interacción</dt><dd class="num">${F.pct(c.impresiones ? c.interacciones / c.impresiones : 0)}</dd></div></dl>
+      <p class="note">Anuncio: ${c.anuncio}</p>` : ''}</div><div class="foam"></div>`;
+
+  // Creativos de YouTube
+  { const V = (Y.videos || []).slice().sort((a, b) => b.views - a.views), tv = V.reduce((t, v) => t + v.views, 0) || 1;
+    el('cre-yt').innerHTML = V.length ? V.map((v, i) => `<div class="card ytv"><div class="th" data-id="${v.id}" style="background-image:url(https://i.ytimg.com/vi/${v.id}/hqdefault.jpg)" role="button" tabindex="0" aria-label="Reproducir ${v.titulo || 'video'}"><i></i><em>Video ${i + 1}</em></div>
+      <div class="bd"><h4>${v.titulo || 'Spot Heavy Up'}</h4><p class="note" style="margin:0">${F.fecha(v.desde)}${v.hasta !== v.desde ? ' – ' + F.fecha(v.hasta) : ''} · <a href="${v.url}" target="_blank" rel="noopener" style="color:var(--gold2)">Ver en YouTube</a></p>
+      <dl><div><dt>Views</dt><dd class="num">${F.int(v.views)}</dd></div><div><dt>Impresiones</dt><dd class="num">${F.int(v.impresiones)}</dd></div><div><dt>VTR</dt><dd class="num">${F.pct(v.impresiones ? v.views / v.impresiones : 0)}</dd></div>
+      <div><dt>Inversión</dt><dd class="num">${F.usd(v.costo)}</dd></div><div><dt>CPV</dt><dd class="num">$${(v.views ? v.costo / v.views : 0).toFixed(3)}</dd></div><div><dt>CPM</dt><dd class="num">${F.usd(v.impresiones ? v.costo / v.impresiones * 1000 : 0)}</dd></div></dl>
+      <div class="sh">Participación en las views de YouTube: <b style="color:var(--gold2)">${F.pct(v.views / tv)}</b>${bar(v.views / tv)}</div></div></div>`).join('')
+      : `<div class="card"><div class="empty"><div><b>YouTube en aprobación</b>Los videos aparecerán aquí con sus resultados en cuanto inicie la pauta.</div></div></div>`;
+    el('cre-yt').addEventListener('click', (e) => { const t = e.target.closest('.th'); if (!t || t.querySelector('iframe')) return;
+      t.insertAdjacentHTML('beforeend', `<iframe src="https://www.youtube-nocookie.com/embed/${t.dataset.id}?autoplay=1&rel=0" title="Video de YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`); });
+  }
+
+  // Audiencia
+  const lab = { male: 'Hombres', female: 'Mujeres', unknown: 'Desconocido', MALE: 'Hombres', FEMALE: 'Mujeres', UNDETERMINED: 'Desconocido' };
+  const REG = { 'North Caribbean Coast Autonomous Region': 'Caribe Norte', 'South Caribbean Coast Autonomous Region': 'Caribe Sur', 'Región Autónoma del Atlántico Norte': 'Caribe Norte', 'Región Autónoma del Atlántico Sur': 'Caribe Sur', Leon: 'León', Esteli: 'Estelí', 'Rio San Juan': 'Río San Juan', Unknown: 'Desconocido' };
+  const regN = (s2) => REG[s2] || REG[s2.replace(' Department', '')] || s2.replace(' Department', '');
+  const edN = (s2) => s2 === 'UNDETERMINED' || s2 === 'Unknown' ? 'Desconocido' : s2.replace('_UP', '+').replace('_', '-');
+  const rows = (arr, id, n, map, keep, k) => {
+    const a2 = keep ? arr.slice() : arr.slice().sort((p, q) => q[k] - p[k]).slice(0, n), t = arr.reduce((s3, v) => s3 + v[k], 0) || 1, m = Math.max(...a2.map((v) => v[k]), 1);
+    el(id).innerHTML = a2.map((v) => `<div class="row"><span title="${v.nombre}">${map ? map(v.nombre) : v.nombre}</span>${bar(v[k] / m)}<b class="num">${F.pct(v[k] / t)}</b></div>`).join('');
+  };
+  const donaG = (arr, k) => { const C = { Hombres: '#f2bf4b', Mujeres: '#fff3c4', Desconocido: '#6b604a' }, t = arr.reduce((s3, v) => s3 + v[k], 0) || 1; let a0 = 0;
+    const segs = arr.map((v) => { const nm = lab[v.nombre] || v.nombre, f = v[k] / t, a1 = a0 + f * Math.PI * 2, big = f > .5 ? 1 : 0, P2 = (a) => [60 + 46 * Math.sin(a), 60 - 46 * Math.cos(a)], [x0, y0] = P2(a0), [x1, y1] = P2(Math.min(a1, a0 + Math.PI * 2 - .001)); a0 = a1;
+      return { nm, f, d: `M${x0} ${y0}A46 46 0 ${big} 1 ${x1} ${y1}`, c: C[nm] || '#b8821f' }; });
+    return `<svg viewBox="0 0 120 120" role="img" aria-label="Género">${segs.filter((x) => x.f > 0).map((x) => `<path d="${x.d}" fill="none" stroke="${x.c}" stroke-width="18"/>`).join('')}<text x="60" y="65" text-anchor="middle" fill="#ffd979" font-size="15" font-weight="800" font-family="Montserrat">${F.pct(segs.sort((p, q) => q.f - p.f)[0].f)}</text></svg>
+      <ul>${segs.map((x) => `<li><i style="background:${x.c}"></i>${x.nm}<b>${F.pct(x.f)}</b></li>`).join('')}</ul>`; };
+  const drawAudP = (pfx, A, k) => {
+    if (!A || !A.genero.length) { [pfx + '-gen', pfx + '-edad', pfx + '-reg'].forEach((i) => { el(i).innerHTML = '<p class="note">Sin datos todavía.</p>'; }); return; }
+    el(pfx + '-gen').innerHTML = donaG(A.genero, k);
+    rows(A.edad.slice().sort((p2, q) => edN(p2.nombre).localeCompare(edN(q.nombre))), pfx + '-edad', 9, edN, true, k);
+    rows(A.region.filter((v) => !/^Unknown$/.test(v.nombre)), pfx + '-reg', 10, regN, false, k);
+  };
+  drawAudP('am', B.audiencia, 'alcance'); drawAudP('ay', Y.audiencia, 'impresiones');
+
+  // Entrega diaria por plataforma
+  { const fd = (d) => F.fecha(d.fecha) + (d.fecha === B.actualizado && enCurso ? '*' : '');
+    const md = porDia(B.diario).slice().reverse();
+    el('md-dly').innerHTML = `<tr><th>Fecha</th><th>Alcance</th><th>Impresiones</th><th>Frecuencia</th><th>Interacciones</th><th>Views</th><th>Inversión</th><th>CPM</th></tr>` + md.map((d) => `<tr><td>${fd(d)}</td><td class="num">${F.int(d.alcance)}</td><td class="num">${F.int(d.impresiones)}</td><td class="num">${d.alcance ? (d.impresiones / d.alcance).toFixed(2) : '—'}</td><td class="num">${F.int(d.interacciones)}</td><td class="num">${F.int(d.reproducciones)}</td><td class="num">${F.usd(d.costo)}</td><td class="num">${d.impresiones ? F.usd(d.costo / d.impresiones * 1000) : '—'}</td></tr>`).join('');
+    el('md-dly-n').textContent = 'El alcance y la frecuencia son de cada día; no se suman entre días.' + (enCurso ? ' *Día en curso.' : '');
+    const yd = porDia(Y.diario || []).slice().reverse();
+    el('yd-dly').innerHTML = yd.length ? `<tr><th>Fecha</th><th>Usuarios únicos</th><th>Impresiones</th><th>Views</th><th>VTR</th><th>Inversión</th><th>CPV</th><th>CPM</th></tr>` + yd.map((d) => `<tr><td>${fd(d)}</td><td class="num">${F.int(d.usuarios)}</td><td class="num">${F.int(d.impresiones)}</td><td class="num">${F.int(d.views)}</td><td class="num">${d.impresiones ? F.pct(d.views / d.impresiones) : '—'}</td><td class="num">${F.usd(d.costo)}</td><td class="num">${d.views ? '$' + (d.costo / d.views).toFixed(3) : '—'}</td><td class="num">${d.impresiones ? F.usd(d.costo / d.impresiones * 1000) : '—'}</td></tr>`).join('') : '<tr><td>Sin datos todavía.</td></tr>';
+    el('yd-dly-n').textContent = 'Los usuarios únicos son de cada día; no se suman entre días.' + (enCurso ? ' *Día en curso.' : '');
+  }
+
+  // YouTube
+  const vtr = YI ? YV / YI : 0;
+  el('yt-status').innerHTML = `<div class="status"><span class="pill">${ytOn ? 'Activa' : 'En aprobación'}</span><p>${ytOn ? `Pauta activa desde el ${F.fecha(Y.diario[0].fecha)} con ${Y.videos.length} video${Y.videos.length > 1 ? 's' : ''} en placements premium de Google.` : 'Los videos están en revisión por la plataforma. La pauta se activará en cuanto YouTube los apruebe.'}</p></div>
+    <table class="tbl" style="margin-top:14px"><tr><th>Indicador</th><th>Plan</th><th>Resultado</th></tr>
+    <tr><td>Usuarios únicos</td><td>—</td><td class="num">${ytOn ? F.int(Y.usuarios) + `<small>frecuencia ${Y.frecuencia.toFixed(2)}</small>` : '—'}</td></tr>
+    <tr><td>Views</td><td class="num">${F.int(PLAN.yt.views)}</td><td class="num">${ytOn ? F.int(YV) + `<small>${F.pct(YV / PLAN.yt.views)} · VTR ${F.pct(vtr)}</small>` : '—'}</td></tr>
+    <tr><td>Impresiones</td><td class="num">${F.int(PLAN.yt.impresiones)}</td><td class="num">${ytOn ? F.int(YI) + `<small>${F.pct(YI / PLAN.yt.impresiones)} del plan</small>` : '—'}</td></tr>
+    <tr><td>Inversión</td><td class="num">${F.usd0(PLAN.yt.budget)}</td><td class="num">${F.usd(YC)}<small>CPM ${F.usd(Y.cpm || 0)}${YV ? ' · CPV $' + (YC / YV).toFixed(3) : ''}</small></td></tr>
+    ${Y.clics >= 100 ? `<tr><td>Clics</td><td>—</td><td class="num">${F.int(Y.clics)}</td></tr>` : ''}</table>`;
+
+
+  // Burbujas que suben en las imágenes de cerveza
+  document.querySelectorAll('.fx .bub').forEach((b) => {
+    const n = b.parentElement.classList.contains('copas') ? 26 : 16;
+    b.innerHTML = Array.from({ length: n }, () => { const z = 3 + Math.random() * 7; return `<b style="left:${8 + Math.random() * 84}%;width:${z}px;height:${z}px;animation-duration:${5 + Math.random() * 6}s;animation-delay:-${Math.random() * 10}s"></b>`; }).join('');
+  });
+
+  // Hallazgos estratégicos
+  { const m = B.meta, au = B.audiencia, tot = (a) => a.reduce((t, x) => t + x.alcance, 0), sh = (a, n) => { const f = a.find((x) => x.nombre === n); return f ? f.alcance / tot(a) : 0; };
+    const ed = [...au.edad].sort((a, b) => b.alcance - a.alcance)[0], reg = au.region.map((x) => x.nombre.replace(' Department', ''));
+    const dias = B.diario.length, txtD = dias === 1 ? 'su primer día' : `sus primeros ${dias} días`;
+    const cards = [
+      ['Costo eficiente', `En ${txtD}, Meta compra impresiones a <b>${F.usd(m.cpm)}</b> de CPM, ${F.pct(1 - m.cpm / 0.26)} por debajo de los $0.26 del plan.`, 'Sostener la inversión diaria del bloque Sem 1–2 para que el menor costo se traduzca en más impresiones y alcance de lo planificado.'],
+      ['Conexión con la marca', `La pauta suma <b>${F.int(m.interacciones)}</b> interacciones, una tasa de <b>${F.pct(m.interacciones / m.impresiones)}</b> sobre ${F.int(m.impresiones)} impresiones: el contenido de celebración genera respuesta desde el arranque.`, 'Acompañar la pauta con gestión de comunidad y respuestas en comentarios para convertir la interacción en afinidad.'],
+      ['Video', `El spot de 15 s registra <b>${F.int(m.reproducciones)}</b> reproducciones, equivalentes al <b>${F.pct(m.reproducciones / m.impresiones)}</b> de las impresiones.`, 'Priorizar los formatos de video en Historias y Reels, y usar este aprendizaje al activar YouTube.'],
+      ['Audiencia', `El grupo de <b>${ed.nombre}</b> años concentra el <b>${F.pct(ed.alcance / tot(au.edad))}</b> del alcance y los hombres el <b>${F.pct(sh(au.genero, 'male'))}</b>.`, 'Reforzar el mensaje de reuniones y brindis de fin de año para el público de 25 a 44 años, núcleo de la marca en esta temporada.'],
+      ['Territorio', `${reg[0]} concentra el <b>${F.pct(au.region[0].alcance / tot(au.region))}</b> del alcance; le siguen ${reg.slice(1, 3).join(', ')} y ${reg[3]}.`, 'Mantener la cobertura nacional y revisar en la segunda semana los departamentos clave para la venta de Boreal.'],
+      ytOn ? ['YouTube', `YouTube llega a <b>${F.int(Y.usuarios)}</b> usuarios únicos con <b>${F.int(Y.views)}</b> views y un VTR de <b>${F.pct(Y.impresiones ? Y.views / Y.impresiones : 0)}</b>, a $${(Y.views ? Y.costo / Y.views : 0).toFixed(3)} por view, en placements premium.`, 'Priorizar el video con mejor tasa de visualización y sostener la entrega en las semanas previas a Navidad y Fin de Año.']
+        : ['YouTube', 'Los videos están en revisión por la plataforma; YouTube concentra el <b>40%</b> de la inversión del Heavy Up ($1,000).', 'Activar YouTube en cuanto se apruebe el spot y concentrar su entrega en las semanas previas a Navidad y Fin de Año.']
+    ];
+    el('finds').innerHTML = cards.map(([k, t, o]) => `<div class="card find"><small>${k}</small><p class="t">${t}</p><p class="op"><b>Oportunidad:</b> ${o}</p></div>`).join(''); }
+
+  // Espuma que cae de las copas
+  { const d = document.querySelector('.hero .drips');
+    if (d) {
+      const gotas = [[41, 15, 9, 300], [29, 26, 8, 260], [55, 23, 8, 280], [84, 17, 9, 300], [86, 31, 7, 250], [25, 46, 9, 240], [52, 50, 10, 220], [83, 46, 9, 240], [48, 57, 7, 200], [70, 20, 6, 320]];
+      const hilos = [[23.5, 50, 7, 80], [48.5, 56, 7, 70], [84, 49, 7, 85], [27, 47, 5, 60]];
+      d.innerHTML = gotas.map(([x, y, s, t], i) => `<b style="left:${x}%;top:${y}%;--s:${s}px;--d:${t}px;--t:${(2.6 + (i % 4) * .45).toFixed(2)}s;--w:${(i * .55).toFixed(2)}s"></b>`).join('')
+        + hilos.map(([x, y, s, h], i) => `<i style="left:${x}%;top:${y}%;--s:${s}px;--h:${h}px;--t:${(4.2 + i * .6).toFixed(1)}s;--w:${(i * 1.1).toFixed(1)}s"></i>`).join('');
+      // Ajustar la capa al área visible de la imagen (object-fit: contain)
+      const box = d.parentElement, img = box.querySelector('img');
+      const fit = () => { const w = box.clientWidth, h = box.clientHeight, k = Math.min(w / 550, h / 570), iw = 550 * k, ih = 570 * k;
+        Object.assign(d.style, { inset: 'auto', left: (w - iw) / 2 + 'px', top: '0px', width: iw + 'px', height: ih + 'px' }); };
+      fit(); addEventListener('resize', fit); if (img && !img.complete) img.addEventListener('load', fit);
+    } }
+
+  // Animaciones al entrar en pantalla
+  const count = (b) => { const n = +b.dataset.n, f = b.dataset.f, t0 = performance.now(), d = 1300;
+    const step = (t) => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3), v = n * e; b.textContent = f === 'usd' ? F.usd(v) : F.int(v); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step); };
+  const fire = (root) => {
+    root.querySelectorAll('.bar i[data-w]').forEach((i) => { i.style.width = i.dataset.w + '%'; });
+    root.querySelectorAll('circle.v[data-o]').forEach((c) => { c.style.strokeDashoffset = c.dataset.o; });
+    root.querySelectorAll('[data-n]').forEach((b) => { if (!b.dataset.done) { b.dataset.done = 1; count(b); } });
+  };
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); fire(e.target); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach((s) => io.observe(s));
+  requestAnimationFrame(() => fire(el('kpis')));
+  setTimeout(() => document.querySelectorAll('.reveal:not(.in)').forEach((s) => { if (s.getBoundingClientRect().top < innerHeight) { s.classList.add('in'); fire(s); } }), 1500);
+
+  // Índice activo (sección y subdivisión)
+  const links = [...document.querySelectorAll('.side a')];
+  const marks = [...document.querySelectorAll('header[id], section[id], .blk[id]')];
+  let tk = 0;
+  const upd = () => { tk = 0; const y = innerHeight * .22; let cur = null;
+    marks.forEach((m) => { if (m.getBoundingClientRect().top <= y) cur = m; });
+    if (!cur) cur = marks[0];
+    const sec = cur.classList.contains('blk') ? cur.closest('section') : cur, sub = cur.classList.contains('blk') ? cur : null;
+    links.forEach((l) => { const h = l.getAttribute('href').slice(1);
+      if (l.classList.contains('sub')) l.classList.toggle('on', !!sub && h === sub.id);
+      else { l.classList.toggle('on', h === sec.id && !sub); l.classList.toggle('par', h === sec.id && !!sub); } }); };
+  addEventListener('scroll', () => { if (!tk) tk = requestAnimationFrame(upd); }, { passive: true }); upd();
+})();
+</script>
+
+<script>
+(() => {
+  // Recuadro de datos (gráficos y métricas)
+  const tip = document.createElement('div'); tip.className = 'btip'; document.body.append(tip);
+  let cur = null;
+  const place = (x, y) => { const r = tip.getBoundingClientRect(); let L = x + 16, T = y + 16;
+    if (L + r.width > innerWidth - 8) L = x - r.width - 16; if (L < 8) L = 8;
+    if (T + r.height > innerHeight - 8) T = y - r.height - 16; if (T < 8) T = 8;
+    tip.style.left = L + 'px'; tip.style.top = T + 'px'; };
+  const show = (t, x, y) => { if (cur && cur !== t) cur.classList.remove('hov'); cur = t; t.classList.add('hov'); tip.innerHTML = t.getAttribute('data-tip'); tip.classList.add('on'); place(x, y); };
+  const hide = () => { if (cur) cur.classList.remove('hov'); cur = null; tip.classList.remove('on'); };
+  document.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; const t = e.target.closest && e.target.closest('[data-tip]'); if (t) show(t, e.clientX, e.clientY); else if (cur) hide(); });
+  document.addEventListener('click', (e) => { const t = e.target.closest && e.target.closest('[data-tip]'); if (t) { if (cur === t && e.pointerType !== 'mouse') hide(); else show(t, e.clientX, e.clientY); } else hide(); });
+  addEventListener('scroll', () => { if (cur) hide(); }, { passive: true });
+
+  // Índice: las subdivisiones se abren al tocar la sección o al llegar a ella
+  const nav = document.querySelector('.side nav'); if (!nav) return;
+  const grupos = [...nav.querySelectorAll('a:not(.sub)')].filter((a) => a.nextElementSibling && a.nextElementSibling.classList.contains('sub'));
+  const subsDe = (a) => { const r = []; let n = a.nextElementSibling; while (n && n.classList.contains('sub')) { r.push(n); n = n.nextElementSibling; } return r; };
+  const abrir = (g, v) => { g.classList.toggle('open', v); subsDe(g).forEach((x) => x.classList.toggle('show', v)); };
+  grupos.forEach((g) => { g.classList.add('grp'); g.addEventListener('click', () => { const v = !g.classList.contains('open'); grupos.forEach((o) => abrir(o, o === g ? v : false)); }); });
+  let last = null;
+  new MutationObserver(() => { const g = grupos.find((x) => x.classList.contains('on') || x.classList.contains('par')) || null; if (g !== last) { last = g; grupos.forEach((o) => abrir(o, o === g)); } })
+    .observe(nav, { subtree: true, attributes: true, attributeFilter: ['class'] });
+})();
+</script>
+</body>
+</html>
