@@ -393,11 +393,12 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
   background: linear-gradient(to bottom, var(--bg) 0, rgba(22, 34, 58, 0) 150px, rgba(22, 34, 58, 0) calc(100% - 140px), var(--bg) 100%),
     linear-gradient(rgba(14, 13, 11, .35), rgba(14, 13, 11, .35)), url(heavy-up/img/fondo.webp) center / cover fixed, #161514; }
 /* Trama de puntos dorados como en el reporte del Heavy Up */
-#heavyup::after { content: ''; position: absolute; z-index: -1; pointer-events: none; top: 220px; bottom: 220px; left: calc(50% - 50vw); width: 100vw;
+#heavyup::after { content: ''; position: absolute; z-index: -1; pointer-events: none; top: 560px; bottom: 220px; left: calc(50% - 50vw); width: 100vw;
   background: radial-gradient(circle, rgba(242, 191, 75, .55) 1.3px, transparent 1.8px) 0 0 / 11px 11px;
   -webkit-mask-image: radial-gradient(ellipse 420px 320px at 0 0, #000, transparent 70%), radial-gradient(ellipse 420px 320px at 100% 100%, #000, transparent 70%), radial-gradient(ellipse 380px 300px at 100% 38%, #000, transparent 70%), radial-gradient(ellipse 380px 300px at 0 68%, #000, transparent 70%);
   mask-image: radial-gradient(ellipse 420px 320px at 0 0, #000, transparent 70%), radial-gradient(ellipse 420px 320px at 100% 100%, #000, transparent 70%), radial-gradient(ellipse 380px 300px at 100% 38%, #000, transparent 70%), radial-gradient(ellipse 380px 300px at 0 68%, #000, transparent 70%); }
 #heavyup .ch-k { color: var(--gold); }
+#heavyup .ch-n { -webkit-text-stroke: 0; color: transparent; background: linear-gradient(180deg, #ffe08f 0%, #f2bf4b 45%, #b8821f 100%); -webkit-background-clip: text; background-clip: text; }
 #heavyup .ch-h h2 { text-transform: uppercase; letter-spacing: .01em; }
 #heavyup .ch-h h2::after { content: ''; display: block; width: 220px; height: 3px; margin-top: 10px; background: linear-gradient(90deg, #a8741a, #f2bf4b 40%, #ffe08f 60%, transparent); }
 #heavyup .card, #heavyup .kpi { box-shadow: 0 14px 32px rgba(0, 0, 0, .45); }
@@ -662,7 +663,7 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
   <div class="conf">Documento confidencial · Elaborado por CCCP UM Nicaragua para Cerveza Boreal. Prohibida su distribución sin autorización.</div>
 </footer>
 
-<script src="datos.js?v=202612161000"></script>
+<script src="datos.js?v=202612161100"></script>
 <script>
 (() => {
   const D = window.BR_DATA, R = D.diario, SP = D.spotify, TD = D.teads;
