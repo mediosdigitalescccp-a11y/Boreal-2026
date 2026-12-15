@@ -663,7 +663,7 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
   <div class="conf">Documento confidencial · Elaborado por CCCP UM Nicaragua para Cerveza Boreal. Prohibida su distribución sin autorización.</div>
 </footer>
 
-<script src="datos.js?v=202612160200"></script>
+<script src="datos.js?v=202612160300"></script>
 <script>
 (() => {
   const D = window.BR_DATA, R = D.diario, SP = D.spotify, TD = D.teads;
@@ -922,11 +922,12 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
   // ---------- Creativos ----------
   const yt = (id) => `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`;
   const nomMeta = (n) => n.replace(/_/g, ' ');
+  const VT = {"TvF0oI_tMTg": "BOREAL, EL ARTE DE VIVIR.", "IT14vmdXt-I": "CERVEZA BOREAL", "N25bnD-fdpA": "CERVEZA BOREAL", "O2AJDm_ICLA": "CERVEZA BOREAL", "GC_oSmD0D94": "Vivir es un Arte | Boreal", "cN93_cH01Os": "CERVEZA BOREAL", "lbTTXS72vmo": "CERVEZA BOREAL", "wu3V6bUFueA": "Vivir es un arte | Boreal", "w16tyq9s6MI": "¡Cerveza Boreal, El Arte De Vivir!", "xH60yv5Zcu4": "¡Cerveza Boreal, El Arte De Vivir!", "JZKp5nLJHMM": "Elegí una Boreal y disfrutá del arte de vivir.", "V4vrPKhXO14": "BOREAL - EL ARTE DE VIVIR", "WpBDq5B3AcM": "BOREAL, EL ARTE DE VIVIR."};
   const HUV = new Set(['w16tyq9s6MI', 'xH60yv5Zcu4']), esHUm = (c) => c.mes === '2026-12' && /^PPV_SPOT_15SS$/i.test(c.anuncio) && c.desde >= '2026-12-14';
   const POOL = {
     meta: () => [...D.cre_meta].sort((a, b) => b.impresiones - a.impresiones).map((c) => ({ img: esHUm(c) ? 'img/hu_spot.jpg' : c.url, t: nomMeta(c.anuncio) + (esHUm(c) ? ' · Heavy Up' : ''), k: 'Meta · ' + c.objetivo + (esHUm(c) ? ' · Heavy Up' : '') + ' · ' + MESL[+c.mes.slice(5) - 1], d: (c.desde === c.hasta ? F.fecha(c.desde) : F.fecha(c.desde) + ' – ' + F.fecha(c.hasta)) + (c.otros_meses.length ? ' · también en ' + c.otros_meses.map((m) => MES[+m.slice(5) - 1]).join(', ') : ''), main: c.impresiones, mes: c.mes,
       kv: [['Impresiones', F.int(c.impresiones)], ['Facebook', F.pct(c.plat.Facebook / c.impresiones)], ['Instagram', F.pct(c.plat.Instagram / c.impresiones)], ['Mes', MESL[+c.mes.slice(5) - 1]]] })),
-    youtube: () => [...D.cre_video].sort((a, b) => b.impresiones - a.impresiones).map((c) => ({ img: yt(c.video), href: 'https://www.youtube.com/watch?v=' + c.video, t: HUV.has(c.video) ? '¡Cerveza Boreal, El Arte De Vivir!' : '', ph: 'Video de YouTube', k: HUV.has(c.video) ? 'YouTube · Heavy Up · Diciembre' : 'YouTube', d: F.fecha(c.desde) + ' – ' + F.fecha(c.hasta), main: c.impresiones,
+    youtube: () => [...D.cre_video].sort((a, b) => b.impresiones - a.impresiones).map((c) => ({ img: yt(c.video), href: 'https://www.youtube.com/watch?v=' + c.video, t: HUV.has(c.video) ? 'Heavy Up · Diciembre' : '', ph: VT[c.video] || 'Video de YouTube', k: VT[c.video] || 'YouTube', d: F.fecha(c.desde) + ' – ' + F.fecha(c.hasta), main: c.impresiones,
       kv: [['Impresiones', F.int(c.impresiones)], ['Views', F.int(c.views)], ['VTR', F.pct1(c.views / c.impresiones)]].concat(c.q && c.q.impresiones ? [['Completo (100%)', F.pct1(c.q.v100 / c.q.impresiones)]] : [['Mes', MESL[+c.hasta.slice(5, 7) - 1]]]) })),
     display: () => [...D.cre_display].sort((a, b) => b.impresiones - a.impresiones).map((c) => ({ img: c.img || c.preview, t: c.nombre.replace(/\.(jpg|png)$/i, '').replace(/^BannerWEBBOREAL/i, 'Banner ').replace(/_/g, ' '), k: 'Google Display', d: F.fecha(c.desde) + ' – ' + F.fecha(c.hasta), main: c.impresiones,
       kv: [['Impresiones', F.int(c.impresiones)], ['Clics', F.int(c.clics)], ['CTR', F.pct2(c.clics / c.impresiones)], ['CPM', F.usd(c.costo / c.impresiones * 1000)]] })),
