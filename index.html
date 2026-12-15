@@ -601,21 +601,7 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
   <section class="ch" id="heavyup" data-ch="05" data-t="Heavy Up">
     <div class="ch-h"><span class="ch-n">05</span><span class="ch-k">Temporada de fiestas</span><h2>Heavy Up de diciembre</h2><p class="ch-lead" id="lead-hu"></p></div>
     <div class="kpis" id="kpis-hu"></div>
-    <div class="grid mt">
-      <section class="card s5">
-        <h3>Aporte del Heavy Up</h3>
-        <p class="sub" id="sub-hua">Participación del Heavy Up en lo ejecutado del año y de diciembre.</p>
-        <div class="hu-fill"><div class="hb hu-hb" id="hb-hu"></div><div class="hu-cmp" id="hu-cmp"></div></div>
-      </section>
-      <section class="card s7">
-        <h3>Diciembre día a día</h3>
-        <p class="sub" id="sub-hud">Impresiones por día: pauta de mantenimiento y Heavy Up.</p>
-        <div class="ctl">Ver <span class="seg" id="seg-hud"><button type="button" data-v="impresiones" aria-pressed="true">Impresiones</button><button type="button" data-v="costo" aria-pressed="false">Inversión</button></span></div>
-        <div class="keys"><span style="--c:var(--navy-l)">Mantenimiento y boost</span><span style="--c:var(--gold)">Heavy Up · Meta</span><span style="--c:var(--c-google)">Heavy Up · YouTube</span></div>
-        <div class="chart" id="c-hud"></div>
-      </section>
-    </div>
-    <div class="hu-emb mt"><iframe id="hu-frame" src="heavy-up/index.html?embed=1&v=202612160500" title="Reporte del Heavy Up" loading="eager" scrolling="no"></iframe>
+    <div class="hu-emb mt"><iframe id="hu-frame" src="heavy-up/index.html?embed=1&v=202612160600" title="Reporte del Heavy Up" loading="eager" scrolling="no"></iframe>
     </div>
   </section>
 
@@ -671,7 +657,7 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
   <div class="conf">Documento confidencial · Elaborado por CCCP UM Nicaragua para Cerveza Boreal. Prohibida su distribución sin autorización.</div>
 </footer>
 
-<script src="datos.js?v=202612160500"></script>
+<script src="datos.js?v=202612160600"></script>
 <script>
 (() => {
   const D = window.BR_DATA, R = D.diario, SP = D.spotify, TD = D.teads;
@@ -983,7 +969,7 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
     const hImp = sum(hu, 'impresiones'), hCos = sum(hu, 'costo'), dImp = sum(dic, 'impresiones'), dCos = sum(dic, 'costo');
     const yrImp = TM.imp + TG.imp, yrCos = TM.costo + TG.costo;
     const M = HU.meta, Y = HU.youtube;
-    $('lead-hu').innerHTML = `Del ${F.fecha(HU.desde)} al ${F.fecha(HU.hasta)}${enCurso && HU.hasta === ult ? ' (día en curso)' : ''}, el Heavy Up sumó <b>${F.int(M.impresiones + Y.impresiones)}</b> impresiones en Meta y YouTube con <b>${F.usd(M.costo + Y.costo)}</b>, con un alcance de <b>${F.int(M.alcance)}</b> en Meta. Sus cifras ya forman parte de lo ejecutado del año y aportan el <b>${F.pct1(hImp / dImp)}</b> de las impresiones de diciembre.`;
+    $('lead-hu').innerHTML = `Del ${F.fecha(HU.desde)} al ${F.fecha(HU.hasta)}${enCurso && HU.hasta === ult ? ' (día en curso)' : ''}, el Heavy Up sumó <b>${F.int(M.impresiones + Y.impresiones)}</b> impresiones en Meta y YouTube con <b>${F.usd(M.costo + Y.costo)}</b>, con un alcance de <b>${F.int(M.alcance)}</b> en Meta. Sus resultados ya están sumados en las cifras globales del año.`;
     $('kpis-hu').innerHTML = [
       ['Alcance Meta', F.int(M.alcance), 'frecuencia ' + F.d2(M.frecuencia) + ' · CPM ' + F.usd(M.cpm), 'var(--c-meta)'],
       ['Usuarios únicos YouTube', F.int(Y.usuarios), 'frecuencia ' + F.d2(Y.frecuencia) + ' · CPM ' + F.usd(Y.cpm), 'var(--c-google)'],
@@ -992,22 +978,7 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
       ['Interacciones Meta', F.int(M.interacciones), 'ER ' + F.pct2(M.interacciones / M.impresiones), 'var(--gold)'],
       ['Inversión', F.usd(M.costo + Y.costo), 'Meta ' + F.usd(M.costo) + ' · YouTube ' + F.usd(Y.costo), 'var(--red)']
     ].map(([a, b, c, col]) => `<div class="kpi" style="--c:${col}"><small>${a}</small><b class="num">${b}</b><span>${c}</span></div>`).join('');
-    const rows = [
-      ['Impresiones de diciembre', hImp / dImp], ['Inversión de diciembre', hCos / dCos],
-      ['Impresiones Meta del año', sum(huM, 'impresiones') / TM.imp], ['Impresiones Google del año', sum(huY, 'impresiones') / TG.imp],
-      ['Impresiones del año', hImp / yrImp], ['Inversión del año', hCos / yrCos]];
-    $('hb-hu').innerHTML = rows.map(([k, v], i) => `<div class="hb-r" style="--c:${i < 2 ? 'var(--gold)' : 'var(--navy-l)'}"><span title="${esc(k)}">${esc(k)}</span><div class="bar"><i style="width:${Math.max(1.5, v * 100)}%"></i></div><b class="num">${F.pct1(v)}</b></div>`).join('');
-    const rest = dic.filter((r) => !esHU(r)), cpmR = sum(rest, 'costo') / sum(rest, 'impresiones') * 1000, cpmH = hCos / hImp * 1000;
-    $('hu-cmp').innerHTML = `<div><small>CPM Heavy Up</small><b class="num">${F.usd(cpmH)}</b></div><div><small>CPM resto de diciembre</small><b class="num">${F.usd(cpmR)}</b></div><div><small>Días de pauta</small><b class="num">${new Set(hu.map((r) => r.fecha)).size}</b></div>`;
-    $('sub-hua').textContent = `Participación en lo ejecutado del año y de diciembre en Meta y Google, con la data anual (${F.int(hImp)} impresiones del Heavy Up a la fecha).`;
-    const dias = [...new Set(dic.map((r) => r.fecha))].sort();
-    const dcats = dias.map((f) => ({ k: f, l: String(+f.slice(8)), t: F.fecha(f) + (f === ult && enCurso ? ' (día en curso)' : '') }));
-    let met = 'impresiones';
-    const draw = () => { const by = (f, fn) => dias.map((d) => sum(dic.filter((r) => r.fecha === d && fn(r)), f));
-      stack($('c-hud'), dcats, [{ n: 'Mantenimiento y boost', c: 'var(--navy-l)', v: by(met, (r) => !esHU(r)) }, { n: 'Heavy Up · Meta', c: 'var(--gold)', v: by(met, (r) => esHU(r) && r.canal === 'Meta') }, { n: 'Heavy Up · YouTube', c: 'var(--c-google)', v: by(met, (r) => esHU(r) && r.canal === 'Google') }],
-        met === 'costo' ? (v) => '$' + Math.round(v) : (v) => v >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : Math.round(v / 1000) + 'K', met === 'costo' ? F.usd : F.int); };
-    segs('seg-hud', (v) => { met = v; $('sub-hud').textContent = (v === 'costo' ? 'Inversión' : 'Impresiones') + ' por día: pauta de mantenimiento y Heavy Up.'; draw(); });
-    draw(); return draw;
+    return () => {};
   })();
 
   // ---------- Hallazgos estratégicos ----------
