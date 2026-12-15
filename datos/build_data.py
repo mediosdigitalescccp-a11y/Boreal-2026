@@ -190,9 +190,29 @@ def dim(V, gi, ai, ri):
 aud = dict(meta=dict(global_=dim(dfb, 1, 7, 13), alcance=dim(dfb, 20, 24, 28), interaccion=dim(dfb, 33, 37, 41)),
            google=dict(video=dim(dga, 1, 5, 9), display=dim(dga, 14, 18, 22), global_=dim(dga, 27, 31, 35)))
 
+# ---------- Heavy Up: datos propios (Data_FB_HU_Ads y Data_GA_HU_Ads), si están en la carpeta ----------
+heavy = None
+if os.path.exists(os.path.join(SRC, 'fb_hu.json')):
+    hf, hg = L('fb_hu'), L('ga_hu')
+    md = [r for r in hf[1:] if g(r, 1)]
+    m_imp = sum(N(r[4]) for r in md); m_cost = sum(N(r[7]) * N(r[4]) / 1000 for r in md)
+    m_rn = next((N(r[12]) for r in md if g(r, 12)), 0); m_cpm = next((N(r[13]) for r in md if g(r, 13)), 0); m_fr = next((N(r[14]) for r in md if g(r, 14)), 0)
+    m_alc = I(m_rn) if m_rn else max(I(r[3]) for r in md)
+    yd = [r for r in hg[1:] if g(r, 1)]
+    y_imp = sum(N(r[4]) for r in yd); y_cost = sum(N(r[7]) for r in yd); y_views = sum(N(r[5]) for r in yd)
+    y_u = next((N(r[13]) for r in yd if g(r, 13)), 0); y_fr = next((N(r[11]) for r in yd if g(r, 11)), 0); y_cpm = next((N(r[12]) for r in yd if g(r, 12)), 0)
+    fechas = sorted({r[1] for r in md} | {r[1] for r in yd})
+    heavy = dict(desde=fechas[0], hasta=fechas[-1],
+        meta=dict(alcance=m_alc, frecuencia=round(m_fr or (m_imp / m_alc if m_alc else 0), 2), cpm=round(m_cpm or (m_cost / m_imp * 1000 if m_imp else 0), 2),
+                  impresiones=I(m_imp), costo=round(m_cost, 2), interacciones=I(sum(N(r[5]) for r in md)), views=I(sum(N(r[8]) for r in md)), clics=I(sum(N(r[11]) for r in md))),
+        youtube=dict(usuarios=I(y_u) if y_u else max(I(r[3]) for r in yd), frecuencia=round(y_fr, 2), cpm=round(y_cpm or (y_cost / y_imp * 1000 if y_imp else 0), 2),
+                     impresiones=I(y_imp), costo=round(y_cost, 2), views=I(y_views), clics=I(sum(N(r[8]) for r in yd))),
+        diario=[dict(fecha=f, meta=I(sum(N(r[4]) for r in md if r[1] == f)), youtube=I(sum(N(r[4]) for r in yd if r[1] == f)),
+                     meta_c=round(sum(N(r[7]) * N(r[4]) / 1000 for r in md if r[1] == f), 2), youtube_c=round(sum(N(r[7]) for r in yd if r[1] == f), 2)) for f in fechas])
+
 ult = max(x['fecha'] for x in diario)
 out = dict(actualizado=ult, corte_google=CORTE, diario=diario, res_meta=res_meta, res_google=gm, spotify=spotify, teads=teads,
-           cre_meta=cre_meta, plat_mes=plat_mes, plat_obj=plat_obj, cre_video=cre_video, cre_display=cre_display, audiencia=aud)
+           cre_meta=cre_meta, plat_mes=plat_mes, plat_obj=plat_obj, cre_video=cre_video, cre_display=cre_display, audiencia=aud, heavy_up=heavy)
 open(os.path.join(D0, '..', 'datos.js'), 'w', encoding='utf-8').write('window.BR_DATA = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n')
 t = collections.defaultdict(lambda: [0, 0.0])
 for r in diario: t[r['canal']][0] += r['impresiones']; t[r['canal']][1] += r['costo'] or 0
