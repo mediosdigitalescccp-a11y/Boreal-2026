@@ -66,7 +66,7 @@ for r in mts[1:]:
     gm.append(dict(mes=m, periodo=per, cuenta='Anterior', usuarios=I(g(r, 10)), frecuencia=N(g(r, 6)), cpm=N(g(r, 2)),
                    video=dict(usuarios=I(g(r, 22)), frecuencia=N(g(r, 18)), cpm=N(g(r, 14))),
                    display=dict(usuarios=I(g(r, 34)), frecuencia=N(g(r, 30)), cpm=N(g(r, 26))) if g(r, 34) else None))
-NEWP = {'AGO': ('2026-08', 'Ago 25–31'), 'SEPT': ('2026-09', None), 'OCT': ('2026-10', 'Oct 6 – Nov 1')}
+NEWP = {'AGO': ('2026-08', 'Ago 25–31'), 'SEPT': ('2026-09', None), 'OCT': ('2026-10', 'Oct 6 – Nov 1'), 'DIC': ('2026-12', 'Dic · Heavy Up')}
 for r in gn[1:]:
     if g(r, 13):
         k = [v for c, v in NEWP.items() if '_' + c + '_' in r[2]][0]
