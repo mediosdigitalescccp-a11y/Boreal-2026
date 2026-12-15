@@ -202,7 +202,7 @@ if os.path.exists(os.path.join(SRC, 'fb_hu.json')):
     y_imp = sum(N(r[4]) for r in yd); y_cost = sum(N(r[7]) for r in yd); y_views = sum(N(r[5]) for r in yd)
     y_u = next((N(r[13]) for r in yd if g(r, 13)), 0); y_fr = next((N(r[11]) for r in yd if g(r, 11)), 0); y_cpm = next((N(r[12]) for r in yd if g(r, 12)), 0)
     fechas = sorted({r[1] for r in md} | {r[1] for r in yd})
-    heavy = dict(desde=fechas[0], hasta=fechas[-1],
+    heavy = dict(desde=fechas[0], hasta=fechas[-1], audiencia=dict(meta=dim(hf, 29, 34, 39), youtube=dim(hg, 25, 30, 35)),
         meta=dict(alcance=m_alc, frecuencia=round(m_fr or (m_imp / m_alc if m_alc else 0), 2), cpm=round(m_cpm or (m_cost / m_imp * 1000 if m_imp else 0), 2),
                   impresiones=I(m_imp), costo=round(m_cost, 2), interacciones=I(sum(N(r[5]) for r in md)), views=I(sum(N(r[8]) for r in md)), clics=I(sum(N(r[11]) for r in md))),
         youtube=dict(usuarios=I(y_u) if y_u else max(I(r[3]) for r in yd), frecuencia=round(y_fr, 2), cpm=round(y_cpm or (y_cost / y_imp * 1000 if y_imp else 0), 2),

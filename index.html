@@ -108,6 +108,7 @@ b { font-weight: 700; }
 .card h3 { font-size: 15px; font-weight: 800; color: var(--hd); }
 .card .sub { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
 .card .fill { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+#tbl-cuentas { height: 100%; } .card .fill:has(#tbl-cuentas) { justify-content: stretch; margin-top: 10px; } .card .fill:has(#tbl-cuentas) .tbl-wrap { flex: 1; }
 .mt { margin-top: var(--gap); }
 
 /* KPI */
@@ -191,12 +192,12 @@ b { font-weight: 700; }
 
 /* Línea de tiempo Google */
 .tl { position: relative; margin-top: 18px; }
-.tl-bar { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 3px; }
+.tl-bar { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; }
 .tl-bar div { height: 34px; border-radius: 6px; background: var(--sand); position: relative; }
 .tl-bar div.d { background: linear-gradient(180deg, var(--gold-l), var(--gold)); }
 .tl-bar div.v { background: linear-gradient(180deg, var(--red-l), var(--red)); }
 .tl-bar div.mix { background: linear-gradient(180deg, var(--red) 0 50%, var(--gold) 50%); }
-.tl-m { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 3px; margin-top: 6px; font-size: 10.5px; color: var(--muted); text-align: center; font-weight: 600; }
+.tl-m { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; margin-top: 6px; font-size: 10.5px; color: var(--muted); text-align: center; font-weight: 600; }
 
 /* Retención */
 .qs { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
@@ -370,7 +371,14 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
 </style>
 <style id="heavy-up">
 .hu-hb { gap: 14px; margin-top: 18px; } .hu-hb .hb-r { grid-template-columns: minmax(120px, 46%) 1fr 56px; }
-.hu-link { margin-top: 12px; }
+.hu-link { margin: 4px 0 0; font-size: 12.5px; color: var(--muted); text-align: justify; }
+.hu-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.hu-g div { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.hu-g small { display: block; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+.hu-g b { display: block; font-size: 22px; font-weight: 800; margin-top: 4px; }
+.hu-g i { display: block; font-style: normal; font-size: 12px; color: var(--muted); margin-top: 2px; }
+@media (max-width: 640px) { .hu-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 #heavyup .card.s5 { display: flex; flex-direction: column; } .hu-fill { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
 .hu-cmp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .hu-cmp div { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
 .hu-cmp small { display: block; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--muted); } .hu-cmp b { display: block; font-size: 20px; font-weight: 800; color: var(--hd); margin-top: 4px; } .hu-link a { color: var(--red); font-weight: 700; }
@@ -589,12 +597,17 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
         <div class="keys"><span style="--c:var(--navy-l)">Mantenimiento y boost</span><span style="--c:var(--gold)">Heavy Up · Meta</span><span style="--c:var(--red)">Heavy Up · YouTube</span></div>
         <div class="chart" id="c-hud"></div>
       </section>
-      <section class="card s12">
-        <h3>Datos propios del Heavy Up</h3>
-        <p class="sub" id="sub-hut">Datos de la campaña tomados de su propia data (Data_FB_HU y Data_GA_HU). Alcance, usuarios únicos, frecuencia y CPM son los de la campaña y no se suman entre plataformas.</p>
-        <div class="tbl-wrap"><table class="tbl" id="tbl-hu"></table></div>
-        <p class="sub hu-link">Detalle completo de la campaña en su reporte: <a href="https://mediosdigitalescccp-a11y.github.io/Boreal-Heavy-Up/" target="_blank" rel="noopener">Boreal · Heavy Up</a></p>
+      <section class="card s6 hu-p">
+        <h3>Heavy Up · Meta</h3>
+        <p class="sub">Datos propios de la campaña de alcance.</p>
+        <div class="hu-g" id="hu-meta"></div>
       </section>
+      <section class="card s6 hu-p">
+        <h3>Heavy Up · YouTube</h3>
+        <p class="sub">Datos propios de la campaña de video.</p>
+        <div class="hu-g" id="hu-yt"></div>
+      </section>
+      <p class="s12 hu-link">Alcance, usuarios únicos, frecuencia y CPM son los de cada campaña y no se suman entre plataformas. Detalle completo en su reporte: <a href="https://mediosdigitalescccp-a11y.github.io/Boreal-Heavy-Up/" target="_blank" rel="noopener">Boreal · Heavy Up</a></p>
     </div>
   </section>
 
@@ -611,9 +624,9 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
   </section>
 
   <section class="ch" id="audiencia" data-ch="07" data-t="Audiencia">
-    <div class="ch-h"><span class="ch-n">07</span><span class="ch-k">A quién llegamos</span><h2>Audiencia</h2><p class="ch-lead">Acumulado del año. En Meta se mide por alcance; en Google, por impresiones.</p></div>
+    <div class="ch-h"><span class="ch-n">07</span><span class="ch-k">A quién llegamos</span><h2>Audiencia</h2><p class="ch-lead">Acumulado del año, con la audiencia propia del Heavy Up. En Meta se mide por alcance; en Google, por impresiones.</p></div>
     <section class="card">
-      <div class="ctl" style="margin-top:0">Fuente <span class="seg" id="seg-aud"><button type="button" data-v="meta.global_" aria-pressed="true">Meta · global</button><button type="button" data-v="meta.alcance" aria-pressed="false">Meta · alcance</button><button type="button" data-v="meta.interaccion" aria-pressed="false">Meta · interacción</button><button type="button" data-v="google.video" aria-pressed="false">Google · video</button><button type="button" data-v="google.display" aria-pressed="false">Google · display</button></span></div>
+      <div class="ctl" style="margin-top:0">Fuente <span class="seg" id="seg-aud"><button type="button" data-v="meta.global_" aria-pressed="true">Meta · global</button><button type="button" data-v="meta.alcance" aria-pressed="false">Meta · alcance</button><button type="button" data-v="meta.interaccion" aria-pressed="false">Meta · interacción</button><button type="button" data-v="google.video" aria-pressed="false">Google · video</button><button type="button" data-v="google.display" aria-pressed="false">Google · display</button><button type="button" data-v="hu.meta" aria-pressed="false">Heavy Up · Meta</button><button type="button" data-v="hu.youtube" aria-pressed="false">Heavy Up · YouTube</button></span></div>
       <div class="grid" style="margin-top:16px">
         <div class="s3"><h3>Género</h3><div class="chart" id="c-gen"></div><div class="keys" id="keys-gen" style="justify-content:center"></div></div>
         <div class="s4"><h3>Edad</h3><div class="hb" id="hb-edad"></div></div>
@@ -650,7 +663,7 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
   <div class="conf">Documento confidencial · Elaborado por CCCP UM Nicaragua para Cerveza Boreal. Prohibida su distribución sin autorización.</div>
 </footer>
 
-<script src="datos.js?v=202612152000"></script>
+<script src="datos.js?v=202612160100"></script>
 <script>
 (() => {
   const D = window.BR_DATA, R = D.diario, SP = D.spotify, TD = D.teads;
@@ -874,7 +887,7 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
 
   // ---------- Calendario de entrega ----------
   let calC = 'todo', calM = 'impresiones', selDay = null;
-  const days = []; for (let d = new Date(Date.UTC(2026, 0, 1)); d <= new Date(Date.UTC(2026, 10, 30)); d.setUTCDate(d.getUTCDate() + 1)) days.push(d.toISOString().slice(0, 10));
+  const days = []; for (let d = new Date(Date.UTC(2026, 0, 1)); d <= new Date((D.actualizado || '2026-11-30') + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + 1)) days.push(d.toISOString().slice(0, 10));
   const dayRows = (f) => R.filter((r) => r.fecha === f && (calC === 'todo' || r.canal === calC));
   const dval = (f) => sum(dayRows(f), calM);
   const ramp = ['rgba(255,255,255,.07)', '#33476e', '#4f679a', '#7f97c8', '#c3cfea', '#d7262e'];
@@ -941,7 +954,7 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
 
   // ---------- Audiencia ----------
   let audK = 'meta.global_';
-  const drawAud = () => { const [a, b] = audK.split('.'), A = D.audiencia[a][b], c = a === 'meta' ? 'var(--c-meta)' : 'var(--c-google)', unit = a === 'meta' ? 'alcance' : 'impresiones';
+  const drawAud = () => { const [a, b] = audK.split('.'), A = a === 'hu' ? D.heavy_up.audiencia[b] : D.audiencia[a][b], esM = a === 'meta' || b === 'meta', c = esM ? 'var(--c-meta)' : 'var(--c-google)', unit = esM ? 'alcance' : 'impresiones';
     const gt = A.genero.reduce((s, x) => s + x[1], 0);
     donut($('c-gen'), A.genero.map(([k, v]) => ({ k, v, c: k === 'Mujeres' ? 'var(--red)' : 'var(--navy)', t: F.int(v) + ' ' + unit })), F.pct(A.genero.reduce((m, x) => x[1] > m[1] ? x : m)[1] / gt), A.genero.reduce((m, x) => x[1] > m[1] ? x : m)[0].toLowerCase());
     $('keys-gen').innerHTML = A.genero.map(([k, v]) => `<span style="--c:${k === 'Mujeres' ? 'var(--red)' : 'var(--navy)'}">${k} ${F.pct1(v / gt)}</span>`).join('');
@@ -977,12 +990,12 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
     const rest = dic.filter((r) => !esHU(r)), cpmR = sum(rest, 'costo') / sum(rest, 'impresiones') * 1000, cpmH = hCos / hImp * 1000;
     $('hu-cmp').innerHTML = `<div><small>CPM Heavy Up</small><b class="num">${F.usd(cpmH)}</b></div><div><small>CPM resto de diciembre</small><b class="num">${F.usd(cpmR)}</b></div><div><small>Días de pauta</small><b class="num">${new Set(hu.map((r) => r.fecha)).size}</b></div>`;
     $('sub-hua').textContent = `Participación en lo ejecutado del año y de diciembre en Meta y Google, con la data anual (${F.int(hImp)} impresiones del Heavy Up a la fecha).`;
-    const t = (lab, a, b) => `<tr><td>${lab}</td><td class="num">${a}</td><td class="num">${b}</td></tr>`;
-    $('tbl-hu').innerHTML = `<thead><tr><th>Indicador</th><th>Meta</th><th>YouTube</th></tr></thead><tbody>`
-      + t('Alcance / usuarios únicos', F.int(M.alcance), F.int(Y.usuarios)) + t('Frecuencia', F.d2(M.frecuencia), F.d2(Y.frecuencia))
-      + t('Impresiones', F.int(M.impresiones), F.int(Y.impresiones)) + t('CPM', F.usd(M.cpm), F.usd(Y.cpm))
-      + t('Inversión', F.usd(M.costo), F.usd(Y.costo)) + t('Views', F.int(M.views), F.int(Y.views))
-      + t('Interacciones', F.int(M.interacciones), '—') + t('Clics', F.int(M.clics), F.int(Y.clics)) + '</tbody>';
+    const tile = (k, v, h) => `<div><small>${k}</small><b class="num">${v}</b>${h ? `<i>${h}</i>` : ''}</div>`;
+    const opt = (k, v) => v >= 100 ? tile(k, F.int(v)) : '';
+    $('hu-meta').innerHTML = tile('Alcance', F.int(M.alcance), 'Frecuencia ' + F.d2(M.frecuencia)) + tile('Impresiones', F.int(M.impresiones)) + tile('Inversión', F.usd(M.costo), 'CPM ' + F.usd(M.cpm))
+      + opt('Reproducciones', M.views) + opt('Interacciones', M.interacciones) + opt('Clics', M.clics);
+    $('hu-yt').innerHTML = tile('Usuarios únicos', F.int(Y.usuarios), 'Frecuencia ' + F.d2(Y.frecuencia)) + tile('Impresiones', F.int(Y.impresiones)) + tile('Inversión', F.usd(Y.costo), 'CPM ' + F.usd(Y.cpm))
+      + opt('Views', Y.views) + tile('VTR', F.pct1(Y.views / Y.impresiones)) + opt('Clics', Y.clics);
     const dias = [...new Set(dic.map((r) => r.fecha))].sort();
     const dcats = dias.map((f) => ({ k: f, l: String(+f.slice(8)), t: F.fecha(f) + (f === ult && enCurso ? ' (día en curso)' : '') }));
     let met = 'impresiones';
@@ -1020,7 +1033,7 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
     const cards = [...cardsNov,
       ['Momento de consumo', 'var(--red)', `La campaña de interacción responde mejor el <b>${DIAS[bd]}</b> (${F.pct2(byD[bd])} frente a ${F.pct2(restD)} del resto de días)` + (fin >= sem ? `, y de viernes a domingo interactúa al <b>${F.pct2(fin)}</b> contra ${F.pct2(sem)} de lunes a miércoles.` : `: la conversación ocurre entre semana (<b>${F.pct2(sem)}</b> de lunes a miércoles frente a ${F.pct2(fin)} de viernes a domingo), cuando la audiencia planifica.`),
         fin >= sem ? 'Concentrar el contenido conversacional y los boosts de viernes a domingo, asociando Boreal a reuniones, comidas y celebraciones del fin de semana.' : 'Publicar el contenido conversacional de lunes a miércoles para instalar el plan ("¿con quién este fin de semana?") y reservar el fin de semana para recordación en el momento de consumo.'],
-      ['Lanzamiento', 'var(--navy)', `El lanzamiento de febrero fue el mayor golpe de cobertura del año: un alcance de <b>${F.int(feb.alcance)}</b> en Meta${best === '2026-02' ? ', el alcance mensual más alto' : ''}, apoyado por YouTube, Spotify y Teads a la vez.`, 'Repetir la lógica de lanzamiento multicanal en cada ola clave (nuevas presentaciones, temporadas altas) en lugar de distribuir la inversión de forma plana.'],
+      ['Lanzamiento', 'var(--navy)', `El lanzamiento de febrero fue el mayor golpe de cobertura del año: un alcance de <b>${F.int(feb.alcance)}</b> en Meta${best === '2026-02' ? ', el alcance mensual más alto' : ''}, apoyado por YouTube, Spotify y Teads a la vez. Ese mes sumó <b>${F.int(R.filter((r) => r.mes === '2026-02').reduce((t, r) => t + r.impresiones, 0))}</b> impresiones en Meta, Google y Spotify.`, 'Repetir la lógica de lanzamiento multicanal en cada ola clave (nuevas presentaciones, temporadas altas) en lugar de distribuir la inversión de forma plana.'],
       ['Alcance e interacción', 'var(--c-rch)', `La campaña de alcance compra cobertura a <b>${F.usd(ea.costo / ea.imp * 1000)}</b> de CPM. La de interacción logra un <b>ER de ${F.pct1(ei.inter / ei.imp)}</b> (${F.int(ei.inter)} interacciones sobre ${F.int(ei.imp)} impresiones) a <b>${F.usd4(ei.costo / ei.inter)}</b> por interacción, con el ${F.pct(ei.costo / TM.costo)} de la inversión de Meta. El ER es alto porque Meta cuenta las reproducciones de video como interacciones.`, 'Mantener alcance como base de frecuencia y subir el peso de interacción en meses de contenido fuerte para construir comunidad alrededor de la marca.'],
       ['Plataforma', 'var(--c-ig)', `Facebook concentra el <b>${F.pct(pt.Facebook / ptt)}</b> de las impresiones del año, pero en la campaña de interacción Instagram sube a <b>${F.pct(ie.Instagram / iet)}</b>: es donde la marca conversa.`, 'Diseñar piezas nativas para Instagram (reels, historias y colaboraciones) y dejar a Facebook la cobertura masiva de bajo costo.'],
       ['Video', 'var(--red-l)', `En YouTube, el <b>${F.pct(comp)}</b> de quienes ven el 25% del video llega al final, con un VTR de <b>${F.pct1(TGv.views / TGv.imp)}</b> en el año (${F.int(TGv.views)} views).`, 'Abrir con producto y marca en los primeros segundos y sumar cortes de 6 a 15 segundos para frecuencia; la historia completa, para quienes ya la vieron.'],
