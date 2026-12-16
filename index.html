@@ -755,7 +755,7 @@ details.notes ul { padding-left: 18px; line-height: 1.65; }
   // ---------- Tarjetas por canal ----------
   const rng = (rs) => rs.length ? F.fecha(rs.reduce((a, r) => r.fecha < a ? r.fecha : a, '9999')) + ' – ' + F.fecha(rs.reduce((a, r) => r.fecha > a ? r.fecha : a, '')) : '';
   const LOGO = {
-    Meta: '<img src="img/logo_meta.png" alt="" style="width:26px;height:26px;object-fit:contain;display:block">',
+    Meta: '<img src="img/logo_meta.png?v=2" alt="" style="width:26px;height:26px;object-fit:contain;display:block">',
     Google: '<img src="img/logo_google.png" alt="" style="width:26px;height:26px;object-fit:contain;display:block">',
     Spotify: '<img src="img/logo_spotify.png" alt="" width="42" height="42" style="width:42px;height:42px;display:block;border-radius:50%">',
     Teads: '<img src="img/logo_teads.png" alt="" style="width:26px;height:26px;object-fit:contain;display:block">'
